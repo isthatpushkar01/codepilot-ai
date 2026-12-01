@@ -23,7 +23,7 @@ interface ComplianceReport {
 
 export function ReportsPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo } = useWorkspace();
   const { addToast } = useToast();
 
@@ -35,14 +35,15 @@ export function ReportsPage() {
   useEffect(() => {
     let active = true;
     const loadReports = async () => {
-      if (!token) {
+      if (!user) {
         setLoading(false);
         return;
       }
       setLoading(true);
       try {
         const res = await fetch('/api/reports', {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok && active) {
           const data = await res.json();
@@ -56,10 +57,10 @@ export function ReportsPage() {
     return () => {
       active = false;
     };
-  }, [token]);
+  }, [user, token]);
 
   const handleGenerateReport = async () => {
-    if (!token) return;
+    if (!user) return;
     setGenerating(true);
     try {
       const res = await fetch('/api/reports/generate', {
@@ -67,7 +68,7 @@ export function ReportsPage() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ repoId: activeRepo?.id, cadence }),
       });

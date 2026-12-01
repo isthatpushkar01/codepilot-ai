@@ -1,0 +1,500 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SystemRole {
+  PLATFORM_ADMIN
+  ORG_ADMIN
+  DEVELOPER
+  REVIEWER
+  VIEWER
+}
+
+enum AccountStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+}
+
+enum UploadSourceType {
+  ZIP
+  MULTI_FILE
+  FOLDER
+  SAMPLE
+}
+
+enum PatchStatus {
+  PENDING
+  ACCEPTED
+  PARTIALLY_ACCEPTED
+  REJECTED
+}
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  plan      String   @default("Pro")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users        User[]
+  memberships  OrganizationMember[]
+  repositories Repository[]
+  auditLogs    AuditLog[]
+
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  id             String     @id @default(cuid())
+  organizationId String
+  userId         String
+  role           SystemRole @default(DEVELOPER)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@map("organization_members")
+}
+
+model User {
+  id               String        @id @default(cuid())
+  name             String
+  email            String        @unique
+  emailVerified    Boolean       @default(false)
+  image            String?
+  role             SystemRole    @default(DEVELOPER)
+  engineeringTitle String        @default("Software Engineer")
+  plan             String        @default("Pro")
+  organizationId   String?
+  stackTags        String[]      @default(["TypeScript", "Python"])
+  accountStatus    AccountStatus @default(PENDING_VERIFICATION)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  organization    Organization?        @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  memberships     OrganizationMember[]
+  sessions        Session[]
+  accounts        Account[]
+  preferences     UserPreference?
+  repositories    Repository[]         @relation("RepositoryOwner")
+  sharedRepos     RepositoryShare[]    @relation("SharedWithUser")
+  grantedShares   RepositoryShare[]    @relation("GrantedByUser")
+  analysisRuns    AnalysisRun[]
+  patches         RefactoringPatch[]   @relation("PatchOwner")
+  decidedPatches  RefactoringPatch[]   @relation("PatchDecider")
+  codeVersions    CodeVersion[]
+  conversations   AIConversation[]
+  auditLogs       AuditLog[]           @relation("AuditOwner")
+  notifications   Notification[]
+  reports         Report[]
+  triagedFindings TriagedFinding[]
+
+  @@index([organizationId])
+  @@map("users")
+}
+
+model Session {
+  id                   String   @id @default(cuid())
+  expiresAt            DateTime
+  token                String   @unique
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  ipAddress            String?
+  userAgent            String?
+  userId               String
+  activeOrganizationId String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model UserPreference {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  keymap        String   @default("vscode")
+  diffMode      String   @default("split")
+  consensusPct  Int      @default(92)
+  z3Timeout     Int      @default(4500)
+  notifications Json     @default("{\"cveAlerts\":true,\"prSynthesized\":true,\"weeklyDigest\":true,\"swarmFailure\":true}")
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model Repository {
+  id              String           @id @default(cuid())
+  ownerId         String
+  organizationId  String?
+  name            String
+  slug            String
+  description     String           @default("")
+  uploadType      UploadSourceType @default(ZIP)
+  primaryLanguage String           @default("TypeScript")
+  langBadge       String           @default("TS")
+  totalFiles      Int              @default(0)
+  totalFolders    Int              @default(0)
+  totalSizeBytes  Int              @default(0)
+  astNodesCount   Int              @default(0)
+  issuesCount     Int              @default(0)
+  qualityScore    Float            @default(85)
+  qualityDelta    String           @default("Baseline")
+  status          String           @default("Active")
+  analysisStatus  String           @default("completed")
+  storageProvider String           @default("local_server")
+  storagePrefix   String           @default("")
+  lastAnalyzedAt  DateTime         @default(now())
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  owner         User                 @relation("RepositoryOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  organization  Organization?        @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  shares        RepositoryShare[]
+  files         RepositoryFile[]
+  analyses      RepositoryAnalysis[]
+  runs          AnalysisRun[]
+  astGraphs     ASTGraph[]
+  patches       RefactoringPatch[]
+  versions      CodeVersion[]
+  conversations AIConversation[]
+  auditLogs     AuditLog[]
+  reports       Report[]
+
+  @@index([ownerId])
+  @@index([organizationId])
+  @@map("repositories")
+}
+
+model RepositoryShare {
+  id               String     @id @default(cuid())
+  repositoryId     String
+  sharedWithUserId String
+  role             SystemRole @default(VIEWER)
+  grantedById      String
+  createdAt        DateTime   @default(now())
+
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  sharedWith User       @relation("SharedWithUser", fields: [sharedWithUserId], references: [id], onDelete: Cascade)
+  grantedBy  User       @relation("GrantedByUser", fields: [grantedById], references: [id], onDelete: Cascade)
+
+  @@unique([repositoryId, sharedWithUserId])
+  @@index([sharedWithUserId])
+  @@map("repository_shares")
+}
+
+model RepositoryFile {
+  id                   String   @id @default(cuid())
+  repositoryId         String
+  filePath             String
+  folderPath           String   @default("")
+  fileName             String
+  extension            String   @default("")
+  language             String   @default("Plaintext")
+  mimeType             String   @default("text/plain")
+  sizeBytes            Int      @default(0)
+  checksumSha256       String   @default("")
+  storageReference     String
+  storageProvider      String   @default("local_server")
+  isBinary             Boolean  @default(false)
+  loc                  Int      @default(0)
+  astNodesCount        Int      @default(0)
+  avgComplexity        Float    @default(1)
+  maintainabilityIndex Float    @default(85)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  repository Repository           @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  analyses   RepositoryAnalysis[]
+
+  @@unique([repositoryId, filePath])
+  @@index([repositoryId])
+  @@map("repository_files")
+}
+
+model RepositoryAnalysis {
+  id                   String   @id @default(cuid())
+  repositoryId         String
+  fileId               String
+  loc                  Int      @default(0)
+  astNodesCount        Int      @default(0)
+  maxDepth             Int      @default(1)
+  parseLatencyMs       Int      @default(1)
+  avgComplexity        Float    @default(1)
+  duplicationPct       Float    @default(0)
+  maintainabilityIndex Float    @default(85)
+  capabilityTier       String   @default("heuristic")
+  capabilityLabel      String   @default("Static Analyzer")
+  syntaxErrors         Json     @default("[]")
+  diagnostics          Json     @default("[]")
+  findings             Json     @default("[]")
+  nodes                Json     @default("[]")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  repository Repository     @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  file       RepositoryFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@unique([fileId])
+  @@index([repositoryId])
+  @@map("repository_analyses")
+}
+
+model AnalysisRun {
+  id             String   @id @default(cuid())
+  ownerId        String
+  organizationId String?
+  repositoryId   String
+  repoName       String
+  trigger        String
+  status         String
+  qualityBefore  Float
+  qualityAfter   Float
+  issuesFound    Int      @default(0)
+  astNodes       Int      @default(0)
+  durationSec    Float    @default(0.5)
+  summary        String
+  createdAt      DateTime @default(now())
+
+  owner      User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@index([repositoryId])
+  @@map("analysis_runs")
+}
+
+model ASTGraph {
+  id           String   @id @default(cuid())
+  repositoryId String
+  filePath     String
+  nodesJson    Json
+  edgesJson    Json
+  summary      String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@unique([repositoryId, filePath])
+  @@index([repositoryId])
+  @@map("ast_graphs")
+}
+
+model RefactoringPatch {
+  id             String      @id @default(cuid())
+  ownerId        String
+  organizationId String?
+  repositoryId   String
+  title          String
+  source         String
+  agentName      String
+  prompt         String?
+  explanation    String
+  unitTestsCode  String?
+  status         PatchStatus @default(PENDING)
+  filesMeta      Json
+  acceptedFiles  String[]    @default([])
+  decidedById    String?
+  decidedAt      DateTime?
+  createdAt      DateTime    @default(now())
+
+  owner      User       @relation("PatchOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  decider    User?      @relation("PatchDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@index([repositoryId])
+  @@map("refactoring_patches")
+}
+
+model CodeVersion {
+  id               String   @id @default(cuid())
+  ownerId          String
+  organizationId   String?
+  repositoryId     String
+  filePath         String
+  source           String
+  authorName       String
+  authorId         String
+  agentName        String?
+  patchId          String?
+  summary          String
+  storageReference String
+  checksumSha256   String   @default("")
+  sizeBytes        Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  owner      User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, repositoryId])
+  @@index([repositoryId, filePath])
+  @@map("code_versions")
+}
+
+model AIConversation {
+  id             String   @id @default(cuid())
+  userId         String
+  repositoryId   String
+  organizationId String?
+  title          String   @default("CodePilot Assistant Thread")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  repository Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  messages   AIMessage[]
+
+  @@unique([userId, repositoryId])
+  @@index([userId])
+  @@map("ai_conversations")
+}
+
+model AIMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  role           String
+  content        String
+  languageHint   String?
+  relatedFiles   String[] @default([])
+  patchId        String?
+  createdAt      DateTime @default(now())
+
+  conversation AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@map("ai_messages")
+}
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  ownerId        String
+  organizationId String?
+  repositoryId   String?
+  action         String
+  actorId        String?
+  actorName      String
+  detail         String
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  owner        User          @relation("AuditOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  repository   Repository?   @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId])
+  @@index([organizationId])
+  @@index([repositoryId])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  ownerId   String
+  title     String
+  detail    String
+  category  String
+  read      Boolean  @default(false)
+  route     String
+  createdAt DateTime @default(now())
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@map("notifications")
+}
+
+model Report {
+  id             String   @id @default(cuid())
+  ownerId        String
+  organizationId String?
+  repositoryId   String?
+  title          String
+  repoName       String
+  scope          String
+  format         String
+  score          String
+  merkleHash     String
+  status         String
+  summary        String
+  findingsCount  Int      @default(0)
+  metrics        Json
+  createdAt      DateTime @default(now())
+
+  owner      User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  repository Repository? @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId])
+  @@map("reports")
+}
+
+model TriagedFinding {
+  id           String   @id @default(cuid())
+  userId       String
+  repositoryId String?
+  findingId    String
+  triaged      Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, findingId])
+  @@index([userId])
+  @@map("triaged_findings")
+}
+
+model VerificationResendLog {
+  id         String   @id @default(cuid())
+  rateKey    String   @unique
+  lastSentAt BigInt
+  timestamps Json     @default("[]")
+  updatedAt  DateTime @updatedAt
+
+  @@map("verification_resend_logs")
+}

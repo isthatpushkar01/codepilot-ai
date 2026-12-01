@@ -222,7 +222,7 @@ export function LandingPage() {
             End-to-end engineering pipeline from repository ingestion to validated diff.
           </h2>
           <p className="text-sm text-on-surface-variant mt-2">
-            Every uploaded ZIP archive or connected GitHub repository passes through deterministic parsing before AI agents propose and validate patches.
+            Every uploaded ZIP archive, multi-file bundle, or project folder passes through deterministic parsing before AI agents propose and validate patches.
           </p>
         </div>
 
@@ -230,8 +230,8 @@ export function LandingPage() {
           {[
             {
               icon: 'folder_code',
-              title: '01. GitHub & ZIP Ingestion',
-              desc: 'Import repositories via GitHub URL/token or inspect local .zip archives with path-traversal protection.',
+              title: '01. Direct Repository Upload',
+              desc: 'Upload local .zip archives, multi-file selections, or full directory trees with Zip-Slip & executable safety checks.',
               tone: 'text-primary',
             },
             {

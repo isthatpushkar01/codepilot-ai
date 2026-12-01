@@ -11,14 +11,23 @@ export interface WorkspaceRepo {
   branch: string;
   commitSha: string;
   filesCount: number;
+  totalFolders?: number;
+  totalSizeBytes?: number;
   astNodes: number;
   qualityScore: number;
   qualityDelta: string;
   issuesCount: number;
   status: 'Active' | 'Indexed' | 'Synced' | 'Attention';
   lastAnalyzed: string;
+  createdAt?: string;
+  updatedAt?: string;
+  lastAnalyzedAt?: string | null;
   description: string;
-  sourceType: 'github' | 'zip' | 'sample';
+  sourceType: 'zip' | 'multi_file' | 'folder' | 'sample';
+  storageProvider?: string;
+  permanentStorageConfigured?: boolean;
+  accessRole?: string;
+  sharedWithCount?: number;
 }
 
 export interface WorkspaceNotification {
@@ -53,12 +62,13 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [loadingRepos, setLoadingRepos] = useState(false);
 
   const refreshWorkspace = useCallback(async () => {
-    if (!token || !user) return;
+    if (!user) return;
     setLoadingRepos(true);
+    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
     try {
       const [repoRes, notifRes] = await Promise.all([
-        fetch('/api/repos', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/notifications', { headers: { Authorization: `Bearer ${token}` } }),
+        fetch('/api/repos', { credentials: 'include', headers }),
+        fetch('/api/notifications', { credentials: 'include', headers }),
       ]);
       if (repoRes.ok) {
         const data = await repoRes.json();
@@ -83,33 +93,31 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   }, [token, user]);
 
   useEffect(() => {
-    if (user && token) {
-      refreshWorkspace();
+    if (user) {
+      void refreshWorkspace();
     } else {
       setRepos([]);
       setActiveRepo(null);
       setNotifications([]);
     }
-  }, [user, token, refreshWorkspace]);
+  }, [user, refreshWorkspace]);
 
   const markAllNotificationsRead = async () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-    if (token) {
-      await fetch('/api/notifications/read-all', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-      }).catch(() => {});
-    }
+    await fetch('/api/notifications/read-all', {
+      method: 'POST',
+      credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    }).catch(() => {});
   };
 
   const markNotificationRead = async (id: string) => {
     setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
-    if (token) {
-      await fetch(`/api/notifications/${encodeURIComponent(id)}/read`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-      }).catch(() => {});
-    }
+    await fetch(`/api/notifications/${encodeURIComponent(id)}/read`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    }).catch(() => {});
   };
 
   const unreadCount = notifications.filter((n) => !n.read).length;

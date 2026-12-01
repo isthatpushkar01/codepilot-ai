@@ -40,7 +40,7 @@ export interface VersionSnapshot {
   filePath: string;
   content: string;
   previousContent?: string;
-  source: 'original' | 'manual_save' | 'ai_patch' | 'restore' | 'github_sync';
+  source: 'original' | 'manual_save' | 'ai_patch' | 'restore';
   authorName: string;
   summary: string;
   agentName?: string;

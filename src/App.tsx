@@ -53,9 +53,6 @@ const OverviewPage = lazy(() =>
 const RepositoriesPage = lazy(() =>
   import('./pages/RepositoriesPage').then((m) => ({ default: m.RepositoriesPage }))
 );
-const GitHubConnectPage = lazy(() =>
-  import('./pages/GitHubConnectPage').then((m) => ({ default: m.GitHubConnectPage }))
-);
 const ZipUploadPage = lazy(() =>
   import('./pages/ZipUploadPage').then((m) => ({ default: m.ZipUploadPage }))
 );
@@ -168,8 +165,6 @@ export default function App() {
                     {/* Protected Workspace Routes */}
                     <Route path="/overview" element={<ProtectedRoute><OverviewPage /></ProtectedRoute>} />
                     <Route path="/repositories" element={<ProtectedRoute><RepositoriesPage /></ProtectedRoute>} />
-                    <Route path="/github" element={<ProtectedRoute><GitHubConnectPage /></ProtectedRoute>} />
-                    <Route path="/repositories/github" element={<ProtectedRoute><GitHubConnectPage /></ProtectedRoute>} />
                     <Route path="/repositories/upload" element={<ProtectedRoute><ZipUploadPage /></ProtectedRoute>} />
                     <Route path="/repositories/explorer" element={<ProtectedRoute><RepositoryExplorerPage /></ProtectedRoute>} />
                     <Route path="/ast-explorer" element={<ProtectedRoute><AstExplorerPage /></ProtectedRoute>} />

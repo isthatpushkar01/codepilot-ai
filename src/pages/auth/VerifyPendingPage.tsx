@@ -1,26 +1,29 @@
 import React, { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../../components/layout/AuthLayout';
 import { Icon } from '../../components/ui/Icon';
 import { GlobalLoader } from '../../components/common/GlobalLoader';
 import { useAuth } from '../../context/AuthContext';
-import { useToast } from '../../context/ToastContext';
 
 export function VerifyPendingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const {
     user,
     pendingVerificationEmail,
+    emailProviderStatus,
     resendVerificationEmail,
-    checkVerificationAndActivate,
     logout,
   } = useAuth();
-  const { addToast } = useToast();
 
-  const [checking, setChecking] = useState(false);
+  const stateEmail = (location.state as { email?: string; message?: string } | null)?.email;
+  const activeEmail = stateEmail || pendingVerificationEmail || '';
+
   const [resending, setResending] = useState(false);
   const [cooldown, setCooldown] = useState(0);
-  const [statusMsg, setStatusMsg] = useState('');
+  const [statusMsg, setStatusMsg] = useState(
+    (location.state as { message?: string } | null)?.message || ''
+  );
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
@@ -35,36 +38,12 @@ export function VerifyPendingPage() {
     return <Navigate to="/overview" replace />;
   }
 
-  const handleCheckStatus = async () => {
-    setErrorMsg('');
-    setStatusMsg('');
-    setChecking(true);
-    const res = await checkVerificationAndActivate();
-    setChecking(false);
-
-    if (res.verified && res.ok) {
-      addToast({
-        title: 'Email Verified & Activated',
-        description: 'Your CodePilot AI workspace is now unlocked.',
-        variant: 'success',
-      });
-      navigate('/overview', { replace: true });
-      return;
-    }
-
-    if (res.error) {
-      setErrorMsg(res.error);
-    } else {
-      setStatusMsg('Still waiting for verification click in your inbox.');
-    }
-  };
-
   const handleResend = async () => {
     if (cooldown > 0) return;
     setErrorMsg('');
     setStatusMsg('');
     setResending(true);
-    const res = await resendVerificationEmail();
+    const res = await resendVerificationEmail(activeEmail);
     setResending(false);
 
     if (res.cooldownSeconds) {
@@ -75,14 +54,9 @@ export function VerifyPendingPage() {
       return;
     }
 
-    if (res.cooldownSeconds === 0) {
-      addToast({ title: 'Email Already Verified', variant: 'success' });
-      navigate('/overview', { replace: true });
-      return;
-    }
-
     setStatusMsg(
-      `Verification email sent to ${pendingVerificationEmail || 'your inbox'}. (${res.remainingThisHour ?? 4} resend(s) remaining this hour)`
+      res.message ||
+        `Verification email sent to ${activeEmail || 'your inbox'}. (${res.remainingThisHour ?? 4} resend(s) remaining this hour)`
     );
   };
 
@@ -103,14 +77,21 @@ export function VerifyPendingPage() {
               Verify your email to activate CodePilot AI
             </h1>
             <p className="text-xs text-on-surface-variant mt-1">
-              We sent an activation link to{' '}
+              Dashboard access remains locked until{' '}
               <span className="font-mono-code font-semibold text-on-surface">
-                {pendingVerificationEmail || 'your registered email'}
-              </span>
-              . Dashboard access stays locked until verification completes.
+                {activeEmail || 'your registered email'}
+              </span>{' '}
+              is verified via Better Auth.
             </p>
           </div>
         </div>
+
+        {!emailProviderStatus.configured && (
+          <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start gap-2">
+            <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
+            <span>{emailProviderStatus.message}</span>
+          </div>
+        )}
 
         {errorMsg && (
           <div className="p-3 rounded-xl bg-error/15 border border-error/40 text-xs text-error flex items-center gap-2">
@@ -128,36 +109,29 @@ export function VerifyPendingPage() {
 
         <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40 text-xs text-on-surface-variant space-y-1.5">
           <div className="font-semibold text-on-surface">Activation checklist:</div>
-          <div>1. Open your inbox (and spam folder) for the Firebase verification email.</div>
-          <div>2. Click the verification link to open CodePilot AI&apos;s verification callback.</div>
-          <div>3. Or click &quot;I Verified My Email&quot; below to reload your account immediately.</div>
+          <div>1. Open your inbox (and spam folder) for the CodePilot AI verification link.</div>
+          <div>2. Click the verification link to validate your Better Auth token.</div>
+          <div>3. Return here and sign in with your verified email and password.</div>
         </div>
 
         <div className="space-y-2.5">
           <button
             type="button"
-            onClick={handleCheckStatus}
-            disabled={checking || resending}
-            className="w-full h-10 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:opacity-95 disabled:opacity-60 flex items-center justify-center gap-2"
+            onClick={() => navigate('/auth/login')}
+            className="w-full h-10 rounded-xl bg-primary text-on-primary text-xs font-semibold hover:opacity-95 flex items-center justify-center gap-2"
           >
-            {checking ? (
-              <GlobalLoader variant="inline" message="Checking Verification Status..." />
-            ) : (
-              <>
-                <Icon name="verified" className="text-[17px]" />
-                <span>I Verified My Email — Activate Account</span>
-              </>
-            )}
+            <Icon name="verified" className="text-[17px]" />
+            <span>I Clicked the Verification Link — Sign In</span>
           </button>
 
           <button
             type="button"
             onClick={handleResend}
-            disabled={cooldown > 0 || resending || checking}
+            disabled={cooldown > 0 || resending || !emailProviderStatus.configured}
             className="w-full h-10 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 text-xs font-semibold text-on-surface disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {resending ? (
-              <GlobalLoader variant="inline" message="Sending Email..." />
+              <GlobalLoader variant="inline" message="Sending Verification Link..." />
             ) : cooldown > 0 ? (
               <span>Resend Available in {cooldown}s</span>
             ) : (
@@ -176,7 +150,7 @@ export function VerifyPendingPage() {
             className="text-on-surface-variant hover:text-error font-medium flex items-center gap-1"
           >
             <Icon name="logout" className="text-[15px]" />
-            <span>Sign out &amp; switch account</span>
+            <span>Clear pending session</span>
           </button>
           <Link to="/auth/login" className="font-semibold text-primary hover:underline">
             Back to Sign In

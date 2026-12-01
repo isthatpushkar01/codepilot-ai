@@ -21,7 +21,7 @@ export function CodeDiffViewerPage() {
   const location = useLocation();
   const state = (location.state as { filePath?: string; original?: string; modified?: string; language?: string } | null) ?? {};
 
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo, refreshWorkspace } = useWorkspace();
   const { theme } = useTheme();
   const { addToast } = useToast();
@@ -38,11 +38,12 @@ export function CodeDiffViewerPage() {
     if (state.original && state.modified) return;
     let active = true;
     const loadRepo = async () => {
-      if (!activeRepo || !token) return;
+      if (!activeRepo || !user) return;
       setLoadingRepo(true);
       try {
         const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok && active) {
           const data = await res.json();
@@ -63,10 +64,10 @@ export function CodeDiffViewerPage() {
     return () => {
       active = false;
     };
-  }, [activeRepo, token, state.filePath, state.modified, state.original]);
+  }, [activeRepo, user, token, state.filePath, state.modified, state.original]);
 
   const handleAiSynthesize = async () => {
-    if (!original || !token) return;
+    if (!original || !user) return;
     setGenerating(true);
     try {
       const res = await fetch('/api/refactor/generate', {
@@ -74,7 +75,7 @@ export function CodeDiffViewerPage() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           filePath: filePath || 'module.ts',
@@ -115,14 +116,14 @@ export function CodeDiffViewerPage() {
   };
 
   const handleSaveToWorkspace = async () => {
-    if (!activeRepo || !token || !filePath) return;
+    if (!activeRepo || !user || !filePath) return;
     try {
       const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}/file`, {
         method: 'PUT',
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ filePath, content: modified }),
       });

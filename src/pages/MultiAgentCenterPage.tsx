@@ -114,7 +114,7 @@ const SWARM_PIPELINE: AgentCardSpec[] = [
 
 export function MultiAgentCenterPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo, refreshWorkspace } = useWorkspace();
   const { theme } = useTheme();
   const { addToast } = useToast();
@@ -142,14 +142,14 @@ export function MultiAgentCenterPage() {
 
   useEffect(() => {
     let active = true;
-    if (!activeRepo || !token) {
+    if (!activeRepo || !user) {
       setRepoFiles([]);
       setSelectedFilePath('');
       return;
     }
     fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}`, {
       credentials: 'include',
-      headers: { Authorization: `Bearer ${token}` },
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -162,7 +162,7 @@ export function MultiAgentCenterPage() {
     return () => {
       active = false;
     };
-  }, [activeRepo, token]);
+  }, [activeRepo, user, token]);
 
   const flowNodes: Node[] = useMemo(() => {
     const positions = [
@@ -244,7 +244,7 @@ export function MultiAgentCenterPage() {
   );
 
   const handleTriggerPipeline = async () => {
-    if (!activeRepo || !token) return;
+    if (!activeRepo || !user) return;
     streamAbortRef.current?.abort();
     const controller = new AbortController();
     streamAbortRef.current = controller;
@@ -265,7 +265,7 @@ export function MultiAgentCenterPage() {
         signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           repoId: activeRepo.id,
@@ -289,7 +289,7 @@ export function MultiAgentCenterPage() {
           signal: controller.signal,
           headers: {
             Accept: 'text/event-stream',
-            Authorization: `Bearer ${token}`,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
         }
       );
@@ -381,7 +381,7 @@ export function MultiAgentCenterPage() {
     decision: 'accept' | 'accept_selected' | 'reject',
     selectedFiles?: string[]
   ) => {
-    if (!token) return;
+    if (!user) return;
     setDecidingPatch(true);
     try {
       const res = await fetch(`/api/patches/${encodeURIComponent(patchId)}/decision`, {
@@ -389,7 +389,7 @@ export function MultiAgentCenterPage() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ decision, selectedFiles }),
       });

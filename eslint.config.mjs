@@ -1,8 +1,5 @@
-import firebaseRulesPlugin from '@firebase/eslint-plugin-security-rules';
-
 export default [
   {
-    ignores: ['dist/**/*', 'node_modules/**/*', '.codepilot-data/**/*'],
+    ignores: ['dist/**/*', 'node_modules/**/*', '.codepilot-data/**/*', '.codepilot-storage/**/*'],
   },
-  firebaseRulesPlugin.configs['flat/recommended'],
 ];

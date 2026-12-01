@@ -28,7 +28,7 @@ interface ReportDetail {
 export function ReportPreviewPage() {
   const { reportId } = useParams<{ reportId: string }>();
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { addToast } = useToast();
 
   const [report, setReport] = useState<ReportDetail | null>(null);
@@ -38,7 +38,7 @@ export function ReportPreviewPage() {
   useEffect(() => {
     let active = true;
     const loadReport = async () => {
-      if (!token || !reportId) {
+      if (!user || !reportId) {
         setLoading(false);
         return;
       }
@@ -46,7 +46,8 @@ export function ReportPreviewPage() {
       setError('');
       try {
         const res = await fetch(`/api/reports/${encodeURIComponent(reportId)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         const data = await res.json();
         if (!res.ok) {
@@ -64,7 +65,7 @@ export function ReportPreviewPage() {
     return () => {
       active = false;
     };
-  }, [reportId, token]);
+  }, [reportId, user, token]);
 
   const handleDownloadJson = () => {
     if (!report) return;

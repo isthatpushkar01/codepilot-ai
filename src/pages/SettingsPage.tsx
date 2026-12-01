@@ -2,15 +2,34 @@ import React, { useEffect, useState } from 'react';
 import { Icon } from '../components/ui/Icon';
 import { ThemePreference, useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, type SystemRole } from '../context/AuthContext';
 import { GlobalLoader } from '../components/common/GlobalLoader';
 import { AnimatedInput } from '../components/common/AnimatedInput';
-import { auth, saveFirebasePreferences } from '../lib/firebase';
+import { AnimatedSelect } from '../components/common/AnimatedSelect';
+
+interface ActiveSessionRow {
+  id: string;
+  current: boolean;
+  device: string;
+  ipAddress: string;
+  createdAt: string;
+  expiresAt: string;
+}
+
+interface AdminUserRow {
+  id: string;
+  name: string;
+  email: string;
+  systemRole: SystemRole;
+  accountStatus: string;
+  emailVerified: boolean;
+  organizationName: string;
+}
 
 export function SettingsPage() {
   const { preference, setThemePreference } = useTheme();
   const { addToast } = useToast();
-  const { user, token, updateProfile, firebaseStatus } = useAuth();
+  const { user, token, updateProfile, databaseStatus, emailProviderStatus, storageStatus } = useAuth();
 
   const [fullName, setFullName] = useState(user?.name || '');
   const [role, setRole] = useState(user?.role || '');
@@ -18,6 +37,23 @@ export function SettingsPage() {
   const [stackTags, setStackTags] = useState<string[]>(user?.stackTags || ['TypeScript', 'Python']);
   const [newTag, setNewTag] = useState('');
   const [saving, setSaving] = useState(false);
+
+  const [keymap, setKeymap] = useState<'vim' | 'vscode' | 'emacs'>('vscode');
+  const [diffMode, setDiffMode] = useState<'split' | 'unified'>('split');
+  const [consensusPct, setConsensusPct] = useState<number>(92);
+  const [z3Timeout, setZ3Timeout] = useState<number>(4500);
+  const [notifications, setNotifications] = useState({
+    cveAlerts: true,
+    prSynthesized: true,
+    weeklyDigest: true,
+    swarmFailure: true,
+  });
+
+  const [sessions, setSessions] = useState<ActiveSessionRow[]>([]);
+  const [adminUsers, setAdminUsers] = useState<AdminUserRow[]>([]);
+
+  const isAdmin =
+    user?.systemRole === 'PLATFORM_ADMIN' || user?.systemRole === 'ORG_ADMIN';
 
   useEffect(() => {
     if (user) {
@@ -28,28 +64,11 @@ export function SettingsPage() {
     }
   }, [user]);
 
-  const [keymap, setKeymap] = useState<'vim' | 'vscode' | 'emacs'>('vscode');
-  const [diffMode, setDiffMode] = useState<'split' | 'unified'>('split');
-  const [consensusPct, setConsensusPct] = useState<number>(92);
-  const [z3Timeout, setZ3Timeout] = useState<number>(4500);
-
-  const [notifications, setNotifications] = useState({
-    cveAlerts: true,
-    prSynthesized: true,
-    weeklyDigest: true,
-    swarmFailure: true,
-  });
-
-  const [sessions] = useState([
-    { id: 'sess-1', device: `Browser Session · ${user?.organization || 'workspace'} enclave`, current: true, lastSeen: 'Active now' },
-  ]);
-
   useEffect(() => {
-    if (!token) return;
-    fetch('/api/auth/preferences', {
-      credentials: 'include',
-      headers: { Authorization: `Bearer ${token}` },
-    })
+    if (!user) return;
+    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
+
+    fetch('/api/auth/preferences', { credentials: 'include', headers })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         const p = data?.preferences;
@@ -61,7 +80,19 @@ export function SettingsPage() {
         if (p.notifications) setNotifications(p.notifications);
       })
       .catch(() => {});
-  }, [token]);
+
+    fetch('/api/users/sessions', { credentials: 'include', headers })
+      .then((r) => (r.ok ? r.json() : { sessions: [] }))
+      .then((data) => setSessions(data.sessions || []))
+      .catch(() => {});
+
+    if (isAdmin) {
+      fetch('/api/admin/users', { credentials: 'include', headers })
+        .then((r) => (r.ok ? r.json() : { users: [] }))
+        .then((data) => setAdminUsers(data.users || []))
+        .catch(() => {});
+    }
+  }, [user, token, isAdmin]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,36 +115,55 @@ export function SettingsPage() {
         }),
       });
 
-      if (auth.currentUser) {
-        try {
-          await saveFirebasePreferences(auth.currentUser.uid, {
-            keymap,
-            diffMode,
-            consensusPct,
-            z3Timeout,
-            theme: preference,
-          });
-        } catch {
-          // Non-fatal if Firestore sync is unavailable
-        }
-      }
-
       if (profileOk && prefRes.ok) {
         addToast({
           title: 'Workspace & Profile Settings Saved',
-          description: 'Profile and preferences synchronized cleanly.',
+          description: 'Settings persisted to Neon PostgreSQL.',
           variant: 'success',
         });
       } else {
         addToast({
           title: 'Could not persist profile updates',
-          description: 'Check your connection or ensure name is at least 2 characters.',
+          description: 'Ensure your full name is at least 2 characters.',
           variant: 'error',
         });
       }
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleRevokeSession = async (sessionId: string) => {
+    const res = await fetch(`/api/users/sessions/${encodeURIComponent(sessionId)}`, {
+      method: 'DELETE',
+      credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (res.ok) {
+      setSessions((prev) => prev.filter((s) => s.id !== sessionId));
+      addToast({ title: 'Session revoked', variant: 'info' });
+    }
+  };
+
+  const handleAdminRoleChange = async (userId: string, nextRole: SystemRole) => {
+    const res = await fetch(`/api/admin/users/${encodeURIComponent(userId)}/role`, {
+      method: 'PATCH',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ role: nextRole }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      addToast({ title: data.error || 'Role update failed', variant: 'error' });
+      return;
+    }
+    setAdminUsers((prev) =>
+      prev.map((u) => (u.id === userId ? { ...u, systemRole: nextRole } : u))
+    );
+    addToast({ title: `Updated RBAC role to ${nextRole}`, variant: 'success' });
   };
 
   return (
@@ -128,7 +178,8 @@ export function SettingsPage() {
           { href: '#appearance', label: 'Appearance & Theme', icon: 'palette' },
           { href: '#preferences', label: 'Developer Preferences', icon: 'tune' },
           { href: '#notifications', label: 'Notification Matrix', icon: 'notifications' },
-          { href: '#sessions', label: 'Sessions & Firebase Status', icon: 'security' },
+          { href: '#sessions', label: 'Neon DB & Sessions', icon: 'security' },
+          ...(isAdmin ? [{ href: '#rbac-admin', label: 'RBAC Administration', icon: 'admin_panel_settings' }] : []),
         ].map((item) => (
           <a
             key={item.href}
@@ -146,10 +197,10 @@ export function SettingsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="font-geist text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
-              Account Settings &amp; Developer Profile
+              Account Settings &amp; Infrastructure
             </h1>
             <p className="text-sm text-on-surface-variant mt-1">
-              Configure your dual-theme studio workspace, analysis thresholds, and active session security.
+              Manage your developer profile, workspace theme, Neon PostgreSQL sessions, and RBAC security posture.
             </p>
           </div>
           <button
@@ -166,9 +217,14 @@ export function SettingsPage() {
           id="profile"
           className="p-5 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 space-y-4"
         >
-          <h2 className="font-geist text-base font-semibold text-on-surface">
-            Developer Profile &amp; Stack
-          </h2>
+          <div className="flex items-center justify-between">
+            <h2 className="font-geist text-base font-semibold text-on-surface">
+              Developer Profile &amp; Stack
+            </h2>
+            <span className="px-2.5 py-0.5 rounded bg-primary/15 text-primary font-mono-code text-[11px] font-bold">
+              RBAC: {user?.systemRole || 'DEVELOPER'}
+            </span>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <AnimatedInput
               compact
@@ -187,11 +243,11 @@ export function SettingsPage() {
             <div className="md:col-span-2">
               <AnimatedInput
                 compact
-                label="Enterprise Work Email"
+                label="Verified Account Email"
                 type="email"
                 value={email}
                 readOnly
-                helperText="Managed by your authenticated sign-in identity."
+                helperText="Verified via Better Auth."
                 className="font-mono-code"
               />
             </div>
@@ -385,7 +441,7 @@ export function SettingsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             {[
               { key: 'cveAlerts', label: 'Critical CWE / CVE Real-Time Alerts' },
-              { key: 'prSynthesized', label: 'Autonomous PR Synthesized & Verified' },
+              { key: 'prSynthesized', label: 'Autonomous Patch Synthesized & Verified' },
               { key: 'weeklyDigest', label: 'Weekly ISO-5055 Quality Digest' },
               { key: 'swarmFailure', label: 'Z3 Proof Timeout or Swarm Failure' },
             ].map((item) => {
@@ -410,45 +466,143 @@ export function SettingsPage() {
           </div>
         </section>
 
-        {/* Section 5: Active Sessions & Firebase Status */}
+        {/* Section 5: Infrastructure & Active DB Sessions */}
         <section
           id="sessions"
-          className="p-5 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 space-y-3"
+          className="p-5 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 space-y-4"
         >
           <h2 className="font-geist text-base font-semibold text-on-surface">
-            Active Session &amp; Firebase Provisioning Status
+            Neon PostgreSQL, Better Auth &amp; Object Storage
           </h2>
-          <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-xs flex items-start gap-2.5">
-            <Icon
-              name={firebaseStatus.configured ? 'cloud_done' : 'info'}
-              className={`text-[18px] shrink-0 mt-0.5 ${firebaseStatus.configured ? 'text-tertiary' : 'text-warning'}`}
-            />
-            <div>
-              <div className="font-semibold text-on-surface">
-                {firebaseStatus.configured ? 'Firebase Auth & Firestore Active' : 'Firebase Not Yet Provisioned'}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 space-y-1">
+              <div className="flex items-center gap-1.5 font-semibold text-on-surface">
+                <Icon
+                  name={databaseStatus.connected ? 'cloud_done' : 'warning'}
+                  className={`text-[17px] ${databaseStatus.connected ? 'text-tertiary' : 'text-warning'}`}
+                />
+                <span>Neon PostgreSQL</span>
               </div>
-              <p className="text-on-surface-variant mt-0.5">{firebaseStatus.message}</p>
+              <p className="text-on-surface-variant text-[11px]">{databaseStatus.message}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 space-y-1">
+              <div className="flex items-center gap-1.5 font-semibold text-on-surface">
+                <Icon
+                  name={emailProviderStatus.configured ? 'mark_email_read' : 'info'}
+                  className={`text-[17px] ${emailProviderStatus.configured ? 'text-tertiary' : 'text-warning'}`}
+                />
+                <span>Better Auth Email</span>
+              </div>
+              <p className="text-on-surface-variant text-[11px]">{emailProviderStatus.message}</p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 space-y-1">
+              <div className="flex items-center gap-1.5 font-semibold text-on-surface">
+                <Icon
+                  name={storageStatus.permanentStorageConfigured ? 'cloud_upload' : 'storage'}
+                  className={`text-[17px] ${storageStatus.permanentStorageConfigured ? 'text-tertiary' : 'text-warning'}`}
+                />
+                <span>Object Storage</span>
+              </div>
+              <p className="text-on-surface-variant text-[11px]">{storageStatus.message}</p>
             </div>
           </div>
+
           <div className="space-y-2 text-xs">
+            <div className="font-mono-code text-[11px] text-on-surface-variant uppercase">
+              Active PostgreSQL Sessions ({sessions.length})
+            </div>
             {sessions.map((s) => (
               <div
                 key={s.id}
                 className="p-3 rounded-lg bg-surface-container-low border border-outline-variant/35 flex items-center justify-between gap-3"
               >
-                <div>
-                  <div className="font-semibold text-on-surface">{s.device}</div>
+                <div className="min-w-0">
+                  <div className="font-semibold text-on-surface truncate">{s.device}</div>
                   <div className="font-mono-code text-[11px] text-on-surface-variant mt-0.5">
-                    {s.lastSeen} {s.current ? '· Current Authenticated Session' : ''}
+                    {s.ipAddress} · Expires {new Date(s.expiresAt).toLocaleDateString()}
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-tertiary/15 text-tertiary font-mono-code text-[10px] font-semibold">
-                  Active
-                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  {s.current ? (
+                    <span className="px-2 py-0.5 rounded bg-tertiary/15 text-tertiary font-mono-code text-[10px] font-semibold">
+                      Current
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void handleRevokeSession(s.id)}
+                      className="px-2.5 py-1 rounded bg-error/15 text-error font-mono-code text-[10px] font-semibold hover:bg-error/25"
+                    >
+                      Revoke
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         </section>
+
+        {/* Section 6: RBAC Admin Panel */}
+        {isAdmin && (
+          <section
+            id="rbac-admin"
+            className="p-5 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="font-geist text-base font-semibold text-on-surface">
+                  Organization &amp; RBAC Administration
+                </h2>
+                <p className="text-xs text-on-surface-variant">
+                  Assign PostgreSQL RLS-enforced roles across verified members.
+                </p>
+              </div>
+              <span className="px-2.5 py-0.5 rounded bg-secondary/15 text-secondary font-mono-code text-[11px] font-bold">
+                {user?.systemRole}
+              </span>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              {adminUsers.map((member) => (
+                <div
+                  key={member.id}
+                  className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/35 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold text-on-surface">
+                      {member.name}{' '}
+                      <span className="text-on-surface-variant font-mono-code font-normal">
+                        ({member.email})
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-mono-code text-on-surface-variant">
+                      {member.organizationName} · {member.accountStatus} ·{' '}
+                      {member.emailVerified ? 'Verified' : 'Pending'}
+                    </div>
+                  </div>
+                  <div className="w-44">
+                    <AnimatedSelect
+                      compact
+                      value={member.systemRole}
+                      disabled={member.id === user?.id}
+                      onChange={(e) =>
+                        void handleAdminRoleChange(member.id, e.target.value as SystemRole)
+                      }
+                    >
+                      <option value="VIEWER">VIEWER</option>
+                      <option value="REVIEWER">REVIEWER</option>
+                      <option value="DEVELOPER">DEVELOPER</option>
+                      <option value="ORG_ADMIN">ORG_ADMIN</option>
+                      {user?.systemRole === 'PLATFORM_ADMIN' && (
+                        <option value="PLATFORM_ADMIN">PLATFORM_ADMIN</option>
+                      )}
+                    </AnimatedSelect>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </form>
     </div>
   );

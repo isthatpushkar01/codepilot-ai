@@ -9,13 +9,13 @@ import { AnimatedInput } from '../components/common/AnimatedInput';
 
 export function UserProfilePage() {
   const navigate = useNavigate();
-  const { user, token, updateProfile, firebaseStatus } = useAuth();
+  const { user, token, updateProfile, databaseStatus, storageStatus } = useAuth();
   const { repos } = useWorkspace();
   const { addToast } = useToast();
 
   const [name, setName] = useState(user?.name || '');
   const [role, setRole] = useState(user?.role || '');
-  const [organization, setOrganization] = useState(user?.organization || '');
+  const [organization, setOrganization] = useState(user?.organizationName || user?.organization || '');
   const [stackTags, setStackTags] = useState<string[]>(user?.stackTags || []);
   const [newTag, setNewTag] = useState('');
   const [saving, setSaving] = useState(false);
@@ -25,18 +25,21 @@ export function UserProfilePage() {
     if (user) {
       setName(user.name);
       setRole(user.role);
-      setOrganization(user.organization);
+      setOrganization(user.organizationName || user.organization);
       setStackTags(user.stackTags || []);
     }
   }, [user]);
 
   useEffect(() => {
-    if (!token) return;
-    fetch('/api/runs', { headers: { Authorization: `Bearer ${token}` } })
+    if (!user) return;
+    fetch('/api/runs', {
+      credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
       .then((r) => (r.ok ? r.json() : { runs: [] }))
       .then((d) => setRunCount((d.runs || []).length))
       .catch(() => {});
-  }, [token]);
+  }, [user, token]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +53,7 @@ export function UserProfilePage() {
     if (ok) {
       addToast({
         title: 'Developer Profile Updated',
-        description: 'Changes persisted to your authenticated session.',
+        description: 'Changes saved to Neon PostgreSQL.',
         variant: 'success',
       });
     } else {
@@ -91,6 +94,9 @@ export function UserProfilePage() {
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-geist text-xl font-semibold text-on-surface">{user?.name}</h2>
               <span className="px-2 py-0.5 rounded bg-primary/15 text-primary font-mono-code text-[11px] font-bold uppercase">
+                {user?.systemRole || 'DEVELOPER'}
+              </span>
+              <span className="px-2 py-0.5 rounded bg-tertiary/15 text-tertiary font-mono-code text-[11px] font-bold uppercase">
                 {user?.plan || 'Pro'}
               </span>
             </div>
@@ -98,7 +104,7 @@ export function UserProfilePage() {
               {user?.email} · {user?.role}
             </div>
             <div className="text-xs font-mono-code text-secondary mt-1">
-              org/{user?.organization} · Auth: {user?.authProvider === 'firebase' ? 'Firebase Auth' : 'Express Session'}
+              org/{user?.organization} · Auth: Better Auth (Neon PostgreSQL)
             </div>
           </div>
         </div>
@@ -121,17 +127,27 @@ export function UserProfilePage() {
         </div>
       </section>
 
-      {/* Firebase Provisioning Transparency Card */}
-      <section className="p-4 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 flex items-start gap-3 text-xs">
-        <Icon
-          name={firebaseStatus.configured ? 'cloud_done' : 'info'}
-          className={`text-[20px] shrink-0 mt-0.5 ${firebaseStatus.configured ? 'text-tertiary' : 'text-warning'}`}
-        />
-        <div>
-          <div className="font-semibold text-on-surface">
-            Authentication &amp; Cloud Sync Provider Status
+      {/* Neon + Object Storage Status Card */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div className="p-4 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 flex items-start gap-3">
+          <Icon
+            name={databaseStatus.connected ? 'cloud_done' : 'warning'}
+            className={`text-[20px] shrink-0 mt-0.5 ${databaseStatus.connected ? 'text-tertiary' : 'text-warning'}`}
+          />
+          <div>
+            <div className="font-semibold text-on-surface">Neon PostgreSQL &amp; Row-Level Security</div>
+            <p className="text-on-surface-variant mt-0.5">{databaseStatus.message}</p>
           </div>
-          <p className="text-on-surface-variant mt-0.5">{firebaseStatus.message}</p>
+        </div>
+        <div className="p-4 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 flex items-start gap-3">
+          <Icon
+            name={storageStatus.permanentStorageConfigured ? 'cloud_upload' : 'storage'}
+            className={`text-[20px] shrink-0 mt-0.5 ${storageStatus.permanentStorageConfigured ? 'text-tertiary' : 'text-warning'}`}
+          />
+          <div>
+            <div className="font-semibold text-on-surface">Repository Object Storage</div>
+            <p className="text-on-surface-variant mt-0.5">{storageStatus.message}</p>
+          </div>
         </div>
       </section>
 
@@ -154,14 +170,14 @@ export function UserProfilePage() {
           />
           <AnimatedInput
             compact
-            label="Engineering Role"
+            label="Engineering Title"
             type="text"
             value={role}
             onChange={(e) => setRole(e.target.value)}
           />
           <AnimatedInput
             compact
-            label="Organization Slug"
+            label="Organization Workspace"
             type="text"
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}

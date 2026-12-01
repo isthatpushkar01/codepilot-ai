@@ -95,7 +95,7 @@ export function FeaturesPage() {
               Ready to inspect your first repository?
             </h3>
             <p className="text-sm text-on-surface-variant mt-1">
-              Upload a ZIP archive or connect a public GitHub repository inside your authenticated workspace.
+              Upload a ZIP archive, multi-file bundle, or local project folder inside your authenticated workspace.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -103,7 +103,7 @@ export function FeaturesPage() {
               to={user ? '/repositories/upload' : '/auth/signup'}
               className="px-5 py-2.5 rounded-xl bg-primary text-on-primary text-sm font-semibold shadow-sm"
             >
-              {user ? 'Upload ZIP Archive' : 'Create Account'}
+              {user ? 'Upload Repository' : 'Create Account'}
             </Link>
             <Link
               to="/documentation"

@@ -45,7 +45,7 @@ type BottomTab = 'logs' | 'diagnostics' | 'json';
 
 export function AstExplorerPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo } = useWorkspace();
   const { addToast } = useToast();
 
@@ -65,14 +65,15 @@ export function AstExplorerPage() {
   useEffect(() => {
     let active = true;
     const loadFiles = async () => {
-      if (!activeRepo || !token) {
+      if (!activeRepo || !user) {
         setLoading(false);
         return;
       }
       setLoading(true);
       try {
         const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok && active) {
           const data = await res.json();
@@ -92,7 +93,7 @@ export function AstExplorerPage() {
     return () => {
       active = false;
     };
-  }, [activeRepo, token]);
+  }, [activeRepo, user, token]);
 
   const activeFile = files.find((f) => f.path === selectedPath) || files[0] || null;
   const fileNodes = useMemo(() => activeFile?.analysis?.nodes || [], [activeFile]);
@@ -138,7 +139,7 @@ export function AstExplorerPage() {
   };
 
   const handleExplainNode = async () => {
-    if (!selectedNode || !activeFile || !token) return;
+    if (!selectedNode || !activeFile || !user) return;
     setExplaining(true);
     setNodeExplanation(null);
     try {
@@ -147,7 +148,7 @@ export function AstExplorerPage() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           filePath: activeFile.path,
@@ -189,22 +190,15 @@ export function AstExplorerPage() {
           No Source Files Indexed in Selected Repository
         </h1>
         <p className="text-xs text-on-surface-variant">
-          Connect a GitHub repository or upload a ZIP archive to inspect its live AST tree.
+          Upload a ZIP archive, multiple source files, or a project folder to inspect its live AST tree.
         </p>
         <div className="flex justify-center gap-2 pt-2">
           <button
             type="button"
-            onClick={() => navigate('/repositories/github')}
+            onClick={() => navigate('/repositories/upload')}
             className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold"
           >
-            Connect GitHub
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/repositories/upload')}
-            className="px-4 py-2 rounded-lg bg-surface-container text-xs font-semibold text-on-surface"
-          >
-            Upload ZIP
+            Upload Repository
           </button>
         </div>
       </div>

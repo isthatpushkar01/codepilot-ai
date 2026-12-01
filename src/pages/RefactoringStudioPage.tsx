@@ -15,7 +15,6 @@ import { AnimatedInput } from '../components/common/AnimatedInput';
 import { PatchApprovalModal } from '../components/studio/PatchApprovalModal';
 import { VersionHistoryPanel } from '../components/studio/VersionHistoryPanel';
 import { AssistantDrawer } from '../components/studio/AssistantDrawer';
-import { GitHubWorkflowModal } from '../components/studio/GitHubWorkflowModal';
 import type {
   AssistantChatMessage,
   StagedPatchProposal,
@@ -28,7 +27,7 @@ const DRAFT_STORAGE_PREFIX = 'codepilot-draft::';
 
 export function RefactoringStudioPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo, refreshWorkspace } = useWorkspace();
   const { theme } = useTheme();
   const { addToast } = useToast();
@@ -63,7 +62,7 @@ export function RefactoringStudioPage() {
   const [newFileOpen, setNewFileOpen] = useState(false);
   const [newFilePath, setNewFilePath] = useState('src/utils/helper.ts');
 
-  // Version History, Staged Patches, Assistant & GitHub
+  // Version History, Staged Patches & Assistant
   const [versions, setVersions] = useState<VersionSnapshot[]>([]);
   const [restoringVersion, setRestoringVersion] = useState(false);
   const [stagedPatches, setStagedPatches] = useState<StagedPatchProposal[]>([]);
@@ -72,20 +71,23 @@ export function RefactoringStudioPage() {
 
   const [assistantMessages, setAssistantMessages] = useState<AssistantChatMessage[]>([]);
   const [sendingAssistant, setSendingAssistant] = useState(false);
-  const [githubModalOpen, setGithubModalOpen] = useState(false);
 
   const loadWorkspaceArtifacts = useCallback(
     async (repoId: string) => {
-      if (!token) return;
+      if (!user) return;
+      const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
       const [verRes, patchRes, chatRes] = await Promise.all([
         fetch(`/api/repos/${encodeURIComponent(repoId)}/versions`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers,
         }).catch(() => null),
         fetch(`/api/patches?repoId=${encodeURIComponent(repoId)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers,
         }).catch(() => null),
         fetch(`/api/assistant/history/${encodeURIComponent(repoId)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers,
         }).catch(() => null),
       ]);
       if (verRes?.ok) {
@@ -101,20 +103,21 @@ export function RefactoringStudioPage() {
         setAssistantMessages(cd.messages || []);
       }
     },
-    [token]
+    [user, token]
   );
 
   useEffect(() => {
     let active = true;
     const loadRepo = async () => {
-      if (!activeRepo || !token) {
+      if (!activeRepo || !user) {
         setLoading(false);
         return;
       }
       setLoading(true);
       try {
         const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok && active) {
           const data = await res.json();
@@ -201,14 +204,15 @@ export function RefactoringStudioPage() {
 
   // Live debounced syntax & diagnostics check as user types
   useEffect(() => {
-    if (!activeFile || !token) return;
+    if (!activeFile || !user) return;
     const handle = window.setTimeout(async () => {
       try {
         const res = await fetch('/api/analyze/code', {
           method: 'POST',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
           body: JSON.stringify({ filePath: activeFile.path, code: currentContent }),
         });
@@ -222,7 +226,7 @@ export function RefactoringStudioPage() {
       }
     }, 650);
     return () => window.clearTimeout(handle);
-  }, [activeFile, currentContent, token, applyDiagnosticsMarkers]);
+  }, [activeFile, currentContent, user, token, applyDiagnosticsMarkers]);
 
   const handleSelectFile = (filePath: string) => {
     setSelectedPath(filePath);
@@ -264,15 +268,16 @@ export function RefactoringStudioPage() {
   };
 
   const handleSaveFile = useCallback(async () => {
-    if (!activeRepo || !activeFile || !token) return;
+    if (!activeRepo || !activeFile || !user) return;
     setSavingFile(true);
     setErrorMsg('');
     try {
       const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}/file`, {
         method: 'PUT',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           filePath: activeFile.path,
@@ -303,7 +308,7 @@ export function RefactoringStudioPage() {
     } finally {
       setSavingFile(false);
     }
-  }, [activeRepo, activeFile, token, currentContent, loadWorkspaceArtifacts, refreshWorkspace, addToast]);
+  }, [activeRepo, activeFile, user, token, currentContent, loadWorkspaceArtifacts, refreshWorkspace, addToast]);
 
   // Keyboard shortcut Ctrl/Cmd + S
   useEffect(() => {
@@ -319,14 +324,15 @@ export function RefactoringStudioPage() {
 
   const handleCreateNewFile = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!activeRepo || !token || !newFilePath.trim()) return;
+    if (!activeRepo || !user || !newFilePath.trim()) return;
     const cleanPath = newFilePath.trim().replace(/^\/+/, '');
     const starter = `// ${cleanPath}\n`;
     const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}/file`, {
       method: 'PUT',
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: JSON.stringify({ filePath: cleanPath, content: starter, summary: `Created ${cleanPath}` }),
     });
@@ -352,15 +358,16 @@ export function RefactoringStudioPage() {
       | 'generate_tests',
     linesOverride?: number[]
   ) => {
-    if (!activeFile || !token) return;
+    if (!activeFile || !user) return;
     setAiActionBusy(action);
     setErrorMsg('');
     try {
       const res = await fetch('/api/editor/ai-action', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           repoId: activeRepo?.id,
@@ -406,14 +413,15 @@ export function RefactoringStudioPage() {
     decision: 'accept' | 'accept_selected' | 'reject',
     selectedFiles?: string[]
   ) => {
-    if (!token || !activeRepo) return;
+    if (!user || !activeRepo) return;
     setDecidingPatch(true);
     try {
       const res = await fetch(`/api/patches/${encodeURIComponent(patchId)}/decision`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ decision, selectedFiles }),
       });
@@ -452,14 +460,15 @@ export function RefactoringStudioPage() {
   };
 
   const handleRestoreVersion = async (versionId: string) => {
-    if (!token || !activeRepo) return;
+    if (!user || !activeRepo) return;
     setRestoringVersion(true);
     try {
       const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}/versions/restore`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ versionId }),
       });
@@ -489,14 +498,15 @@ export function RefactoringStudioPage() {
   };
 
   const handleSendAssistant = async (prompt: string) => {
-    if (!token || !activeRepo || !activeFile) return;
+    if (!user || !activeRepo || !activeFile) return;
     setSendingAssistant(true);
     try {
       const res = await fetch('/api/assistant/chat', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           repoId: activeRepo.id,
@@ -524,15 +534,16 @@ export function RefactoringStudioPage() {
   };
 
   const handleRunVerification = async () => {
-    if (!activeFile || !token) return;
+    if (!activeFile || !user) return;
     setRunningTests(true);
     setBottomTab('tests');
     try {
       const res = await fetch('/api/testing/run', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           filePath: activeFile.path,
@@ -607,17 +618,6 @@ export function RefactoringStudioPage() {
             >
               <Icon name="difference" className="text-[15px]" />
               <span>{pendingPatches.length} Pending Diff(s)</span>
-            </button>
-          )}
-
-          {activeRepo?.sourceType === 'github' && (
-            <button
-              type="button"
-              onClick={() => setGithubModalOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/50 text-xs font-semibold text-on-surface flex items-center gap-1.5"
-            >
-              <Icon name="merge" className="text-[15px] text-primary" />
-              <span>Branches &amp; PR</span>
             </button>
           )}
 
@@ -1196,19 +1196,6 @@ export function RefactoringStudioPage() {
         onClose={() => setActivePatchModal(null)}
         onDecision={(pid, dec, sel) => void handlePatchDecision(pid, dec, sel)}
       />
-
-      {/* GitHub Branches, Commits & Pull Requests Modal */}
-      {activeRepo && activeRepo.sourceType === 'github' && (
-        <GitHubWorkflowModal
-          open={githubModalOpen}
-          onClose={() => setGithubModalOpen(false)}
-          token={token}
-          owner={activeRepo.owner}
-          repoName={activeRepo.name}
-          defaultBranch={activeRepo.branch}
-          files={files}
-        />
-      )}
     </div>
   );
 }

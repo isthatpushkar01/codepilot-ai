@@ -41,8 +41,6 @@ export function VersionHistoryPanel({
         return { text: 'AI Approved', cls: 'bg-secondary/15 text-secondary' };
       case 'restore':
         return { text: 'Restored', cls: 'bg-warning/15 text-warning' };
-      case 'github_sync':
-        return { text: 'GitHub Sync', cls: 'bg-primary/15 text-primary' };
       default:
         return { text: 'Manual Save', cls: 'bg-tertiary/15 text-tertiary' };
     }

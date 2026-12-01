@@ -10,8 +10,8 @@ const MODULES = [
   { id: 'z3', title: 'Post-Patch Validation', desc: 'Automatic TS Compiler, ESLint, and Python AST re-parsing of generated code.' },
   { id: 'security', title: 'CWE Taint Sentinel', desc: 'Static security pattern analysis for injection, secrets, eval, and unsafe deserialization.' },
   { id: 'sarif', title: 'SARIF & Merkle Ledger', desc: 'Cryptographic SHA-256 audit attestation compliant with ISO/IEC 5055.' },
-  { id: 'oauth', title: 'GitHub Repository Ingestion', desc: 'Direct GitHub API file-tree ingestion and branch indexing.' },
-  { id: 'zip', title: 'ZIP Archive Inspector', desc: 'Path-safe adm-zip extraction with real AST complexity calculation.' },
+  { id: 'auth', title: 'Neon PostgreSQL & Better Auth', desc: 'Prisma schema, transaction-local PostgreSQL RLS, email verification, and 5-role RBAC.' },
+  { id: 'upload', title: 'Repository Upload Studio', desc: 'Path-safe ZIP, multi-file, and folder uploads stored in Object Storage.' },
   { id: 'api', title: 'Server-Side Gemini Swarm', desc: '@google/genai structured multi-agent refactoring and node explanation.' },
 ];
 

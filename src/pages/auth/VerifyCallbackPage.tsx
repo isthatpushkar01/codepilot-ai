@@ -9,12 +9,12 @@ import { useToast } from '../../context/ToastContext';
 export function VerifyCallbackPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { completeEmailVerificationCode, checkVerificationAndActivate, user } = useAuth();
+  const { verifyEmailToken, user } = useAuth();
   const { addToast } = useToast();
 
   const processedRef = useRef(false);
-  const [state, setState] = useState<'verifying' | 'verified_needs_login' | 'error'>('verifying');
-  const [message, setMessage] = useState('Validating your email verification link...');
+  const [state, setState] = useState<'verifying' | 'verified' | 'error'>('verifying');
+  const [message, setMessage] = useState('Validating your verification token with Better Auth...');
 
   useEffect(() => {
     if (processedRef.current) return;
@@ -26,50 +26,33 @@ export function VerifyCallbackPage() {
         return;
       }
 
-      const oobCode = searchParams.get('oobCode');
-      const mode = searchParams.get('mode');
-
-      if (oobCode && (!mode || mode === 'verifyEmail')) {
-        const res = await completeEmailVerificationCode(oobCode);
-        if (res.ok && res.activated) {
-          addToast({
-            title: 'Account Verified',
-            description: 'Welcome to CodePilot AI.',
-            variant: 'success',
-          });
-          navigate('/overview', { replace: true });
-          return;
-        }
-        if (res.ok) {
-          setState('verified_needs_login');
-          setMessage('Your email address has been verified! Sign in with your credentials to enter your workspace.');
-          return;
-        }
+      const tokenParam = searchParams.get('token') || '';
+      if (!tokenParam) {
         setState('error');
-        setMessage(res.error || 'The verification link is invalid or expired.');
+        setMessage('Missing verification token in callback URL.');
         return;
       }
 
-      // Firebase hosted handler redirected back without oobCode
-      const check = await checkVerificationAndActivate();
-      if (check.verified && check.ok) {
+      const res = await verifyEmailToken(tokenParam);
+      if (res.ok && res.verified) {
+        setState('verified');
+        setMessage(
+          res.message || 'Your email address is verified and your account is now active.'
+        );
         addToast({
-          title: 'Account Activated',
-          description: 'Email verification confirmed.',
+          title: 'Email Verified & Activated',
+          description: 'Sign in with your verified account to open your workspace.',
           variant: 'success',
         });
-        navigate('/overview', { replace: true });
         return;
       }
 
-      setState('verified_needs_login');
-      setMessage(
-        'If you clicked the verification link from your email, sign in to activate your verified session.'
-      );
+      setState('error');
+      setMessage(res.error || 'This verification link is invalid or has expired.');
     };
 
     void run();
-  }, [searchParams, completeEmailVerificationCode, checkVerificationAndActivate, navigate, addToast, user]);
+  }, [searchParams, verifyEmailToken, navigate, addToast, user]);
 
   return (
     <AuthLayout maxWidthClass="max-w-md">
@@ -81,7 +64,7 @@ export function VerifyCallbackPage() {
           </div>
         )}
 
-        {state === 'verified_needs_login' && (
+        {state === 'verified' && (
           <>
             <div className="w-12 h-12 rounded-2xl bg-tertiary/15 border border-tertiary/40 mx-auto flex items-center justify-center">
               <Icon name="verified" className="text-[26px] text-tertiary" />

@@ -9,14 +9,12 @@ import { useToast } from '../../context/ToastContext';
 
 export function ForgotPasswordPage() {
   const navigate = useNavigate();
-  const { requestPasswordReset } = useAuth();
+  const { requestPasswordReset, emailProviderStatus } = useAuth();
   const { addToast } = useToast();
 
   const [email, setEmail] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
-
-  const ssoDetected = email.includes('.corp') || email.includes('enterprise');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,16 +34,14 @@ export function ForgotPasswordPage() {
     }
 
     addToast({
-      title: 'Recovery Request Recorded',
-      description: res.message || `Check ${email.trim()} for next steps.`,
+      title: 'Recovery Email Sent',
+      description: res.message || `Check ${email.trim()} for your reset link.`,
       variant: 'success',
     });
 
     navigate('/auth/check-email', {
       state: {
-        email: email.trim(),
-        enclaveToken: res.enclaveToken,
-        expiresInSeconds: res.expiresInSeconds ?? 900,
+        email: email.trim().toLowerCase(),
         message: res.message,
       },
     });
@@ -63,9 +59,16 @@ export function ForgotPasswordPage() {
             Forgot your password?
           </h1>
           <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
-            Enter your account email to issue a 15-minute cryptographic password reset token. Google Sign-In accounts manage passwords directly through Google.
+            Enter your verified account email to receive a time-limited Better Auth password reset link.
           </p>
         </div>
+
+        {!emailProviderStatus.configured && (
+          <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start gap-2">
+            <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
+            <span>{emailProviderStatus.message}</span>
+          </div>
+        )}
 
         {errorMsg && (
           <div className="p-3 rounded-xl bg-error/15 border border-error/40 text-xs text-error flex items-center gap-2">
@@ -75,33 +78,26 @@ export function ForgotPasswordPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="font-mono-code text-[11px] font-medium text-on-surface-variant">
-                Organization Email
-              </span>
-              {ssoDetected && (
-                <span className="px-1.5 py-0.5 rounded bg-secondary/15 text-secondary font-mono-code text-[10px] font-bold">
-                  SSO DETECTED
-                </span>
-              )}
-            </div>
-            <AnimatedInput
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.dev"
-              required
-              className="font-mono-code"
-            />
-          </div>
+          <AnimatedInput
+            label="Account Email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@company.dev"
+            required
+            className="font-mono-code"
+          />
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !emailProviderStatus.configured}
             className="w-full h-10 rounded-xl bg-primary text-on-primary font-semibold hover:opacity-95 disabled:opacity-60 flex items-center justify-center"
           >
-            {submitting ? <GlobalLoader variant="inline" message="Issuing Recovery Token..." /> : 'Request Recovery Token'}
+            {submitting ? (
+              <GlobalLoader variant="inline" message="Sending Reset Link..." />
+            ) : (
+              'Send Password Reset Link'
+            )}
           </button>
         </form>
 

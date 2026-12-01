@@ -6,22 +6,22 @@ import { useAuth } from '../context/AuthContext';
 
 const HELP_GUIDES = [
   {
-    id: 'zip',
+    id: 'upload',
     category: 'Ingestion',
     icon: 'upload_file',
-    title: 'How ZIP Archive Inspection Works',
+    title: 'Uploading ZIP Archives, Files & Project Folders',
     summary:
-      'Upload a local .zip archive under 20 MB. CodePilot safely extracts supported source files (.ts, .tsx, .js, .jsx, .py, .go, .rs), enforces Zip-Slip path guards, skips node_modules/.git, and computes real AST complexity & findings.',
+      'Upload local .zip archives, multiple source files, or an entire project directory up to 25 MB. CodePilot blocks Zip-Slip traversal and executables, skips node_modules/.git, stores objects safely, and computes real AST metrics.',
     route: '/repositories/upload',
   },
   {
-    id: 'github',
+    id: 'explorer',
     category: 'Ingestion',
-    icon: 'hub',
-    title: 'Connecting a GitHub Repository',
+    icon: 'folder_open',
+    title: 'Browsing Uploaded Directory Trees & Downloading Files',
     summary:
-      'Enter any public owner/repo slug or GitHub URL (with optional Personal Access Token for higher API limits or private repositories) to pull source files and run full AST indexing.',
-    route: '/repositories/github',
+      'Inspect nested folder structures inside Repository Explorer, preview files in read-only Monaco Editor, review static findings, or download individual source files.',
+    route: '/repositories/explorer',
   },
   {
     id: 'ast',
@@ -42,12 +42,12 @@ const HELP_GUIDES = [
     route: '/multi-agent-center',
   },
   {
-    id: 'firebase',
+    id: 'neon-auth',
     category: 'Authentication',
     icon: 'security',
-    title: 'Firebase Auth & Firestore Integration Status',
+    title: 'Neon PostgreSQL, Better Auth & RBAC Status',
     summary:
-      'CodePilot supports Google Sign-In via Firebase Authentication verified server-side with Google RS256 JWKS alongside HttpOnly session isolation and owner-scoped Firestore rules.',
+      'CodePilot isolates workspaces inside Neon PostgreSQL using Prisma ORM, transaction-local PostgreSQL Row-Level Security (RLS), verified Better Auth sessions, and 5-tier Role-Based Access Control.',
     route: '/settings',
   },
   {

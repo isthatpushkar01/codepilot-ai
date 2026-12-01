@@ -57,7 +57,7 @@ interface RepoFileItem {
 
 export function AstGraphPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo } = useWorkspace();
   const { theme } = useTheme();
   const { addToast } = useToast();
@@ -72,14 +72,15 @@ export function AstGraphPage() {
   useEffect(() => {
     let active = true;
     const loadRepo = async () => {
-      if (!activeRepo || !token) {
+      if (!activeRepo || !user) {
         setLoading(false);
         return;
       }
       setLoading(true);
       try {
         const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok && active) {
           const data = await res.json();
@@ -97,7 +98,7 @@ export function AstGraphPage() {
     return () => {
       active = false;
     };
-  }, [activeRepo, token]);
+  }, [activeRepo, user, token]);
 
   const activeFile = files.find((f) => f.path === selectedFilePath) || files[0] || null;
 
@@ -172,6 +173,7 @@ export function AstGraphPage() {
     try {
       const res = await fetch('/api/agents/explain-node', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
           ...(token ? { Authorization: `Bearer ${token}` } : {}),

@@ -25,7 +25,7 @@ interface RunRecord {
 }
 
 export function HistoryPage() {
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo } = useWorkspace();
   const { addToast } = useToast();
 
@@ -41,20 +41,21 @@ export function HistoryPage() {
   useEffect(() => {
     let active = true;
     const loadRuns = async () => {
-      if (!token) {
+      if (!user) {
         setLoading(false);
         return;
       }
       setLoading(true);
       try {
+        const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
         const [res, audRes] = await Promise.all([
           fetch('/api/runs', {
             credentials: 'include',
-            headers: { Authorization: `Bearer ${token}` },
+            headers,
           }),
           fetch('/api/audit-events', {
             credentials: 'include',
-            headers: { Authorization: `Bearer ${token}` },
+            headers,
           }).catch(() => null),
         ]);
         if (res.ok && active) {
@@ -78,7 +79,7 @@ export function HistoryPage() {
     return () => {
       active = false;
     };
-  }, [token]);
+  }, [user, token]);
 
   const filteredRuns = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -140,7 +141,7 @@ export function HistoryPage() {
             Run Ledger &amp; Audit Trail
           </h1>
           <p className="text-sm text-on-surface-variant mt-1">
-            Track repository uploads, GitHub imports, AST scans, and refactoring verification snapshots.
+            Track repository uploads, AST scans, security audits, and refactoring verification snapshots.
           </p>
         </div>
 
@@ -261,7 +262,7 @@ export function HistoryPage() {
                 {filteredRuns.length === 0 && (
                   <tr>
                     <td colSpan={4} className="py-8 text-center text-xs text-on-surface-variant">
-                      No analysis runs logged yet. Upload a ZIP archive or connect a GitHub repository to record runs.
+                      No analysis runs logged yet. Upload a repository archive, files, or folder to record runs.
                     </td>
                   </tr>
                 )}
@@ -327,7 +328,7 @@ export function HistoryPage() {
       <section className="rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-geist text-base font-semibold text-on-surface">
-            Security, GitHub &amp; Version Audit Events ({auditEvents.length})
+            Security, Repository &amp; Version Audit Events ({auditEvents.length})
           </h2>
           <span className="text-[11px] font-mono-code text-on-surface-variant">
             User-attributed immutable activity feed
@@ -335,7 +336,7 @@ export function HistoryPage() {
         </div>
         {auditEvents.length === 0 ? (
           <div className="text-xs text-on-surface-variant py-4 text-center">
-            No version saves, patch approvals, or GitHub actions logged yet.
+            No version saves, patch approvals, or repository actions logged yet.
           </div>
         ) : (
           <div className="space-y-2 max-h-64 overflow-y-auto codepilot-scrollbar">

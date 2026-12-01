@@ -9,7 +9,7 @@ import { useToast } from '../../context/ToastContext';
 
 export function SignUpPage() {
   const navigate = useNavigate();
-  const { signup, loginWithGoogle, loginWithDemoAccount } = useAuth();
+  const { signup, databaseStatus } = useAuth();
   const { addToast } = useToast();
 
   const [name, setName] = useState('');
@@ -68,52 +68,20 @@ export function SignUpPage() {
       return;
     }
 
-    if (res.pendingVerification) {
-      addToast({
-        title: 'Verification Email Sent',
-        description: `Click the activation link sent to ${email.trim()} to unlock your workspace.`,
-        variant: 'info',
-      });
-      navigate('/auth/verify-pending', { replace: true });
-      return;
-    }
-
     addToast({
-      title: 'Workspace Created',
-      description: `Welcome to CodePilot AI, ${name.trim()}.`,
-      variant: 'success',
+      title: res.emailProviderConfigured ? 'Verification Email Sent' : 'Account Pending Verification',
+      description:
+        res.message || `Click the activation link sent to ${email.trim()} to unlock your workspace.`,
+      variant: res.emailProviderConfigured ? 'info' : 'warning',
     });
-    navigate('/overview');
-  };
-
-  const handleGoogleSignUp = async () => {
-    setErrorMsg('');
-    setSubmitting(true);
-    const res = await loginWithGoogle();
-    setSubmitting(false);
-    if (!res.ok) {
-      setErrorMsg(res.error || 'Google Sign-In failed.');
-      return;
-    }
-    addToast({
-      title: 'Workspace Initialized with Google',
-      description: 'Firebase & Firestore workspace synced.',
-      variant: 'success',
+    navigate('/auth/verify-pending', {
+      replace: true,
+      state: {
+        email: email.trim().toLowerCase(),
+        emailProviderConfigured: res.emailProviderConfigured,
+        message: res.message,
+      },
     });
-    navigate('/overview');
-  };
-
-  const handleDemoAccess = async () => {
-    setErrorMsg('');
-    setSubmitting(true);
-    const res = await loginWithDemoAccount();
-    setSubmitting(false);
-    if (res.ok) {
-      addToast({ title: 'Signed in to Workspace Sandbox', variant: 'success' });
-      navigate('/overview');
-    } else {
-      setErrorMsg(res.error || 'Demo sign in failed.');
-    }
   };
 
   return (
@@ -124,9 +92,18 @@ export function SignUpPage() {
             Create your CodePilot AI account
           </h1>
           <p className="text-xs text-on-surface-variant mt-1">
-            Initialize an isolated workspace for AST inspection, multi-agent refactoring, and security triage.
+            Initialize an isolated workspace backed by Neon PostgreSQL, Better Auth email verification, and Role-Based Access Control.
           </p>
         </div>
+
+        {!databaseStatus.configured && (
+          <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start gap-2">
+            <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
+            <span>
+              Neon PostgreSQL is not configured yet (<code>DATABASE_URL</code> missing). Configure Secrets before registering accounts.
+            </span>
+          </div>
+        )}
 
         {errorMsg && (
           <div className="p-3 rounded-xl bg-error/15 border border-error/40 text-xs text-error flex items-center gap-2">
@@ -134,22 +111,6 @@ export function SignUpPage() {
             <span>{errorMsg}</span>
           </div>
         )}
-
-        <button
-          type="button"
-          onClick={handleGoogleSignUp}
-          disabled={submitting}
-          className="w-full h-10 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 text-xs font-semibold text-on-surface flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
-        >
-          <Icon name="verified_user" className="text-[16px] text-secondary" />
-          <span>Continue with Google</span>
-        </button>
-
-        <div className="relative flex items-center">
-          <div className="flex-1 border-t border-outline-variant/40" />
-          <span className="px-3 text-[11px] font-mono-code text-on-surface-variant">or register with email</span>
-          <div className="flex-1 border-t border-outline-variant/40" />
-        </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -181,7 +142,7 @@ export function SignUpPage() {
               className="font-mono-code"
             />
             <AnimatedInput
-              label="Role"
+              label="Engineering Title"
               type="text"
               value={role}
               onChange={(e) => setRole(e.target.value)}
@@ -243,28 +204,12 @@ export function SignUpPage() {
             className="w-full h-10 rounded-xl bg-primary text-on-primary font-semibold hover:opacity-95 transition-opacity disabled:opacity-60 flex items-center justify-center"
           >
             {submitting ? (
-              <GlobalLoader variant="inline" message="Provisioning Workspace..." />
+              <GlobalLoader variant="inline" message="Creating Account..." />
             ) : (
-              'Create Account'
+              'Create Account & Send Verification'
             )}
           </button>
         </form>
-
-        <div className="relative flex items-center py-1">
-          <div className="flex-1 border-t border-outline-variant/40" />
-          <span className="px-3 text-[11px] font-mono-code text-on-surface-variant">or</span>
-          <div className="flex-1 border-t border-outline-variant/40" />
-        </div>
-
-        <button
-          type="button"
-          onClick={handleDemoAccess}
-          disabled={submitting}
-          className="w-full h-10 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/50 text-xs font-semibold text-on-surface flex items-center justify-center gap-2 disabled:opacity-60"
-        >
-          <Icon name="rocket_launch" className="text-[16px] text-secondary" />
-          <span>Try Sample Workspace (developer@codepilot.dev)</span>
-        </button>
 
         <div className="pt-2 border-t border-outline-variant/35 flex items-center justify-between text-xs text-on-surface-variant">
           <span>Already have an account?</span>

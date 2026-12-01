@@ -39,7 +39,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
   const { theme, toggleTheme } = useTheme();
   const { addToast } = useToast();
-  const { user, logout, firebaseStatus } = useAuth();
+  const { user, logout, databaseStatus } = useAuth();
   const {
     repos,
     activeRepo,
@@ -380,17 +380,10 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                   <div className="mt-1 pt-1 border-t border-outline-variant/30 flex gap-1">
                     <button
                       type="button"
-                      onClick={() => navigate('/repositories/github')}
+                      onClick={() => navigate('/repositories/upload')}
                       className="flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-primary hover:bg-primary/10"
                     >
-                      + GitHub Repo
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigate('/repositories/upload')}
-                      className="flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-secondary hover:bg-secondary/10"
-                    >
-                      + Upload ZIP
+                      + Upload Repository
                     </button>
                   </div>
                 </div>
@@ -428,7 +421,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/45 text-xs font-medium text-on-surface transition-colors whitespace-nowrap"
             >
               <Icon name="upload_file" className="text-[16px] text-secondary" />
-              <span>Upload ZIP</span>
+              <span>Upload Repo</span>
             </button>
 
             <button
@@ -567,6 +560,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                     <div className="text-[11px] font-mono-code text-on-surface-variant truncate">
                       {user?.email}
                     </div>
+                    <div className="mt-1 inline-block px-1.5 py-0.5 rounded bg-primary/15 text-primary font-mono-code text-[10px] font-bold">
+                      {user?.systemRole || 'DEVELOPER'}
+                    </div>
                   </div>
                   <button
                     type="button"
@@ -607,12 +603,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
         </header>
 
-        {/* Honest Firebase Provisioning Status Banner when Firebase is not yet configured */}
-        {!firebaseStatus.configured && location.pathname === '/settings' && (
+        {/* Honest Neon PostgreSQL status banner when DATABASE_URL is not configured yet */}
+        {!databaseStatus.configured && location.pathname === '/settings' && (
           <div className="mx-4 lg:mx-6 mt-4 p-3 rounded-xl bg-warning/10 border border-warning/35 text-xs text-on-surface flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Icon name="info" className="text-[18px] text-warning shrink-0" />
-              <span>{firebaseStatus.message}</span>
+              <span>{databaseStatus.message}</span>
             </div>
           </div>
         )}

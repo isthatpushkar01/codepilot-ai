@@ -34,17 +34,18 @@ export function OverviewPage() {
   const [runsCount, setRunsCount] = useState(0);
 
   useEffect(() => {
-    if (!token) {
+    if (!user) {
       setLoadingTelemetry(false);
       return;
     }
     let active = true;
     setLoadingTelemetry(true);
+    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
     Promise.all([
-      fetch('/api/findings', { headers: { Authorization: `Bearer ${token}` } }).then((r) =>
+      fetch('/api/findings', { credentials: 'include', headers }).then((r) =>
         r.ok ? r.json() : { findings: [] }
       ),
-      fetch('/api/runs', { headers: { Authorization: `Bearer ${token}` } }).then((r) =>
+      fetch('/api/runs', { credentials: 'include', headers }).then((r) =>
         r.ok ? r.json() : { runs: [] }
       ),
     ])
@@ -60,7 +61,7 @@ export function OverviewPage() {
     return () => {
       active = false;
     };
-  }, [token, repos.length]);
+  }, [user, token, repos.length]);
 
   const filteredRepos = useMemo(() => {
     if (langFilter === 'All') return repos;
@@ -173,19 +174,11 @@ export function OverviewPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => navigate('/repositories/github')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/50 hover:border-primary/50 text-xs font-semibold text-on-surface transition-colors"
-          >
-            <Icon name="add_circle" className="text-[17px] text-primary" />
-            <span>Connect GitHub</span>
-          </button>
-          <button
-            type="button"
             onClick={() => navigate('/repositories/upload')}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/50 hover:border-secondary/50 text-xs font-semibold text-on-surface transition-colors"
           >
             <Icon name="upload_file" className="text-[17px] text-secondary" />
-            <span>Upload ZIP</span>
+            <span>Upload Repository</span>
           </button>
           <button
             type="button"
@@ -227,7 +220,7 @@ export function OverviewPage() {
             <span className="text-xs font-mono-code text-tertiary font-semibold">Active</span>
           </div>
           <div className="mt-2 text-[11px] text-on-surface-variant">
-            {repos.filter((r) => r.sourceType === 'github').length} GitHub · {repos.filter((r) => r.sourceType !== 'github').length} Local/Sample
+            {repos.filter((r) => r.sourceType !== 'sample').length} Uploaded · {repos.filter((r) => r.sourceType === 'sample').length} Starter
           </div>
         </div>
 

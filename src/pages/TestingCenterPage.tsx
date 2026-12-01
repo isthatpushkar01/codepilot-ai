@@ -24,7 +24,7 @@ const DEFAULT_PY_SOURCE = `def sanitize_token(raw: str) -> str:
 `;
 
 export function TestingCenterPage() {
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo } = useWorkspace();
   const { theme } = useTheme();
   const { addToast } = useToast();
@@ -45,9 +45,10 @@ export function TestingCenterPage() {
   }, []);
 
   useEffect(() => {
-    if (!activeRepo || !token) return;
+    if (!activeRepo || !user) return;
     fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}`, {
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -58,17 +59,18 @@ export function TestingCenterPage() {
         }
       })
       .catch(() => {});
-  }, [activeRepo, token]);
+  }, [activeRepo, user, token]);
 
   const handleRunTests = async () => {
-    if (!token) return;
+    if (!user) return;
     setRunning(true);
     try {
       const res = await fetch('/api/testing/run', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           language,

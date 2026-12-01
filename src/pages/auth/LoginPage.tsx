@@ -10,7 +10,7 @@ import { useToast } from '../../context/ToastContext';
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, loginWithGoogle, loginWithDemoAccount, firebaseStatus } = useAuth();
+  const { login, databaseStatus } = useAuth();
   const { addToast } = useToast();
 
   const redirectTo = (location.state as { from?: string } | null)?.from || '/overview';
@@ -52,41 +52,7 @@ export function LoginPage() {
 
     addToast({
       title: 'Signed in to CodePilot AI',
-      description: 'Workspace session verified.',
-      variant: 'success',
-    });
-    navigate(redirectTo, { replace: true });
-  };
-
-  const handleGoogleSignIn = async () => {
-    setErrorMsg('');
-    setLoading(true);
-    const res = await loginWithGoogle();
-    setLoading(false);
-    if (!res.ok) {
-      setErrorMsg(res.error || 'Google Sign-In failed.');
-      return;
-    }
-    addToast({
-      title: 'Signed in with Google',
-      description: 'Firebase & Firestore workspace synced.',
-      variant: 'success',
-    });
-    navigate(redirectTo, { replace: true });
-  };
-
-  const handleDemoSignIn = async () => {
-    setErrorMsg('');
-    setLoading(true);
-    const res = await loginWithDemoAccount();
-    setLoading(false);
-    if (!res.ok) {
-      setErrorMsg(res.error || 'Demo sign in failed.');
-      return;
-    }
-    addToast({
-      title: 'Signed in to Sample Workspace',
-      description: 'Loaded starter TypeScript & Python AST repositories.',
+      description: 'Authenticated PostgreSQL session initialized.',
       variant: 'success',
     });
     navigate(redirectTo, { replace: true });
@@ -105,7 +71,7 @@ export function LoginPage() {
               Verify syntax trees, isolate vulnerabilities, and review diffs in one studio.
             </h2>
             <p className="text-xs text-on-surface-variant mt-2 leading-relaxed">
-              Every workspace isolates your repositories, AST graphs, and AI refactoring runs behind authenticated API routes.
+              Every workspace isolates uploaded repositories, AST graphs, and refactoring runs with Better Auth sessions and Neon PostgreSQL Row-Level Security.
             </p>
           </div>
 
@@ -119,7 +85,7 @@ export function LoginPage() {
               <span className="text-tertiary font-semibold">Active</span>
             </div>
             <div className="flex justify-between text-on-surface">
-              <span>7-Agent Gemini Swarm</span>
+              <span>11-Agent Gemini Swarm</span>
               <span className="text-secondary font-semibold">Server-Side</span>
             </div>
           </div>
@@ -127,12 +93,12 @@ export function LoginPage() {
           <div className="p-3.5 rounded-xl bg-surface-container-lowest/80 dark:bg-surface-container/60 border border-outline-variant/40 text-xs text-on-surface-variant leading-relaxed">
             <div className="font-semibold text-on-surface mb-1 flex items-center gap-1.5">
               <Icon
-                name={firebaseStatus.configured ? 'verified_user' : 'info'}
-                className={`text-[15px] ${firebaseStatus.configured ? 'text-tertiary' : 'text-warning'}`}
+                name={databaseStatus.connected ? 'verified_user' : 'info'}
+                className={`text-[15px] ${databaseStatus.connected ? 'text-tertiary' : 'text-warning'}`}
               />
-              <span>Auth Provider Status</span>
+              <span>Neon PostgreSQL &amp; Better Auth Status</span>
             </div>
-            <p className="text-[11px]">{firebaseStatus.message}</p>
+            <p className="text-[11px]">{databaseStatus.message}</p>
           </div>
         </div>
 
@@ -143,9 +109,18 @@ export function LoginPage() {
               Sign in to CodePilot AI
             </h1>
             <p className="text-xs text-on-surface-variant mt-1">
-              Sign in with Google, enter your email credentials, or launch the pre-seeded developer sandbox
+              Enter your verified workspace email and password to access your repositories and AST studio
             </p>
           </div>
+
+          {!databaseStatus.configured && (
+            <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start gap-2">
+              <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
+              <span>
+                Neon PostgreSQL secret (<code>DATABASE_URL</code>) is not configured yet. Set it in AI Studio Secrets before signing in.
+              </span>
+            </div>
+          )}
 
           {errorMsg && (
             <div className="p-3 rounded-xl bg-error/15 border border-error/40 text-xs text-error flex items-center gap-2">
@@ -154,93 +129,63 @@ export function LoginPage() {
             </div>
           )}
 
-          <div className="space-y-4">
-            <button
-              type="button"
-              onClick={handleGoogleSignIn}
-              disabled={loading}
-              className="w-full h-10 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 text-xs font-semibold text-on-surface flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
-            >
-              <Icon name="verified_user" className="text-[16px] text-secondary" />
-              <span>Continue with Google</span>
-            </button>
+          <form onSubmit={handleSignIn} className="space-y-4 text-xs">
+            <AnimatedInput
+              label="Email Address"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@company.dev"
+              required
+              className="font-mono-code"
+            />
 
-            <div className="relative flex items-center">
-              <div className="flex-1 border-t border-outline-variant/40" />
-              <span className="px-3 text-[11px] font-mono-code text-on-surface-variant">or email</span>
-              <div className="flex-1 border-t border-outline-variant/40" />
-            </div>
-
-            <form onSubmit={handleSignIn} className="space-y-4 text-xs">
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="font-mono-code text-[11px] font-medium text-on-surface-variant">
+                  Password
+                </span>
+                <Link
+                  to="/auth/forgot-password"
+                  className="font-mono-code text-[11px] text-primary hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <AnimatedInput
-                label="Email Address"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.dev"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
                 required
                 className="font-mono-code"
-              />
-
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-mono-code text-[11px] font-medium text-on-surface-variant">
-                    Password
-                  </span>
-                  <Link
-                    to="/auth/forgot-password"
-                    className="font-mono-code text-[11px] text-primary hover:underline"
+                rightElement={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="text-on-surface-variant hover:text-on-surface p-1"
+                    aria-label="Toggle password visibility"
                   >
-                    Forgot password?
-                  </Link>
-                </div>
-                <AnimatedInput
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  required
-                  className="font-mono-code"
-                  rightElement={
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((v) => !v)}
-                      className="text-on-surface-variant hover:text-on-surface p-1"
-                      aria-label="Toggle password visibility"
-                    >
-                      <Icon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
-                    </button>
-                  }
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full h-10 rounded-xl bg-primary text-on-primary font-semibold hover:opacity-95 transition-opacity disabled:opacity-60 flex items-center justify-center"
-              >
-                {loading ? <GlobalLoader variant="inline" message="Authenticating..." /> : 'Sign In'}
-              </button>
-            </form>
-          </div>
-
-          <div className="space-y-3">
-            <button
-              type="button"
-              onClick={handleDemoSignIn}
-              disabled={loading}
-              className="w-full h-10 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/50 text-xs font-semibold text-on-surface flex items-center justify-center gap-2 disabled:opacity-60"
-            >
-              <Icon name="rocket_launch" className="text-[16px] text-secondary" />
-              <span>Sign In with Sample Account (developer@codepilot.dev)</span>
-            </button>
-
-            <div className="pt-2 border-t border-outline-variant/35 flex items-center justify-between text-xs text-on-surface-variant">
-              <span>New to CodePilot AI?</span>
-              <Link to="/auth/signup" className="font-semibold text-primary hover:underline">
-                Create Account →
-              </Link>
+                    <Icon name={showPassword ? 'visibility_off' : 'visibility'} className="text-[18px]" />
+                  </button>
+                }
+              />
             </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full h-10 rounded-xl bg-primary text-on-primary font-semibold hover:opacity-95 transition-opacity disabled:opacity-60 flex items-center justify-center"
+            >
+              {loading ? <GlobalLoader variant="inline" message="Authenticating..." /> : 'Sign In'}
+            </button>
+          </form>
+
+          <div className="pt-3 border-t border-outline-variant/35 flex items-center justify-between text-xs text-on-surface-variant">
+            <span>New to CodePilot AI?</span>
+            <Link to="/auth/signup" className="font-semibold text-primary hover:underline">
+              Create Verified Account →
+            </Link>
           </div>
         </div>
       </div>

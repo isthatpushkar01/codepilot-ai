@@ -29,9 +29,8 @@ export function CommandPaletteModal({ open, onClose }: CommandPaletteModalProps)
   const items: PaletteItem[] = useMemo(() => {
     const navItems: PaletteItem[] = [
       { id: 'nav-overview', group: 'Navigation', title: 'Overview Dashboard', subtitle: '/overview · Telemetry & KPIs', icon: 'space_dashboard', onSelect: () => navigate('/overview') },
-      { id: 'nav-repos', group: 'Navigation', title: 'Repositories & VCS', subtitle: '/repositories · Workspace Index', icon: 'folder_code', onSelect: () => navigate('/repositories') },
-      { id: 'nav-github', group: 'Navigation', title: 'Connect GitHub Repository', subtitle: '/repositories/github · Import Public/Authorized Repo', icon: 'hub', onSelect: () => navigate('/repositories/github') },
-      { id: 'nav-upload', group: 'Navigation', title: 'Upload ZIP Repository', subtitle: '/repositories/upload · Real Archive Inspection', icon: 'upload_file', onSelect: () => navigate('/repositories/upload') },
+      { id: 'nav-repos', group: 'Navigation', title: 'Repositories & Uploads', subtitle: '/repositories · Workspace Index', icon: 'folder_code', onSelect: () => navigate('/repositories') },
+      { id: 'nav-upload', group: 'Navigation', title: 'Upload Repository', subtitle: '/repositories/upload · ZIP, Multi-File & Folder Upload', icon: 'upload_file', onSelect: () => navigate('/repositories/upload') },
       { id: 'nav-explorer', group: 'Navigation', title: 'Repository Explorer', subtitle: '/repositories/explorer · Source Tree & Monaco Preview', icon: 'folder_open', onSelect: () => navigate('/repositories/explorer') },
       { id: 'nav-ast', group: 'Navigation', title: 'AST Explorer', subtitle: '/ast-explorer · Real Parser & Inspector', icon: 'account_tree', onSelect: () => navigate('/ast-explorer') },
       { id: 'nav-ast-graph', group: 'Navigation', title: 'AST Interactive Graph', subtitle: '/ast-explorer/graph · React Flow Call/AST Graph', icon: 'bubble_chart', onSelect: () => navigate('/ast-explorer/graph') },

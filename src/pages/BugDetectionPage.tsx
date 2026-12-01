@@ -27,7 +27,7 @@ interface FindingRecord {
 
 export function BugDetectionPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo } = useWorkspace();
   const { addToast } = useToast();
 
@@ -42,7 +42,7 @@ export function BugDetectionPage() {
   useEffect(() => {
     let active = true;
     const loadFindings = async () => {
-      if (!token) {
+      if (!user) {
         setLoading(false);
         return;
       }
@@ -50,7 +50,7 @@ export function BugDetectionPage() {
       try {
         const res = await fetch('/api/findings', {
           credentials: 'include',
-          headers: { Authorization: `Bearer ${token}` },
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok && active) {
           const data = await res.json();
@@ -76,7 +76,7 @@ export function BugDetectionPage() {
     return () => {
       active = false;
     };
-  }, [token, activeRepo?.id]);
+  }, [user, token, activeRepo?.id]);
 
   const scopedFindings = useMemo(() => {
     if (!activeRepo) return findings;
@@ -113,14 +113,14 @@ export function BugDetectionPage() {
   }, [scopedFindings]);
 
   const handleTriage = async (finding: FindingRecord) => {
-    if (!token) return;
+    if (!user) return;
     try {
       const res = await fetch('/api/findings/triage', {
         method: 'POST',
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ findingId: finding.id, triaged: true }),
       });

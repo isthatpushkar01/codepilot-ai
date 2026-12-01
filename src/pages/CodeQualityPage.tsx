@@ -35,7 +35,7 @@ interface FileMetric {
 
 export function CodeQualityPage() {
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo, refreshWorkspace } = useWorkspace();
   const { addToast } = useToast();
 
@@ -49,7 +49,7 @@ export function CodeQualityPage() {
   useEffect(() => {
     let active = true;
     const loadRepo = async () => {
-      if (!activeRepo || !token) {
+      if (!activeRepo || !user) {
         setLoading(false);
         return;
       }
@@ -57,7 +57,7 @@ export function CodeQualityPage() {
       try {
         const res = await fetch(`/api/repos/${encodeURIComponent(activeRepo.id)}`, {
           credentials: 'include',
-          headers: { Authorization: `Bearer ${token}` },
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok && active) {
           const data = await res.json();
@@ -73,7 +73,7 @@ export function CodeQualityPage() {
     return () => {
       active = false;
     };
-  }, [activeRepo, token]);
+  }, [activeRepo, user, token]);
 
   const allIssues = useMemo(() => {
     return files.flatMap((f) => f.analysis?.findings || []);

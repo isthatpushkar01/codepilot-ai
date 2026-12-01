@@ -136,7 +136,7 @@ const AGENT_SPECS = [
 
 export function AgentDetailPage() {
   const { agentId } = useParams<{ agentId: string }>();
-  const { token } = useAuth();
+  const { user, token } = useAuth();
   const { activeRepo, refreshWorkspace } = useWorkspace();
   const { theme } = useTheme();
   const { addToast } = useToast();
@@ -159,7 +159,7 @@ export function AgentDetailPage() {
   }, []);
 
   const handleRunAgentJob = async () => {
-    if (!activeRepo || !token) return;
+    if (!activeRepo || !user) return;
     streamAbortRef.current?.abort();
     const controller = new AbortController();
     streamAbortRef.current = controller;
@@ -176,7 +176,7 @@ export function AgentDetailPage() {
         signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           repoId: activeRepo.id,
@@ -198,7 +198,7 @@ export function AgentDetailPage() {
           signal: controller.signal,
           headers: {
             Accept: 'text/event-stream',
-            Authorization: `Bearer ${token}`,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
         }
       );
@@ -268,7 +268,7 @@ export function AgentDetailPage() {
     decision: 'accept' | 'accept_selected' | 'reject',
     selectedFiles?: string[]
   ) => {
-    if (!token) return;
+    if (!user) return;
     setDecidingPatch(true);
     try {
       const res = await fetch(`/api/patches/${encodeURIComponent(id)}/decision`, {
@@ -276,7 +276,7 @@ export function AgentDetailPage() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ decision, selectedFiles }),
       });
