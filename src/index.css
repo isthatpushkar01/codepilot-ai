@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   CodePilot AI Unified Dual-Theme System
+   Light Theme: #F7F8FC, #FFFFFF, #17132D, Royal Purple #6538D7, Cyan #35C6E8
+   Dark Theme: Midnight Navy #10121C, Deep Slate #191D2B, #7047D7, #9857FF, #35C6E8
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+  --color-surface: #F7F8FC;
+  --color-surface-dim: #E6EBF5;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #EFF2F9;
+  --color-surface-container: #E7ECF7;
+  --color-surface-container-high: #DCE3F2;
+  --color-surface-container-highest: #D0DAEC;
+  --color-background: #F7F8FC;
+  --color-on-surface: #17132D;
+  --color-on-surface-variant: #4B4666;
+  --color-on-background: #17132D;
+  --color-inverse-surface: #191D2B;
+  --color-inverse-on-surface: #F7F8FC;
+  --color-outline: #797391;
+  --color-outline-variant: #D3D7E8;
+  --color-surface-tint: #6538D7;
+  --color-surface-variant: #DCE3F2;
+
+  --color-primary: #6538D7;
+  --color-primary-container: #7047D7;
+  --color-primary-fixed: #EDE7FF;
+  --color-primary-fixed-dim: #D4C4FF;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #FFFFFF;
+  --color-on-primary-fixed: #21005D;
+  --color-on-primary-fixed-variant: #5120B8;
+  --color-inverse-primary: #9857FF;
+
+  --color-secondary: #0E7490;
+  --color-secondary-container: #35C6E8;
+  --color-secondary-fixed: #D8F5FC;
+  --color-secondary-fixed-dim: #7BE0F7;
+  --color-on-secondary: #FFFFFF;
+  --color-on-secondary-container: #063242;
+  --color-on-secondary-fixed: #042531;
+  --color-on-secondary-fixed-variant: #06536E;
+
+  --color-tertiary: #047857;
+  --color-tertiary-container: #10B981;
+  --color-tertiary-fixed: #D1FAE5;
+  --color-tertiary-fixed-dim: #6EE7B7;
+  --color-on-tertiary: #FFFFFF;
+  --color-on-tertiary-container: #022C22;
+  --color-on-tertiary-fixed: #022C22;
+  --color-on-tertiary-fixed-variant: #047857;
+
+  --color-error: #DC2626;
+  --color-error-container: #FEE2E2;
+  --color-on-error: #FFFFFF;
+  --color-on-error-container: #991B1B;
+
+  --color-warning: #D97706;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #92400E;
+
+  --canvas-dot-color: rgba(23, 19, 45, 0.08);
+  --code-bg: #10121C;
+  --diff-add-bg: rgba(5, 150, 105, 0.12);
+  --diff-del-bg: rgba(220, 38, 38, 0.10);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-surface: #10121C;
+  --color-surface-dim: #0B0D14;
+  --color-surface-bright: #2B3146;
+  --color-surface-container-lowest: #0B0D14;
+  --color-surface-container-low: #151824;
+  --color-surface-container: #191D2B;
+  --color-surface-container-high: #222738;
+  --color-surface-container-highest: #2C3247;
+  --color-background: #10121C;
+  --color-on-surface: #FFFFFF;
+  --color-on-surface-variant: #B3B9CE;
+  --color-on-background: #FFFFFF;
+  --color-inverse-surface: #F7F8FC;
+  --color-inverse-on-surface: #10121C;
+  --color-outline: #7C84A3;
+  --color-outline-variant: #2E344A;
+  --color-surface-tint: #9857FF;
+  --color-surface-variant: #222738;
+
+  --color-primary: #9857FF;
+  --color-primary-container: #7047D7;
+  --color-primary-fixed: #EDE7FF;
+  --color-primary-fixed-dim: #C9B2FF;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #FFFFFF;
+  --color-on-primary-fixed: #1B064C;
+  --color-on-primary-fixed-variant: #5A2CD4;
+  --color-inverse-primary: #6538D7;
+
+  --color-secondary: #35C6E8;
+  --color-secondary-container: #129EC0;
+  --color-secondary-fixed: #C7F3FD;
+  --color-secondary-fixed-dim: #35C6E8;
+  --color-on-secondary: #062530;
+  --color-on-secondary-container: #FFFFFF;
+  --color-on-secondary-fixed: #041D26;
+  --color-on-secondary-fixed-variant: #084C61;
+
+  --color-tertiary: #4EDEA3;
+  --color-tertiary-container: #00A572;
+  --color-tertiary-fixed: #6FFBBE;
+  --color-tertiary-fixed-dim: #4EDEA3;
+  --color-on-tertiary: #003824;
+  --color-on-tertiary-container: #00311F;
+  --color-on-tertiary-fixed: #002113;
+  --color-on-tertiary-fixed-variant: #005236;
+
+  --color-error: #FF8A80;
+  --color-error-container: rgba(220, 38, 38, 0.18);
+  --color-on-error: #490505;
+  --color-on-error-container: #FFDAD6;
+
+  --color-warning: #FFD043;
+  --color-warning-container: rgba(245, 158, 11, 0.16);
+  --color-on-warning-container: #FDE68A;
+
+  --canvas-dot-color: rgba(152, 87, 255, 0.13);
+  --code-bg: #0B0D14;
+  --diff-add-bg: rgba(78, 222, 163, 0.14);
+  --diff-del-bg: rgba(255, 138, 128, 0.14);
+}
+
+@theme inline {
+  --color-surface: var(--color-surface);
+  --color-surface-dim: var(--color-surface-dim);
+  --color-surface-bright: var(--color-surface-bright);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-background: var(--color-background);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-on-background: var(--color-on-background);
+  --color-inverse-surface: var(--color-inverse-surface);
+  --color-inverse-on-surface: var(--color-inverse-on-surface);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-surface-tint: var(--color-surface-tint);
+  --color-surface-variant: var(--color-surface-variant);
+
+  --color-primary: var(--color-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-primary-fixed: var(--color-primary-fixed);
+  --color-primary-fixed-dim: var(--color-primary-fixed-dim);
+  --color-on-primary: var(--color-on-primary);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-on-primary-fixed: var(--color-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--color-on-primary-fixed-variant);
+  --color-inverse-primary: var(--color-inverse-primary);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-secondary-fixed: var(--color-secondary-fixed);
+  --color-secondary-fixed-dim: var(--color-secondary-fixed-dim);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+  --color-on-secondary-fixed: var(--color-on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--color-on-secondary-fixed-variant);
+
+  --color-tertiary: var(--color-tertiary);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-tertiary-fixed: var(--color-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--color-tertiary-fixed-dim);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+  --color-on-tertiary-fixed: var(--color-on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--color-on-tertiary-fixed-variant);
+
+  --color-error: var(--color-error);
+  --color-error-container: var(--color-error-container);
+  --color-on-error: var(--color-on-error);
+  --color-on-error-container: var(--color-on-error-container);
+
+  --color-warning: var(--color-warning);
+  --color-warning-container: var(--color-warning-container);
+  --color-on-warning-container: var(--color-on-warning-container);
+
+  --font-display: "Geist", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    overscroll-behavior: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+
+.font-geist {
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ast-canvas-grid {
+  background-image: radial-gradient(circle, var(--canvas-dot-color) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+}
+
+.codepilot-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.codepilot-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.codepilot-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-outline) 35%, transparent);
+  border-radius: 9999px;
+}
+
+.codepilot-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-outline) 60%, transparent);
+}
+
+/* React Flow Dual Theme Harmonization */
+.react-flow__controls button {
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.dark .react-flow__controls button {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.react-flow__minimap {
+  background-color: var(--color-surface-container-low) !important;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

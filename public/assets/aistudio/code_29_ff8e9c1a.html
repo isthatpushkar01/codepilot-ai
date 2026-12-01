@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary-fixed":"#e8ddff","inverse-primary":"#cfbdff","on-background":"#0b1c30","tertiary-fixed-dim":"#4edea3","surface-dim":"#cbdbf5","tertiary-container":"#00734e","surface-container-lowest":"#ffffff","surface-container-high":"#dce9ff","on-surface":"#0b1c30","surface-tint":"#6a40d0","secondary":"#006398","secondary-fixed-dim":"#93ccff","on-tertiary":"#ffffff","on-error":"#ffffff","surface":"#f8f9ff","on-error-container":"#93000a","secondary-container":"#5bb8fe","surface-variant":"#d3e4fe","primary":"#5729be","outline-variant":"#cbc3d6","on-secondary":"#ffffff","error":"#ba1a1a","inverse-surface":"#213145","on-secondary-fixed-variant":"#004b73","on-tertiary-container":"#6efbbd","tertiary":"#00583b","on-primary-fixed-variant":"#5120b8","inverse-on-surface":"#eaf1ff","outline":"#7a7485","tertiary-fixed":"#6ffbbe","surface-bright":"#f8f9ff","primary-container":"#7047d7","error-container":"#ffdad6","surface-container-low":"#eff4ff","on-primary":"#ffffff","on-secondary-fixed":"#001d31","surface-container":"#e5eeff","on-primary-container":"#e8ddff","surface-container-highest":"#d3e4fe","secondary-fixed":"#cce5ff","background":"#f8f9ff","on-tertiary-fixed-variant":"#005236","on-surface-variant":"#494454","on-secondary-container":"#00476e","on-tertiary-fixed":"#002113","primary-fixed-dim":"#cfbdff","on-primary-fixed":"#21005d"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","margin-desktop":"2rem","space-sm":"0.5rem","space-md":"0.75rem","gutter":"1rem","space-lg":"1rem","gutter-desktop":"1.5rem","space-xl":"1.5rem","margin-tablet":"1.5rem","margin":"1rem"},"fontFamily":{"headline-lg":["Geist"],"headline-xl":["Geist"],"body-md":["Inter"],"headline-md":["Geist"],"label-lg":["JetBrains Mono"],"body-lg":["Inter"],"headline-xl-mobile":["Geist"],"body-sm":["Inter"],"label-md":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"headline-sm":["Geist"]},"fontSize":{"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0em","fontWeight":"500"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-14 px-space-xl flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"><span class="material-symbols-outlined text-[18px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">CodePilot AI</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Refactoring Studio</span></div></div><div class="px-space-md py-space-sm"><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-label-md rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.04)]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="overview" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Overview</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="repositories" href="#"><span class="material-symbols-outlined text-[18px]">folder_code</span><span>Repositories</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ast-explorer" href="#"><span class="material-symbols-outlined text-[18px]">account_tree</span><span>AST Explorer</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="multi-agent-center" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span>Multi-Agent Center</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-label-md rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.04)]" data-path="refactoring-studio" href="#"><span class="material-symbols-outlined text-[18px]">tune</span><span>Refactoring Studio</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="code-quality" href="#"><span class="material-symbols-outlined text-[18px]">verified</span><span>Code Quality</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="testing-center" href="#"><span class="material-symbols-outlined text-[18px]">bug_report</span><span>Testing Center</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reports" href="#"><span class="material-symbols-outlined text-[18px]">insights</span><span>Reports</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="history" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span>History</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></nav></div></div><div class="p-space-md"><div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">AST ENGINE v4.2</span><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span></div><div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface"><span class="font-body-sm text-body-sm text-on-surface-variant">Model Status</span><span class="text-tertiary font-label-sm text-label-sm">Synchronized</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="relative w-full flex items-center"><span class="material-symbols-outlined absolute left-space-md text-[18px] text-on-surface-variant pointer-events-none">search</span><input class="w-full h-9 pl-10 pr-16 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]" placeholder="Search AST nodes, symbols, or refactoring recipes..." type="text"/><div class="absolute right-space-sm flex items-center gap-space-xs"><kbd class="font-label-sm text-label-sm bg-surface-container px-space-xs py-0.5 rounded text-on-surface-variant">⌘K</kbd></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface">Telemetry: Active</span><span class="text-on-surface-variant text-[11px]">24ms</span></div><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><div class="h-4 w-px bg-surface-container-high"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-14 w-full px-gutter-desktop min-h-screen bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- TOP CONTEXT & REFACTORING TOOLBAR -->
+<header class="w-full bg-surface-container-lowest rounded-xl shadow-sm mb-space-lg p-space-md flex flex-wrap items-center justify-between gap-space-md">
+<!-- Breadcrumb & Git Metadata -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary">deployed_code</span>
+<span class="font-semibold text-on-surface">acme-corp/distributed-kv-mesh</span>
+<span class="text-outline">/</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-2 py-0.5 rounded text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">fork_right</span>
+<span class="font-medium">main</span>
+<span class="text-outline">•</span>
+<span class="text-on-surface-variant font-mono">0x9f4a18e2</span>
+</div>
+<div class="flex items-center gap-space-xs pl-space-xs">
+<span class="text-outline">/</span>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-low font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">description</span>
+<span class="font-semibold">src/core/auth_orchestrator.ts</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] font-label-sm px-1.5 py-0.2 rounded font-bold">TS 5.4</span>
+</div>
+</div>
+</div>
+<!-- Mode Selectors & Quick Nav -->
+<div class="flex items-center flex-wrap gap-space-md">
+<!-- Strategy Selector -->
+<div class="flex items-center gap-1.5 bg-surface-container-low px-2.5 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-primary">auto_fix_high</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Mode:</span>
+<div class="relative inline-flex items-center">
+<select class="bg-transparent font-label-md text-label-md text-primary font-semibold pr-6 focus:outline-none cursor-pointer appearance-none" id="refactorModeSelect">
+<option value="ast-optim">Autonomous AST Optimization</option>
+<option value="complexity">Complexity Reduction (Cyclomatic)</option>
+<option value="security">Security Remediation (CVE-2024)</option>
+<option value="async">Async Mutex Concurrency Fix</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-primary absolute right-0 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Diff Step Navigation -->
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface font-medium mr-1">3 Changes <span class="text-tertiary font-semibold">(2 Mod, 1 Add)</span></span>
+<button class="w-6 h-6 flex items-center justify-center rounded hover:bg-surface-container-high text-on-surface transition-colors" title="Previous Diff (⌘[)" type="button">
+<span class="material-symbols-outlined text-[16px]">keyboard_arrow_up</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center rounded hover:bg-surface-container-high text-on-surface transition-colors" title="Next Diff (⌘])" type="button">
+<span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- Primary Global Actions -->
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">insights</span>
+<span>Run Analysis</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm transition-all transform active:scale-95" onclick="document.getElementById('confirmationModal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Review &amp; Apply</span>
+</button>
+</div>
+</div>
+</header>
+<!-- 3-COLUMN WORKSPACE CANVAS -->
+<div class="grid grid-cols-12 gap-space-lg items-start mb-space-lg">
+<!-- 1. LEFT SIDEBAR: FILE EXPLORER & STAGED CHANGES (3 Cols) -->
+<aside class="col-span-12 lg:col-span-3 bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<!-- Search Input -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-[16px] text-on-surface-variant pointer-events-none">filter_list</span>
+<input class="w-full h-8 pl-8 pr-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest" placeholder="Filter files or symbols (⌘P)" type="text"/>
+</div>
+<!-- Sync Branch State -->
+<div class="flex items-center justify-between px-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1 font-semibold uppercase tracking-wider text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Workspace Files
+        </span>
+<span class="text-tertiary font-medium">main (synced)</span>
+</div>
+<!-- File Tree Navigator -->
+<div class="flex flex-col gap-0.5 font-label-md text-label-md">
+<!-- Folder 1 -->
+<div class="flex items-center gap-1 px-1 py-1 text-on-surface-variant hover:text-on-surface cursor-pointer select-none">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span class="font-medium">src/core</span>
+</div>
+<!-- Active modified file -->
+<div class="ml-4 pl-2.5 py-1.5 rounded-lg bg-primary-fixed flex items-center justify-between cursor-pointer shadow-sm group">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary">edit_note</span>
+<span class="font-semibold text-primary truncate">auth_orchestrator.ts</span>
+</div>
+<span class="bg-primary text-on-primary font-label-sm text-[10px] px-1.5 py-0.5 rounded font-mono">3 diffs</span>
+</div>
+<!-- Sub details tag -->
+<div class="ml-8 text-[11px] font-label-sm text-tertiary flex items-center gap-1 py-0.5">
+<span class="material-symbols-outlined text-[13px]">trending_down</span>
+<span>CC: 9 → 3 • Pure AST</span>
+</div>
+<div class="ml-4 px-2.5 py-1 rounded text-on-surface hover:bg-surface-container-low flex items-center justify-between cursor-pointer transition-colors">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">code</span>
+<span class="truncate">session_cache.rs</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-[11px]">410 LOC</span>
+</div>
+<div class="ml-4 px-2.5 py-1 rounded text-on-surface hover:bg-surface-container-low flex items-center justify-between cursor-pointer transition-colors">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">terminal</span>
+<span class="truncate">token_validator.py</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-[11px]">180 LOC</span>
+</div>
+<!-- Folder 2 -->
+<div class="flex items-center gap-1 px-1 py-1 mt-1 text-on-surface-variant hover:text-on-surface cursor-pointer select-none">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span class="font-medium">src/ast</span>
+</div>
+<div class="ml-4 px-2.5 py-1 rounded text-on-surface hover:bg-surface-container-low flex items-center justify-between cursor-pointer transition-colors">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">account_tree</span>
+<span class="truncate">semantic_graph.ts</span>
+</div>
+</div>
+<div class="ml-4 px-2.5 py-1 rounded text-on-surface hover:bg-surface-container-low flex items-center justify-between cursor-pointer transition-colors">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">code</span>
+<span class="truncate">parser_visitor.ts</span>
+</div>
+</div>
+<!-- Folder 3 -->
+<div class="flex items-center gap-1 px-1 py-1 mt-1 text-on-surface-variant hover:text-on-surface cursor-pointer select-none">
+<span class="material-symbols-outlined text-[16px]">folder</span>
+<span class="font-medium">src/consensus</span>
+</div>
+<div class="ml-4 px-2.5 py-1 rounded text-on-surface hover:bg-surface-container-low flex items-center justify-between cursor-pointer transition-colors">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">memory</span>
+<span class="truncate">raft_node.go</span>
+</div>
+</div>
+</div>
+<!-- Quick AST Micro-Graph Visualization Box -->
+<div class="bg-surface-container-low rounded-lg p-3 flex flex-col gap-2 mt-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] font-semibold text-on-surface uppercase tracking-wider">AST Subgraph Refactor</span>
+<span class="px-1.5 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded">Optimal</span>
+</div>
+<!-- Inline Mini DAG SVG -->
+<svg class="w-full h-16 text-primary" fill="none" viewbox="0 0 240 70">
+<path class="text-secondary" d="M 30 35 L 85 18" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.5"></path>
+<path class="text-secondary" d="M 30 35 L 85 52" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.5"></path>
+<path class="text-tertiary" d="M 125 18 L 190 35" stroke="currentColor" stroke-width="1.5"></path>
+<path class="text-tertiary" d="M 125 52 L 190 35" stroke="currentColor" stroke-width="1.5"></path>
+<!-- Node 1: Request -->
+<circle class="fill-surface-container-lowest" cx="30" cy="35" r="10" stroke="#7047D7" stroke-width="2"></circle>
+<text fill="#0B1C30" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="30" y="38">Req</text>
+<!-- Node 2: Mutex Lock -->
+<rect class="fill-surface-container-lowest" height="20" rx="4" stroke="#006398" stroke-width="1.5" width="40" x="85" y="8"></rect>
+<text fill="#006398" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="105" y="21">Mutex</text>
+<!-- Node 3: Token Atomic -->
+<rect class="fill-surface-container-lowest" height="20" rx="4" stroke="#006398" stroke-width="1.5" width="40" x="85" y="42"></rect>
+<text fill="#006398" font-family="JetBrains Mono" font-size="7" text-anchor="middle" x="105" y="55">CAS_Tok</text>
+<!-- Node 4: Verified Sync Result -->
+<circle class="fill-tertiary-fixed" cx="190" cy="35" r="12" stroke="#00734E" stroke-width="2"></circle>
+<text fill="#002113" font-family="JetBrains Mono" font-size="8" font-weight="bold" text-anchor="middle" x="190" y="38">OK</text>
+</svg>
+</div>
+<!-- Staged Refactor Summary -->
+<div class="bg-surface-container rounded-lg p-space-sm flex flex-col gap-1 text-on-surface">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm font-semibold text-primary">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+<span>1 File Staged for Commit</span>
+</div>
+<div class="text-[11px] font-label-sm text-on-surface-variant flex flex-col gap-0.5 mt-1">
+<span class="text-tertiary font-medium">✓ -34% Cyclomatic Complexity</span>
+<span class="text-tertiary font-medium">✓ +100% Type-Safe Contracts</span>
+<span class="text-on-surface font-mono text-[10px]">Tree-Sitter Pass ID: 0xFD42</span>
+</div>
+</div>
+</aside>
+<!-- 2. CENTER PANEL: SPLIT-SCREEN CODE DIFF ENGINE (6 Cols) -->
+<main class="col-span-12 lg:col-span-6 bg-surface-container-lowest rounded-xl shadow-sm flex flex-col overflow-hidden">
+<!-- Editor Control Bar -->
+<div class="bg-surface-container-low px-space-md py-2.5 flex items-center justify-between gap-space-sm">
+<!-- Original meta -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Original (L22 - L64)</span>
+<span class="bg-error-container text-on-error-container font-label-sm text-[10px] px-1.5 py-0.5 rounded font-bold">-18 lines</span>
+</div>
+<!-- Controls: View Switcher & Whitespace -->
+<div class="flex items-center gap-2">
+<div class="inline-flex rounded-lg bg-surface-container p-0.5 font-label-sm text-[11px]">
+<button class="px-2 py-0.5 rounded-md bg-surface-container-lowest font-medium text-on-surface shadow-xs" type="button">Split</button>
+<button class="px-2 py-0.5 text-on-surface-variant hover:text-on-surface" type="button">Unified</button>
+</div>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Toggle Whitespace" type="button">
+<span class="material-symbols-outlined text-[16px]">space_bar</span>
+</button>
+</div>
+<!-- Refactored meta -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold text-tertiary">Refactored (AI Synthesized)</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded font-bold">+12 lines</span>
+</div>
+</div>
+<!-- Diff Canvas Container -->
+<div class="grid grid-cols-12 font-label-md text-[12px] leading-5 overflow-x-auto select-text">
+<!-- LEFT SIDE: ORIGINAL (6 cols) -->
+<div class="col-span-6 bg-surface-container-lowest p-2 font-mono flex flex-col">
+<!-- Line 22 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">22</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span class="truncate"><span class="text-secondary font-semibold">export async function</span> <span class="text-primary font-semibold">refreshToken</span>(</span>
+</div>
+<!-- Line 23 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">23</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span class="truncate">  session: <span class="text-error font-medium">any</span>,</span>
+</div>
+<!-- Line 24 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">24</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span class="truncate">  reqHeader: <span class="text-error font-medium">any</span></span>
+</div>
+<!-- Line 25 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">25</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span>): <span class="text-secondary font-semibold">Promise</span>&lt;<span class="text-error font-medium">any</span>&gt; {</span>
+</div>
+<!-- Line 26: DELETED BLOCK (Red) -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">26</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-error font-medium truncate">  <span class="italic">// Smell: Unprotected mutable lock</span></span>
+</div>
+<!-- Line 27: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">27</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  <span class="text-secondary">if</span> (session.isLocked) {</span>
+</div>
+<!-- Line 28: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">28</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">    <span class="text-secondary">throw new</span> Error(<span class="text-tertiary">"Busy"</span>);</span>
+</div>
+<!-- Line 29: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">29</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  }</span>
+</div>
+<!-- Line 30: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">30</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  session.isLocked = <span class="text-primary">true</span>;</span>
+</div>
+<!-- Line 31: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">31</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  <span class="text-secondary">const</span> raw = session.rawToken;</span>
+</div>
+<!-- Line 32: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">32</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  <span class="text-secondary">const</span> verified = <span class="text-secondary">await</span> verify(raw);</span>
+</div>
+<!-- Line 33: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">33</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  session.rawToken = verified.tok;</span>
+</div>
+<!-- Line 34: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">34</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  session.isLocked = <span class="text-primary">false</span>;</span>
+</div>
+<!-- Line 35: DELETED -->
+<div class="flex items-start bg-error-container/40 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-error select-none font-mono text-[11px]">35</span>
+<span class="text-error font-bold pr-2 select-none">-</span>
+<span class="text-on-surface truncate">  <span class="text-secondary">return</span> session.rawToken;</span>
+</div>
+<!-- Line 36 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">36</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span>}</span>
+</div>
+<!-- Ghost Padding to balance split editor -->
+<div class="h-20 bg-surface-container-low/20"></div>
+</div>
+<!-- RIGHT SIDE: REFACTORED (6 cols) -->
+<div class="col-span-6 bg-surface-container-lowest p-2 font-mono flex flex-col">
+<!-- Line 22 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">22</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span class="truncate"><span class="text-secondary font-semibold">export async function</span> <span class="text-primary font-semibold">refreshToken</span>(</span>
+</div>
+<!-- Line 23 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">23</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span class="truncate">  session: <span class="text-primary font-semibold">SessionContext</span>,</span>
+</div>
+<!-- Line 24 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">24</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span class="truncate">  reqHeader: <span class="text-primary font-semibold">Readonly&lt;Headers&gt;</span></span>
+</div>
+<!-- Line 25 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">25</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span>): <span class="text-secondary font-semibold">Promise</span>&lt;<span class="text-primary font-semibold">SessionTokenPayload</span>&gt; {</span>
+</div>
+<!-- Line 26: ADDED BLOCK (Green) -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">26</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-tertiary font-medium truncate">  <span class="italic">// Fix: Guard state via RAII AsyncMutex</span></span>
+</div>
+<!-- Line 27: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">27</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">  <span class="text-secondary font-semibold">await using</span> guard = <span class="text-secondary">await</span> session.mutex.acquire(50);</span>
+</div>
+<!-- Line 28: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">28</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">  <span class="text-secondary font-semibold">try</span> {</span>
+</div>
+<!-- Line 29: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">29</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">    <span class="text-secondary">const</span> validated = <span class="text-secondary">await</span> safeVerifyToken(session.token);</span>
+</div>
+<!-- Line 30: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">30</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">    session.updateTokenAtomic(validated);</span>
+</div>
+<!-- Line 31: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">31</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">    <span class="text-secondary">return</span> validated;</span>
+</div>
+<!-- Line 32: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">32</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">  } <span class="text-secondary font-semibold">catch</span> (err) {</span>
+</div>
+<!-- Line 33: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">33</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">    <span class="text-secondary">throw new</span> AuthSecurityException(err);</span>
+</div>
+<!-- Line 34: ADDED -->
+<div class="flex items-start bg-tertiary-fixed/30 text-on-surface py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-tertiary select-none font-mono text-[11px]">34</span>
+<span class="text-tertiary font-bold pr-2 select-none">+</span>
+<span class="text-on-surface truncate">  }</span>
+</div>
+<!-- Line 35 -->
+<div class="flex items-start text-on-surface-variant py-0.5">
+<span class="w-8 shrink-0 text-right pr-2 text-outline select-none font-mono text-[11px]">35</span>
+<span class="text-outline-variant pr-2 select-none"> </span>
+<span>}</span>
+</div>
+<!-- Filler -->
+<div class="h-20 bg-surface-container-low/20"></div>
+</div>
+</div>
+</main>
+<!-- 3. RIGHT INSIGHT PANEL: AI INTELLIGENCE & FORMAL PROOF (3 Cols) -->
+<aside class="col-span-12 lg:col-span-3 bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<!-- Agent Badge Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">psychology</span>
+<span class="font-headline-sm text-[15px] text-on-surface font-semibold">Refactor Proof</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-[10px] px-2 py-0.5 rounded font-bold">
+          #AGT-004 AST
+        </span>
+</div>
+<!-- Section 1: Rationale Summary -->
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1.5">
+<span class="font-label-sm text-[10px] font-semibold text-primary uppercase tracking-wider">Semantic Rationale</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-snug">
+          Replaced unprotected mutable state mutation with an atomic <code class="font-mono text-[11px] bg-surface-container px-1 rounded text-primary">AsyncMutex</code> token guard. Extracted inline validation into pure AST function to eliminate reentrancy race conditions (<span class="font-semibold text-error">CVE-2024-CWE-362</span>).
+        </p>
+</div>
+<!-- Section 2: Metrics Delta Bento -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-[10px] font-semibold text-on-surface-variant uppercase tracking-wider">Engineering Impact</span>
+<div class="grid grid-cols-2 gap-2">
+<!-- Cyclomatic -->
+<div class="bg-surface-container-low p-2 rounded-lg flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Cyclomatic</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-sm text-[16px] text-error line-through">9</span>
+<span class="material-symbols-outlined text-[12px] text-outline">arrow_forward</span>
+<span class="font-headline-sm text-[16px] text-tertiary font-bold">3</span>
+</div>
+<span class="text-[10px] text-tertiary font-medium mt-0.5">-66% Complexity</span>
+</div>
+<!-- Cognitive -->
+<div class="bg-surface-container-low p-2 rounded-lg flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Cognitive</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-sm text-[16px] text-error line-through">14</span>
+<span class="material-symbols-outlined text-[12px] text-outline">arrow_forward</span>
+<span class="font-headline-sm text-[16px] text-tertiary font-bold">4</span>
+</div>
+<span class="text-[10px] text-tertiary font-medium mt-0.5">Nominal</span>
+</div>
+<!-- Maintainability -->
+<div class="bg-surface-container-low p-2 rounded-lg flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Maintainability</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-label-md text-[13px] text-on-surface-variant">64 (C)</span>
+<span class="material-symbols-outlined text-[12px] text-outline">arrow_forward</span>
+<span class="font-label-md text-[13px] text-tertiary font-bold">94 (A+)</span>
+</div>
+<span class="text-[10px] text-tertiary font-medium mt-0.5">+46% index</span>
+</div>
+<!-- Memory Footprint -->
+<div class="bg-surface-container-low p-2 rounded-lg flex flex-col">
+<span class="font-label-sm text-[10px] text-on-surface-variant">Heap Allocation</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-label-md text-[13px] text-on-surface-variant">1.84 MB</span>
+<span class="material-symbols-outlined text-[12px] text-outline">arrow_forward</span>
+<span class="font-label-md text-[13px] text-tertiary font-bold">1.12 MB</span>
+</div>
+<span class="text-[10px] text-tertiary font-medium mt-0.5">-39% memory</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Potential Risks & Invariants -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-[10px] font-semibold text-on-surface-variant uppercase tracking-wider">Invariants &amp; Safety</span>
+<div class="flex items-start gap-2 bg-surface-container-low p-2 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-on-surface">Zero Breaking Signature</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Public contract remains 100% backward compatible with existing caller middleware.</span>
+</div>
+</div>
+<div class="flex items-start gap-2 bg-surface-container-low p-2 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-secondary shrink-0 mt-0.5">timer</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-on-surface">Lock Contention (50ms)</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Acquire timeout triggers bounded retry with exponential jitter backoff.</span>
+</div>
+</div>
+</div>
+<!-- Section 4: Formal Proof Card -->
+<div class="bg-surface-container p-2.5 rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[10px] font-bold uppercase tracking-wider text-on-surface">Z3 AST Equivalence</span>
+<span class="flex items-center gap-1 text-[11px] font-mono text-tertiary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 14/14 Paths OK
+          </span>
+</div>
+<span class="text-[11px] text-on-surface-variant leading-tight">
+          SMT solver proved output equivalence across all branching conditional paths. 6/6 Swarm Agents signed off.
+        </span>
+</div>
+</aside>
+</div>
+<!-- 4. ANCHORED ACTION DOCK -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm flex-wrap">
+<!-- Reject button -->
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-error hover:bg-error-container/30 transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Reject</span>
+</button>
+<!-- Regenerate -->
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex items-center gap-1.5 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">auto_awesome</span>
+<span>Regenerate (⌘R)</span>
+</button>
+<!-- Run Tests -->
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex items-center gap-1.5 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">play_arrow</span>
+<span>Run Tests</span>
+</button>
+<!-- Download File -->
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" title="Download Patched File" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<!-- Create PR -->
+<button class="px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex items-center gap-1.5 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">merge</span>
+<span>Create Pull Request</span>
+</button>
+</div>
+<!-- Main Commit / Apply CTA -->
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-[11px] text-on-surface-variant hidden sm:inline">Ready to sync AST</span>
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md bg-primary hover:bg-primary-container text-on-primary transition-all shadow-sm flex items-center gap-2 transform active:scale-95 font-semibold" onclick="document.getElementById('confirmationModal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Accept &amp; Apply Suggestion</span>
+</button>
+</div>
+</div>
+<!-- 5. BOTTOM DRAWER / TELEMETRY & TEST SUITE RUNNER -->
+<section class="w-full bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Tab Strip -->
+<div class="bg-surface-container-low px-space-md flex items-center gap-space-md border-none">
+<button class="py-2.5 font-label-md text-label-md font-semibold text-primary border-b-2 border-primary flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">task_alt</span>
+<span>Test Results (18/18 Passing)</span>
+</button>
+<button class="py-2.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">rule</span>
+<span>Syntax Validation (0 Errors)</span>
+</button>
+<button class="py-2.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">subject</span>
+<span>Refactoring Logs</span>
+</button>
+<button class="py-2.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span>Compiler Telemetry</span>
+</button>
+</div>
+<!-- Active Drawer Tab Content: Test Execution -->
+<div class="p-space-md font-mono text-label-md text-[12px] flex flex-col gap-2">
+<div class="flex items-center justify-between text-on-surface font-semibold text-[13px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">folder_special</span>
+<span>tests/unit/core/auth_orchestrator.test.ts</span>
+</div>
+<span class="text-tertiary font-label-sm text-[11px] bg-tertiary-fixed px-2 py-0.5 rounded font-bold">100% Mutation Passed</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-1">
+<!-- Test 1 -->
+<div class="bg-surface-container-low p-2 rounded flex items-center justify-between">
+<div class="flex items-center gap-1.5 truncate">
+<span class="text-tertiary font-bold">✓</span>
+<span class="text-on-surface truncate">test_concurrent_token_refresh</span>
+</div>
+<span class="text-on-surface-variant font-mono text-[11px]">14.2ms</span>
+</div>
+<!-- Test 2 -->
+<div class="bg-surface-container-low p-2 rounded flex items-center justify-between">
+<div class="flex items-center gap-1.5 truncate">
+<span class="text-tertiary font-bold">✓</span>
+<span class="text-on-surface truncate">test_reentrancy_mutex_lock</span>
+</div>
+<span class="text-on-surface-variant font-mono text-[11px]">8.1ms</span>
+</div>
+<!-- Test 3 -->
+<div class="bg-surface-container-low p-2 rounded flex items-center justify-between">
+<div class="flex items-center gap-1.5 truncate">
+<span class="text-tertiary font-bold">✓</span>
+<span class="text-on-surface truncate">test_invalid_sig_throws_sec_exception</span>
+</div>
+<span class="text-on-surface-variant font-mono text-[11px]">3.4ms</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant text-[11px] pt-1">
+<span>Coverage: 100% Lines • 100% Statements • 100% Functions • 98.4% Branches</span>
+<span class="text-secondary font-medium">Deterministic Seed: #0x921FFC</span>
+</div>
+</div>
+</section>
+<!-- 6. CONFIRMATION MODAL OVERLAY (Level 4 Elevation) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-xs p-4" id="confirmationModal">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-xl p-space-xl flex flex-col gap-space-md animate-in fade-in zoom-in duration-150">
+<!-- Modal Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">merge_type</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Apply Refactoring?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Target: <code class="font-mono text-primary font-medium">src/core/auth_orchestrator.ts</code></p>
+</div>
+</div>
+<button class="w-7 h-7 rounded hover:bg-surface-container text-on-surface-variant flex items-center justify-center" onclick="document.getElementById('confirmationModal').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Commit Strategy Selection -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-[11px] font-semibold text-on-surface uppercase tracking-wider">Choose Destination Target</span>
+<!-- Option 1: PR -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="accent-primary w-4 h-4 cursor-pointer" name="commit_target" type="radio"/>
+<div>
+<div class="font-label-md text-label-md font-semibold text-on-surface">Create New Branch &amp; PR</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">refactor/auth-orchestrator-mutex-cve-fix</div>
+</div>
+</div>
+<span class="bg-primary text-on-primary font-label-sm text-[10px] px-2 py-0.5 rounded font-bold">Recommended</span>
+</label>
+<!-- Option 2: Direct Commit -->
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input class="accent-primary w-4 h-4 cursor-pointer" name="commit_target" type="radio"/>
+<div>
+<div class="font-label-md text-label-md font-semibold text-on-surface">Direct Commit to Branch</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Commit SHA will fast-forward HEAD on 'main'</div>
+</div>
+</div>
+<span class="text-on-surface-variant font-label-sm text-[11px]">Direct</span>
+</label>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-space-sm pt-2">
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors" onclick="document.getElementById('confirmationModal').classList.add('hidden')" type="button">
+          Cancel
+        </button>
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md bg-primary hover:bg-primary-container text-on-primary transition-all font-semibold flex items-center gap-1.5 shadow-sm" onclick="document.getElementById('confirmationModal').classList.add('hidden'); alert('Refactored code successfully applied &amp; committed!');" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Confirm &amp; Apply</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

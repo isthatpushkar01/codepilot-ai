@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#cbc3d8", "error-container": "#93000a", "surface-bright": "#373944", "surface-container-high": "#282934", "on-surface": "#e1e1f0", "on-primary-fixed-variant": "#5207cb", "primary-container": "#9c7aff", "background": "#11131d", "on-error-container": "#ffdad6", "error": "#ffb4ab", "surface-container-lowest": "#0c0e17", "primary-fixed": "#e8ddff", "inverse-surface": "#e1e1f0", "outline": "#948ea1", "on-primary": "#390094", "on-secondary-fixed": "#001f26", "inverse-primary": "#6a36e2", "on-tertiary-container": "#00311f", "tertiary-fixed": "#6ffbbe", "primary": "#cebdff", "on-tertiary-fixed": "#002113", "surface": "#11131d", "on-primary-fixed": "#21005e", "secondary-container": "#00b3d1", "on-secondary-fixed-variant": "#004e5c", "surface-variant": "#32343f", "primary-fixed-dim": "#cebdff", "inverse-on-surface": "#2e303b", "on-secondary-container": "#00404c", "secondary-fixed": "#acedff", "tertiary-container": "#00a572", "on-secondary": "#003640", "tertiary": "#4edea3", "secondary": "#4bd7f6", "secondary-fixed-dim": "#4bd7f6", "surface-tint": "#cebdff", "surface-dim": "11131d", "surface-container-low": "#191b25", "on-primary-container": "#310082", "on-tertiary-fixed-variant": "#005236", "tertiary-fixed-dim": "#4edea3", "surface-container": "#1d1f2a", "on-tertiary": "#003824", "outline-variant": "#494455", "on-background": "#e1e1f0", "surface-container-highest": "#32343f", "on-error": "#690005" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xs": "0.125rem", "space-xl": "1.5rem", "gutter-expanded": "1.5rem", "space-sm": "0.5rem", "space-3xl": "3rem", "space-xs": "0.25rem", "gutter-compact": "0.5rem", "margin": "1.5rem", "gutter": "1rem", "space-md": "0.75rem", "space-2xl": "2rem", "space-lg": "1rem", "margin-mobile": "1rem", "margin-wide": "2rem" }, "fontFamily": { "code-lg": ["JetBrains Mono"], "headline-xl-mobile": ["Geist"], "label-xs": ["JetBrains Mono"], "body-lg": ["Inter"], "headline-sm": ["Geist"], "body-md": ["Inter"], "display-lg": ["Geist"], "headline-lg": ["Geist"], "body-sm": ["Inter"], "display-lg-mobile": ["Geist"], "headline-md": ["Geist"], "label-md": ["JetBrains Mono"], "code-sm": ["JetBrains Mono"], "headline-xl": ["Geist"] }, "fontSize": { "code-lg": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-xs": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "500" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "code-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "600" }] } } } };</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between py-space-lg"><div class="flex flex-col gap-space-lg px-space-md"><div class="flex items-center gap-space-sm px-space-sm py-space-xs"><div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">CodePilot AI</span><span class="font-label-xs text-label-xs text-secondary">ENTERPRISE RUNTIME</span></div></div><div class="px-space-sm"><div class="bg-surface-container rounded-lg p-space-sm flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-xs text-label-xs text-on-surface">v3.8.2-cloud</span></div><span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">AST OK</span></div></div><nav class="flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-headline-sm text-headline-sm">Overview</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-medium rounded-lg" data-path="history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-headline-sm text-headline-sm">History</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="agents" href="#"><span class="material-symbols-outlined text-[20px]">smart_toy</span><span class="font-headline-sm text-headline-sm">Agents</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="code-canvas" href="#"><span class="material-symbols-outlined text-[20px]">code</span><span class="font-headline-sm text-headline-sm">Code Canvas</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="telemetry" href="#"><span class="material-symbols-outlined text-[20px]">monitoring</span><span class="font-headline-sm text-headline-sm">Telemetry</span></a></nav></div><div class="px-space-md flex flex-col gap-space-sm"><nav class="flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-headline-sm text-headline-sm">Settings</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="api-docs" href="#"><span class="material-symbols-outlined text-[20px]">library_books</span><span class="font-headline-sm text-headline-sm">Documentation</span></a></nav><div class="bg-surface-container rounded-lg p-space-sm flex items-center justify-between"><div class="flex flex-col"><span class="font-label-xs text-label-xs text-on-surface-variant">TOKENS REMAINING</span><span class="font-label-md text-label-md text-on-surface font-semibold font-code-sm">1,842,900</span></div><span class="material-symbols-outlined text-secondary text-[18px]">bolt</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded-lg"><span class="material-symbols-outlined text-secondary text-[18px]">account_tree</span><span class="font-code-sm text-code-sm text-on-surface font-medium">codepilot/core-engine</span><span class="text-outline font-label-xs">:</span><span class="font-code-sm text-code-sm text-secondary font-medium">feat/ast-telemetry</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">expand_more</span></div><div class="relative flex items-center w-80"><span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[18px]">search</span><input class="w-full bg-surface-container-high text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-lg pl-9 pr-space-md py-space-xs focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search sessions, diffs, agents... (⌘K)" type="text"/></div></div><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-full"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-xs text-label-xs text-on-surface-variant">LATENCY:</span><span class="font-code-sm text-code-sm text-tertiary font-semibold">24ms</span><span class="text-outline font-label-xs mx-space-2xs">|</span><span class="font-label-xs text-label-xs text-on-surface-variant">RUNS:</span><span class="font-code-sm text-code-sm text-secondary font-semibold">99.98%</span></div><div class="flex items-center gap-space-xs"><button aria-label="Theme Toggle" class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button><button aria-label="Notifications" class="relative w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm"><div class="flex flex-col text-right"><span class="font-headline-sm text-headline-sm text-on-surface font-medium leading-none">Alex Morgan</span><span class="font-label-xs text-label-xs text-on-surface-variant">Staff Architect</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 w-full px-margin-wide bg-background min-h-screen"><div class="flex flex-col w-full pb-16">
+<!-- Top Workspace Context & Action Header -->
+<header class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg mb-space-xl">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap text-on-surface-variant font-code-sm text-code-sm">
+<span class="hover:text-on-surface cursor-pointer transition-colors">Workspaces</span>
+<span class="text-outline">/</span>
+<span class="hover:text-on-surface cursor-pointer text-secondary transition-colors">acme-corp</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-medium">distributed-kv-mesh</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant">Analysis History & Operations Audit</span>
+</div>
+<div class="flex items-center gap-space-md flex-wrap mt-space-2xs">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold flex items-center gap-space-sm">
+          Run Ledger & Audit Trail
+          <span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse inline-block"></span>
+</h1>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container-high text-tertiary font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[13px]">database</span>
+            AST Ledger v4.2 Synced
+          </span>
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container-high text-on-surface-variant font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[13px]">schedule</span>
+            Retention: 90 Days
+          </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<!-- Compare Action with Selected Indicator -->
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm font-medium transition-all shadow-sm" id="compare-btn" type="button">
+<span class="material-symbols-outlined text-secondary text-[18px]">compare_arrows</span>
+<span>Compare Selected Runs</span>
+<span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-xs text-label-xs font-semibold">2</span>
+</button>
+<!-- Download Compliance Report -->
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm font-medium transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">file_download</span>
+<span>Export Compliance (SARIF/CSV)</span>
+</button>
+<!-- Trigger New Run -->
+<button class="flex items-center gap-space-xs px-space-lg py-space-xs rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-headline-sm text-headline-sm font-semibold transition-all shadow-md" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Trigger Analysis Run</span>
+</button>
+</div>
+</header>
+<!-- Summary Ribbon: 4 High-Density KPI Cards with Inline Data Visualizations -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Total Runs -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Total Historical Runs</span>
+<span class="font-display-lg text-display-lg text-on-surface font-bold mt-space-2xs">142</span>
+</div>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-tertiary font-code-sm text-code-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+18 this month</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">98.6% Success</span>
+</div>
+<!-- Mini Sparkline inline SVG -->
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-space-sm">
+<div class="h-full bg-tertiary rounded-full" style="width: 98.6%"></div>
+</div>
+</div>
+<!-- Card 2: Code Quality Trajectory -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Quality Trajectory</span>
+<div class="flex items-baseline gap-space-2xs mt-space-2xs">
+<span class="font-headline-lg text-headline-lg text-on-surface-variant line-through font-code-lg">74.2</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">arrow_forward</span>
+<span class="font-display-lg text-display-lg text-secondary font-bold font-code-lg">88.4</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">/100</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">+14.2 pts overall codebase gain</span>
+<span class="font-label-xs text-label-xs px-space-xs py-space-2xs rounded bg-surface-container text-secondary-fixed">Grade A</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-space-sm">
+<div class="h-full bg-secondary rounded-full" style="width: 88.4%"></div>
+</div>
+</div>
+<!-- Card 3: Refactoring Operations -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Refactoring Operations</span>
+<span class="font-display-lg text-display-lg text-primary font-bold mt-space-2xs">68</span>
+</div>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">412 Smells Remediated</span>
+<span class="font-label-xs text-label-xs text-tertiary font-code-sm">0 Regressions</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-space-sm flex gap-0.5">
+<div class="h-full bg-primary rounded-full" style="width: 72%"></div>
+<div class="h-full bg-tertiary rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<!-- Card 4: Mutation & Test Integrity -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Mutation & Test Integrity</span>
+<span class="font-display-lg text-display-lg text-tertiary font-bold mt-space-2xs">99.4%</span>
+</div>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">Z3 Solver Verified</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">Avg: 48s runtime</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-space-sm">
+<div class="h-full bg-tertiary rounded-full" style="width: 99.4%"></div>
+</div>
+</div>
+</section>
+<!-- Filter & Controls Toolbar -->
+<section class="bg-surface-container-low rounded-xl p-space-md mb-space-lg flex flex-col gap-space-md shadow-sm">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[320px]">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container text-on-surface placeholder:text-outline font-code-sm text-code-sm rounded-lg pl-10 pr-space-md py-space-xs focus:outline-none focus:bg-surface-container-high" placeholder="Filter runs by commit SHA, branch, author, or run ID (#AN-...) (⌘F)" type="text"/>
+</div>
+<!-- Dropdown Selectors -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<!-- Date Filter -->
+<div class="relative">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">calendar_today</span>
+<span>Last 30 Days</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<!-- Repo Filter -->
+<div class="relative">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">folder_open</span>
+<span class="max-w-[160px] truncate">distributed-kv-mesh</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<!-- Language Filter -->
+<div class="relative">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">code</span>
+<span>All Languages</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<!-- Status Filter -->
+<div class="relative">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Status: All</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Filter Chips & Batch Selection Bar -->
+<div class="flex items-center justify-between gap-space-md flex-wrap pt-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-xs text-label-xs text-on-surface-variant mr-space-2xs uppercase">Quick Filters:</span>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs hover:bg-surface-bright transition-colors" type="button">
+          Production Builds (84)
+        </button>
+<button class="px-space-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label-xs text-label-xs font-medium" type="button">
+          Automated PRs (42)
+        </button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs hover:bg-surface-bright transition-colors" type="button">
+          Security Vulnerabilities (12)
+        </button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs hover:bg-surface-bright transition-colors" type="button">
+          Failed Tests (3)
+        </button>
+</div>
+<!-- Batch Action Buttons -->
+<div class="flex items-center gap-space-xs ml-auto">
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">2 Runs Selected</span>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-xs text-label-xs flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">file_download</span>
+          Export Logs
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-xs text-label-xs flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">replay</span>
+          Re-run Selected
+        </button>
+</div>
+</div>
+</section>
+<!-- Main Split Architecture: Table Ledger + Active Detail Drawer -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Ledger Table View (7 Columns on Expanded, Responsive Fluid) -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant font-label-xs text-label-xs uppercase tracking-wider">
+<th class="py-space-md px-space-md w-10 text-center">
+<input checked="" class="rounded bg-surface-container accent-primary-container cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+</th>
+<th class="py-space-md px-space-md">Run & Commit</th>
+<th class="py-space-md px-space-md">Trigger / Branch</th>
+<th class="py-space-md px-space-md">Quality & Trend</th>
+<th class="py-space-md px-space-md">Issues Remediated</th>
+<th class="py-space-md px-space-md">Verification</th>
+<th class="py-space-md px-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm">
+<!-- ROW 1: RUN #AN-8492 (ACTIVE / DETAIL DRAWER TARGET) -->
+<tr class="bg-surface-container/60 hover:bg-surface-container transition-colors cursor-pointer group">
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="rounded bg-surface-container accent-primary-container cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm font-semibold text-primary">#AN-8492</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-highest text-tertiary font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>
+                        Passed
+                      </span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface font-medium truncate max-w-[240px] mt-0.5" title="fix(auth): eliminate CWE-362 reentrancy token race">
+                      c8f42e1 • fix(auth): eliminate CWE-362
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 24, 14:22 UTC (42s)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-2xs text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">smart_toy</span>
+<span class="font-medium truncate max-w-[140px]">Swarm Daemon</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">main</span>
+<span class="font-label-xs text-label-xs text-outline">Alex Morgan appr.</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm">
+<span class="font-semibold text-on-surface">88.4</span>
+<span class="text-tertiary font-label-xs text-label-xs flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+4.2
+                      </span>
+</div>
+<div class="w-20 h-1 bg-surface-container-highest rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 88.4%"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 font-label-xs text-label-xs">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm">3 total</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-secondary font-code-sm">1 H</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm">2 M</span>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary font-code-sm">PR #142 Merged (+12/-18)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col font-code-sm text-code-sm">
+<span class="text-tertiary flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[15px]">check_circle</span> 18/18
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">100% Mutation pass</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-primary transition-colors" title="Deep Dive" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Compare" type="button">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Re-run" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2: RUN #AN-8480 (COMPARE TARGET) -->
+<tr class="hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="rounded bg-surface-container accent-primary-container cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm font-semibold text-secondary">#AN-8480</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-highest text-tertiary font-label-xs text-label-xs">
+                        Passed
+                      </span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface font-medium truncate max-w-[240px] mt-0.5" title="refactor(cache): implement bounded SizedCache with TTL">
+                      7b91d4a • refactor(cache): SizedCache TTL
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 22, 09:15 UTC (1m 12s)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-2xs text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">person</span>
+<span class="font-medium truncate max-w-[140px]">Elena Rostova</span>
+</div>
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">feat/ttl-cache</span>
+<span class="font-label-xs text-label-xs text-outline">Staff Engineer</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm">
+<span class="font-semibold text-on-surface">84.2</span>
+<span class="text-tertiary font-label-xs text-label-xs flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+3.1
+                      </span>
+</div>
+<div class="w-20 h-1 bg-surface-container-highest rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 84.2%"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 font-label-xs text-label-xs">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm">7 total</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-secondary font-code-sm">2 H</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm">5 M</span>
+</div>
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">2 PRs Staged</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col font-code-sm text-code-sm">
+<span class="text-tertiary flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[15px]">check_circle</span> 24/24
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">98.8% Coverage</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" title="Deep Dive" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary transition-colors" title="Compare" type="button">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Re-run" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 3: RUN #AN-8465 -->
+<tr class="hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded bg-surface-container accent-primary-container cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm font-semibold text-on-surface">#AN-8465</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-highest text-tertiary font-label-xs text-label-xs">
+                        Passed
+                      </span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface font-medium truncate max-w-[240px] mt-0.5" title="chore(deps): upgrade jsonwebtoken to v9.0.2 safe branch">
+                      4a18e20 • chore(deps): upgrade jsonwebtoken
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 19, 18:40 UTC (35s)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-2xs text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">smart_toy</span>
+<span class="font-medium truncate max-w-[140px]">Dependabot Swarm</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">main</span>
+<span class="font-label-xs text-label-xs text-outline">Autonomous Agent</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm">
+<span class="font-semibold text-on-surface">81.1</span>
+<span class="text-tertiary font-label-xs text-label-xs flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+1.5
+                      </span>
+</div>
+<div class="w-20 h-1 bg-surface-container-highest rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 81.1%"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 font-label-xs text-label-xs">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm">11 total</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-secondary font-code-sm">4 H</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm">7 M</span>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary font-code-sm">PR #139 Merged</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col font-code-sm text-code-sm">
+<span class="text-tertiary flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[15px]">check_circle</span> 18/18
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Passing</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" title="Deep Dive" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Compare" type="button">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Re-run" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 4: RUN #AN-8441 (ISSUES FLAGGED) -->
+<tr class="hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded bg-surface-container accent-primary-container cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm font-semibold text-error">#AN-8441</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                        Issues Flagged
+                      </span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface font-medium truncate max-w-[240px] mt-0.5" title="feat(rpc): unescaped buffer serialization in raft node">
+                      12ef89c • feat(rpc): unescaped buffer
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 16, 11:05 UTC (54s)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-2xs text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">person</span>
+<span class="font-medium truncate max-w-[140px]">Marcus Chen</span>
+</div>
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">dev/raft-consensus</span>
+<span class="font-label-xs text-label-xs text-outline">Lead Engineer</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm">
+<span class="font-semibold text-on-surface">76.8</span>
+<span class="text-error font-label-xs text-label-xs flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>-2.4
+                      </span>
+</div>
+<div class="w-20 h-1 bg-surface-container-highest rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 76.8%"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 font-label-xs text-label-xs">
+<span class="px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-code-sm">2 Crit CWE-89</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-secondary font-code-sm">5 H</span>
+</div>
+<span class="font-label-xs text-label-xs text-primary font-code-sm">3 Remediation Recipes Ready</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col font-code-sm text-code-sm">
+<span class="text-error flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[15px]">error</span> 16/18
+                    </span>
+<span class="font-label-xs text-label-xs text-error">2 Regressions Flagged</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" title="Deep Dive" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Compare" type="button">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Re-run" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 5: RUN #AN-8410 -->
+<tr class="hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded bg-surface-container accent-primary-container cursor-pointer w-3.5 h-3.5" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm font-semibold text-on-surface-variant">#AN-8410</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-xs text-label-xs">
+                        Completed
+                      </span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface font-medium truncate max-w-[240px] mt-0.5" title="initial sprint baseline AST indexing">
+                      90ab341 • baseline AST indexing
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 10, 08:00 UTC (2m 04s)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-2xs text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">terminal</span>
+<span class="font-medium truncate max-w-[140px]">CI Pipeline</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">main</span>
+<span class="font-label-xs text-label-xs text-outline">GitHub Actions</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm">
+<span class="font-semibold text-on-surface">74.2</span>
+<span class="text-on-surface-variant font-label-xs text-label-xs">Baseline</span>
+</div>
+<div class="w-20 h-1 bg-surface-container-highest rounded-full mt-1.5 overflow-hidden">
+<div class="h-full bg-surface-bright rounded-full" style="width: 74.2%"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 font-label-xs text-label-xs">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-code-sm">27 total</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-error font-code-sm">3 C</span>
+<span class="px-1 py-0.2 rounded bg-surface-container-high text-secondary font-code-sm">8 H</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">Audit Only (0 Applied)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col font-code-sm text-code-sm">
+<span class="text-on-surface-variant flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[15px]">check</span> 15/18
+                    </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Baseline Run</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" title="Deep Dive" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Compare" type="button">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+</button>
+<button class="p-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant transition-colors" title="Re-run" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Ledger Footer Summary -->
+<div class="bg-surface-container-high/60 px-space-md py-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">Showing 1-5 of 142 total runs</span>
+<div class="flex items-center gap-1 ml-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-xs text-label-xs text-tertiary">Live Auto-Ingest Active</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-code-sm text-code-sm disabled:opacity-40" disabled="" type="button">
+              Prev
+            </button>
+<span class="font-label-xs text-label-xs text-on-surface font-semibold px-2">1 / 29</span>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-code-sm text-code-sm" type="button">
+              Next
+            </button>
+</div>
+</div>
+</div>
+<!-- Execution Micro-Analytics Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">hub</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium">Distributed Analysis Node Throughput</h3>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">Cluster US-East-4</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col justify-between">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Mean Parsing Speed</span>
+<div class="flex items-baseline gap-space-2xs my-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface font-code-lg">4,820</span>
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">nodes/sec</span>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary font-code-sm">99.8th percentile SLA</span>
+</div>
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col justify-between">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase">SMT Path Solves</span>
+<div class="flex items-baseline gap-space-2xs my-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface font-code-lg">1,418</span>
+<span class="font-label-xs text-label-xs text-primary font-code-sm">theorems/m</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">Zero SAT timeouts</span>
+</div>
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col justify-between">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Synthesized PR Ratio</span>
+<div class="flex items-baseline gap-space-2xs my-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface font-code-lg">47.8%</span>
+<span class="font-label-xs text-label-xs text-tertiary font-code-sm">Auto-merged</span>
+</div>
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">Verified non-breaking</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Detail Inspector Drawer / Side Panel (Detailed Run Deep-Dive for #AN-8492) -->
+<div class="xl:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-xl relative overflow-hidden">
+<!-- Drawer Header -->
+<div class="flex items-start justify-between pb-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Run #AN-8492 Deep Dive</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-tertiary font-label-xs text-label-xs font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Passed & Verified
+              </span>
+</div>
+<div class="flex items-center gap-space-sm mt-space-2xs text-on-surface-variant font-code-sm text-code-sm">
+<span class="text-secondary font-semibold">commit c8f42e1</span>
+<span>•</span>
+<span>Branch: <span class="text-on-surface">main</span></span>
+<span>•</span>
+<span>Oct 24, 2024</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Quick Action Bar within Drawer -->
+<div class="flex items-center gap-space-xs pb-space-md flex-wrap">
+<button class="flex-1 py-1.5 px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center justify-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-secondary text-[16px]">compare_arrows</span>
+<span>Compare with #AN-8480</span>
+</button>
+<button class="py-1.5 px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center justify-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+<span>Re-run</span>
+</button>
+<button class="py-1.5 px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center justify-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>SARIF</span>
+</button>
+</div>
+<!-- Drawer Tabbed Sub-navigation -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-2xs mb-space-md">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold whitespace-nowrap" type="button">
+            Summary & Scores
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm whitespace-nowrap transition-colors" type="button">
+            AST Analysis
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm whitespace-nowrap transition-colors" type="button">
+            Swarm Agent Trace
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm whitespace-nowrap transition-colors" type="button">
+            Refactor Ops
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm whitespace-nowrap transition-colors" type="button">
+            Test Results
+          </button>
+</div>
+<!-- Deep-Dive Content Container -->
+<div class="flex flex-col gap-space-md">
+<!-- Section 1: Executive Finding & Code Quality Delta -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-on-surface-variant font-code-sm">1. Executive Impact & CWE Resolution</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-container-high text-tertiary font-code-sm">Grade A+ (88.4)</span>
+</div>
+<p class="text-on-surface font-body-sm text-body-sm">
+<strong class="text-tertiary">CVE-2024-CWE-362</strong> (Reentrancy token race condition) successfully neutralized in <code class="text-secondary font-code-sm">auth_orchestrator.ts:142</code> via synthesised <code class="text-primary font-code-sm">AsyncMutex</code> locking pattern.
+            </p>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Cyclomatic Complexity</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-code-lg text-code-lg line-through text-on-surface-variant">9</span>
+<span class="material-symbols-outlined text-[14px] text-tertiary">arrow_forward</span>
+<span class="font-code-lg text-code-lg font-bold text-tertiary">3</span>
+<span class="font-label-xs text-label-xs text-tertiary font-code-sm">(-66%)</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Maintainability Index</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-code-lg text-code-lg font-bold text-secondary">94.8 / 100</span>
+<span class="font-label-xs text-label-xs text-secondary font-code-sm">(+8.2)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: AST Node Validation Breakdown -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-on-surface-variant font-code-sm">2. Tree-Sitter AST Ledger Telemetry</span>
+<span class="font-code-sm text-code-sm text-secondary font-semibold">Tree-Sitter v0.22</span>
+</div>
+<div class="flex items-center justify-between mt-space-2xs text-on-surface font-code-sm text-code-sm">
+<span>Hydrated Syntax Nodes:</span>
+<span class="font-semibold">4,210 nodes</span>
+</div>
+<div class="flex items-center justify-between text-on-surface font-code-sm text-code-sm">
+<span>Grammar Syntax Anomalies:</span>
+<span class="text-tertiary font-semibold">0 anomalies detected</span>
+</div>
+<div class="flex items-center justify-between text-on-surface font-code-sm text-code-sm">
+<span>Typed Semantic Bindings:</span>
+<span class="text-secondary font-semibold">1,894 resolved (100%)</span>
+</div>
+</div>
+<!-- Section 3: Swarm Agent Autonomous Execution Trace -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-on-surface-variant font-code-sm">3. Multi-Agent Pipeline Trace</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">6 Agents Deployed</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Agent 1 -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low font-code-sm text-code-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-medium text-on-surface">Repo Scanner <span class="text-outline text-label-xs">(AGT-001)</span></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-on-surface-variant font-label-xs text-label-xs">12,410 files indexed</span>
+<span class="text-tertiary font-semibold">1.2s</span>
+</div>
+</div>
+<!-- Agent 2 -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low font-code-sm text-code-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-medium text-on-surface">AST Semantic Analyzer <span class="text-outline text-label-xs">(AGT-002)</span></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-on-surface-variant font-label-xs text-label-xs">4,210 nodes mapped</span>
+<span class="text-tertiary font-semibold">840ms</span>
+</div>
+</div>
+<!-- Agent 3 -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low font-code-sm text-code-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-medium text-on-surface">Vulnerability Sentinel <span class="text-outline text-label-xs">(AGT-003)</span></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-secondary font-label-xs text-label-xs">CWE-362 localized</span>
+<span class="text-tertiary font-semibold">2.4s</span>
+</div>
+</div>
+<!-- Agent 4 -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low font-code-sm text-code-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-medium text-on-surface">Refactor Synthesizer <span class="text-outline text-label-xs">(AGT-004)</span></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-primary font-label-xs text-label-xs">AsyncMutex injected</span>
+<span class="text-tertiary font-semibold">4.1s</span>
+</div>
+</div>
+<!-- Agent 5 -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low font-code-sm text-code-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-medium text-on-surface">Mutation Verification <span class="text-outline text-label-xs">(AGT-005)</span></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-tertiary font-label-xs text-label-xs">18/18 verified</span>
+<span class="text-tertiary font-semibold">6.8s</span>
+</div>
+</div>
+<!-- Agent 6 -->
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-low font-code-sm text-code-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-medium text-on-surface">Byzantine QA Gatekeeper <span class="text-outline text-label-xs">(AGT-006)</span></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-tertiary font-label-xs text-label-xs">SLA approved</span>
+<span class="text-tertiary font-semibold">1.1s</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Synthesized Code Diff Snapshot -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between mb-space-2xs">
+<span class="font-label-xs text-label-xs uppercase text-on-surface-variant font-code-sm">4. Staged PR #142 AST Diff Preview</span>
+<span class="font-label-xs text-label-xs font-code-sm text-tertiary">+12 / -18 LOC</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm font-code-sm text-code-sm overflow-x-auto text-on-surface">
+<div class="text-on-surface-variant font-label-xs text-label-xs pb-1">@@ src/auth/auth_orchestrator.ts:140,12 @@</div>
+<div class="text-error bg-error-container/20 px-1 rounded">- async validateTokenExchange(token: string): Promise<Session> {</div>
+<div class="text-error bg-error-container/20 px-1 rounded">-   if (this.ledger.has(token)) return this.ledger.get(token);</div>
+<div class="text-tertiary bg-tertiary-container/20 px-1 rounded">+ async validateTokenExchange(token: string): Promise<Session> {</div>
+<div class="text-tertiary bg-tertiary-container/20 px-1 rounded">+   const release = await this.mutex.acquire();</div>
+<div class="text-tertiary bg-tertiary-container/20 px-1 rounded">+   try {</div>
+<div class="text-tertiary bg-tertiary-container/20 px-1 rounded">+     if (this.ledger.has(token)) return this.ledger.get(token);</div>
+</div>
+</div>
+<!-- Section 5: Formal SMT Verification Solver -->
+<div class="bg-surface-container rounded-lg p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Z3 SMT Formal Invariant Proof</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-code-sm">14/14 branch executions proven free of deadlocks</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-tertiary font-label-xs text-label-xs font-semibold">Verified Safe</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Persistent Floating Run Comparison Bar (Docked bottom) -->
+<aside class="fixed bottom-space-lg right-space-xl left-[288px] z-30 bg-surface-container-high/95 backdrop-blur-xl rounded-xl p-space-md shadow-2xl flex flex-col md:flex-row items-center justify-between gap-space-md" id="comparison-dock">
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Comparing Runs</span>
+</div>
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-semibold">#AN-8492 (Current)</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">vs</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-semibold">#AN-8480 (Baseline)</span>
+</div>
+<div class="h-4 w-px bg-outline-variant hidden sm:block"></div>
+<!-- Quick Comparison Stats -->
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-1 font-code-sm text-code-sm">
+<span class="text-on-surface-variant font-label-xs text-label-xs uppercase">Score Delta:</span>
+<span class="text-tertiary font-bold">+4.2 pts</span>
+</div>
+<div class="flex items-center gap-1 font-code-sm text-code-sm">
+<span class="text-on-surface-variant font-label-xs text-label-xs uppercase">Issues Delta:</span>
+<span class="text-secondary font-bold">-4 Resolved</span>
+</div>
+<div class="flex items-center gap-1 font-code-sm text-code-sm">
+<span class="text-on-surface-variant font-label-xs text-label-xs uppercase">Complexity:</span>
+<span class="text-tertiary font-bold">-1.2 avg</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm ml-auto">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-body-sm text-body-sm font-medium transition-colors" type="button">
+        Swap Base
+      </button>
+<button class="px-space-lg py-1.5 rounded-lg bg-secondary-container hover:bg-secondary text-on-secondary-container font-headline-sm text-headline-sm font-semibold transition-all shadow-md flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Open Side-by-Side Diff Inspector</span>
+</button>
+<button aria-label="Dismiss Comparison Dock" class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="close-dock" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</aside>
+<!-- Interactive behavior script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const closeDockBtn = document.getElementById('close-dock');
+      const compareDock = document.getElementById('comparison-dock');
+      const compareBtn = document.getElementById('compare-btn');
+
+      if (closeDockBtn && compareDock) {
+        closeDockBtn.addEventListener('click', () => {
+          compareDock.classList.add('hidden');
+        });
+      }
+
+      if (compareBtn && compareDock) {
+        compareBtn.addEventListener('click', () => {
+          compareDock.classList.remove('hidden');
+        });
+      }
+    });
+  </script>
+</div></main></div></body></html>

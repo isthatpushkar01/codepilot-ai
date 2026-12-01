@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#7047d7","on-secondary-fixed":"#001d31","tertiary-container":"#00734e","on-tertiary-container":"#6efbbd","inverse-surface":"#213145","on-surface-variant":"#494454","surface-dim":"#cbdbf5","on-tertiary-fixed":"#002113","surface-container-low":"#eff4ff","on-secondary-container":"#00476e","on-primary-fixed":"#21005d","on-error-container":"#93000a","secondary":"#006398","surface-variant":"#d3e4fe","tertiary-fixed":"#6ffbbe","on-secondary-fixed-variant":"#004b73","on-error":"#ffffff","primary-fixed-dim":"#cfbdff","surface-bright":"#f8f9ff","surface-tint":"#6a40d0","on-tertiary-fixed-variant":"#005236","secondary-fixed":"#cce5ff","on-secondary":"#ffffff","inverse-on-surface":"#eaf1ff","tertiary":"#00583b","secondary-container":"#5bb8fe","primary":"#5729be","error":"#ba1a1a","outline":"#7a7485","on-tertiary":"#ffffff","primary-fixed":"#e8ddff","on-background":"#0b1c30","outline-variant":"#cbc3d6","on-primary-fixed-variant":"#5120b8","inverse-primary":"#cfbdff","surface":"#f8f9ff","surface-container":"#e5eeff","surface-container-high":"#dce9ff","on-surface":"#0b1c30","surface-container-lowest":"#ffffff","error-container":"#ffdad6","surface-container-highest":"#d3e4fe","on-primary":"#ffffff","background":"#f8f9ff","on-primary-container":"#e8ddff","secondary-fixed-dim":"#93ccff","tertiary-fixed-dim":"#4edea3"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-sm":"0.5rem","gutter-desktop":"1.5rem","space-md":"0.75rem","space-xs":"0.25rem","space-xl":"1.5rem","gutter":"1rem","margin":"1rem","margin-desktop":"2rem","margin-tablet":"1.5rem","space-lg":"1rem"},fontFamily:{"body-lg":["Inter"],"headline-sm":["Geist"],"headline-md":["Geist"],"body-md":["Inter"],"label-lg":["JetBrains Mono"],"label-md":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"body-sm":["Inter"],"headline-xl":["Geist"],"headline-xl-mobile":["Geist"],"headline-lg":["Geist"]},fontSize:{"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0em","fontWeight":"500"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"600"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-14 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[18px]">terminal</span></div><div class="flex flex-col leading-none"><span class="font-headline-sm text-label-md font-bold tracking-tight text-on-surface">CodePilot</span><span class="font-label-sm text-[9px] tracking-wider text-primary font-semibold">ENGINE</span></div></div><button class="w-7 h-7 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">dock_to_left</span></button></div><div class="px-3 py-2"><nav class="space-y-1" data-active-classes="bg-primary-fixed text-primary font-semibold"><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="overview" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span class="font-body-md text-body-sm">Overview</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="agents" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span class="font-body-md text-body-sm">Agents</span></div><span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-tertiary-container text-on-tertiary-container font-semibold">4 RUN</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="ast-graph" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">account_tree</span><span class="font-body-md text-body-sm">AST Graph</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="refactor" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">auto_fix_high</span><span class="font-body-md text-body-sm">Refactor</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="health" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">vital_signs</span><span class="font-body-md text-body-sm">Health</span></div></a></nav></div><div class="px-4 pt-4 pb-2"><span class="font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant font-semibold">Active Workspaces</span></div><div class="px-3 space-y-1"><a class="flex items-center justify-between px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="compiler-workspace" href="#"><div class="flex items-center gap-2 min-w-0"><span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">folder_code</span><span class="font-label-sm text-body-sm truncate">core-compiler-v3</span></div><span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">TS</span></a><a class="flex items-center justify-between px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="pipeline-workspace" href="#"><div class="flex items-center gap-2 min-w-0"><span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">folder_code</span><span class="font-label-sm text-body-sm truncate">data-pipeline-rust</span></div><span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-primary-fixed text-on-primary-fixed font-semibold">RS</span></a><a class="flex items-center justify-between px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="auth-workspace" href="#"><div class="flex items-center gap-2 min-w-0"><span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">folder_code</span><span class="font-label-sm text-body-sm truncate">auth-gateway</span></div><span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container-high text-on-surface font-semibold">GO</span></a></div></div><div class="p-3"><div class="p-3 rounded-lg bg-surface-container-low"><div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold">4 Agents Active</span></div><button class="w-6 h-6 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">settings</span></button></div><div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[11px] mb-1.5"><span>Throughput</span><span class="font-semibold text-on-surface">78.4k tok/s</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full rounded-full bg-secondary-container" style="width: 74%;"></div></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="w-full h-14 px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><button class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px] text-primary">layers</span><span class="font-label-md text-label-md text-on-surface font-medium">acme-cloud-platform / core-engine</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span></button><div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-secondary">fork_right</span><span>main</span><span class="text-outline-variant">•</span><span>sync 2m ago</span></div></div><div class="flex-1 max-w-xl mx-4"><div class="relative flex items-center w-full"><span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span><input class="w-full h-9 pl-9 pr-14 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none cursor-pointer hover:bg-surface-container transition-colors" placeholder="Search AST, symbols, logs..." readonly="" type="text"/><kbd class="absolute right-2 px-1.5 py-0.5 rounded font-label-sm text-[10px] bg-surface-container-highest text-on-surface-variant font-medium pointer-events-none">⌘K</kbd></div></div><div class="flex items-center gap-4 shrink-0"><nav class="hidden lg:flex items-center gap-4" data-active-classes="text-primary font-semibold"><a class="font-body-md text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="documentation" href="#">Documentation</a><a class="font-body-md text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="api-reference" href="#">API Reference</a></nav><div class="flex items-center p-0.5 rounded-lg bg-surface-container-low"><button class="w-7 h-7 flex items-center justify-center rounded-md bg-surface-container-lowest text-primary shadow-[0_1px_3px_rgba(0,0,0,0.04)]"><span class="material-symbols-outlined text-[16px]">light_mode</span></button><button class="w-7 h-7 flex items-center justify-center rounded-md text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button></div><button class="relative w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center gap-2 pl-2"><div class="text-right hidden sm:block leading-tight"><div class="flex items-center gap-1.5 justify-end"><span class="font-body-md text-body-sm font-semibold text-on-surface">Alex Morgan</span><span class="px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-primary-fixed text-on-primary-fixed font-bold">PRO</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">Principal Architect</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-14 bg-surface w-full"><div class="flex flex-col w-full text-on-surface select-none">
+<!-- Top Breadcrumb & Engine Telemetry Bar -->
+<header class="flex flex-col lg:flex-row items-start lg:items-center justify-between px-6 py-3 bg-surface-container-lowest shadow-sm gap-4 shrink-0">
+<div class="flex items-center flex-wrap gap-2.5 min-w-0">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">account_tree</span>
+<span class="font-label-md text-label-md font-semibold tracking-tight text-on-surface">acme-corp</span>
+<span class="text-on-surface-variant font-label-md text-label-sm">/</span>
+<span class="font-label-md text-label-md text-on-surface">distributed-kv-mesh</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[16px]">chevron_right</span>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-primary-fixed/40 text-primary">
+<span class="material-symbols-outlined text-[16px] text-primary">code</span>
+<span class="font-label-md text-label-md font-semibold tracking-tight">src/core/auth_orchestrator.ts</span>
+<span class="px-1.5 py-0.2 rounded bg-primary text-on-primary font-label-sm text-[10px] uppercase font-bold tracking-wider">TS 5.4</span>
+</div>
+<div class="h-4 w-px bg-surface-container-high mx-1 hidden sm:block"></div>
+<!-- Quick Metrics Pills -->
+<div class="hidden sm:flex items-center gap-2">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">4,210</span>
+<span>nodes</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span>Depth:</span>
+<span class="text-on-surface font-semibold">8</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>12.4ms DAG Valid</span>
+</div>
+</div>
+</div>
+<!-- View & Canvas Control Toolbar -->
+<div class="flex items-center flex-wrap gap-2 w-full lg:w-auto justify-between lg:justify-end">
+<!-- Search in Tree -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] absolute left-2.5 pointer-events-none">filter_list</span>
+<input class="h-8 pl-8 pr-12 w-48 sm:w-64 rounded bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-label-sm text-label-sm focus:outline-none focus:bg-surface-container transition-all" id="ast-filter-input" placeholder="Filter AST nodes (e.g. MethodDefinition)..." type="text" value=""/>
+<span class="absolute right-2 px-1 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-[9px] pointer-events-none">/</span>
+</div>
+<!-- View Selector -->
+<div class="flex items-center p-0.5 rounded bg-surface-container-low">
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm text-primary font-label-sm text-label-sm font-semibold transition-all" id="view-mode-tree">
+<span class="material-symbols-outlined text-[15px]">schema</span>
+<span>Tree</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" id="view-mode-graph">
+<span class="material-symbols-outlined text-[15px]">bubble_chart</span>
+<span>Graph</span>
+</button>
+</div>
+<!-- Canvas Navigation Controls -->
+<div class="flex items-center gap-0.5 p-0.5 rounded bg-surface-container-low">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" id="btn-zoom-out" title="Zoom Out">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="px-1.5 font-label-sm text-[11px] text-on-surface font-semibold" id="zoom-label">100%</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" id="btn-zoom-in" title="Zoom In">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<div class="w-px h-3.5 bg-surface-container-high mx-0.5"></div>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" id="btn-fit-view" title="Reset / Fit View">
+<span class="material-symbols-outlined text-[16px]">crop_free</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors" id="btn-toggle-expand">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span>
+<span class="hidden xl:inline">Expand All</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main 3-Column Studio Workspace -->
+<div class="flex flex-col lg:flex-row flex-1 overflow-hidden" style="min-height: calc(100vh - 138px);">
+<!-- LEFT PANEL: File Tree & Workspace Navigator (280px) -->
+<aside class="w-full lg:w-72 shrink-0 bg-surface-container-lowest flex flex-col justify-between shadow-[1px_0_4px_rgba(0,0,0,0.02)] z-10">
+<div class="flex flex-col flex-1 overflow-y-auto">
+<!-- Explorer Header -->
+<div class="p-3 bg-surface-container-lowest">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Explorer</span>
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-semibold">Tree-Sitter v0.22</span>
+<button class="w-6 h-6 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Repo branch selector -->
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[15px] text-secondary">fork_right</span>
+<span class="truncate font-semibold">main</span>
+<span class="text-on-surface-variant text-[11px]">(c8f12a9)</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span>
+</div>
+</div>
+<!-- Filter within Files -->
+<div class="px-3 pb-2">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2 pointer-events-none">search</span>
+<input class="w-full h-7 pl-7 pr-3 rounded bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none" placeholder="Search files, symbols..." type="text"/>
+</div>
+</div>
+<!-- File Hierarchy List -->
+<div class="px-2 py-1 space-y-0.5 font-label-sm text-label-sm">
+<!-- Folder: src -->
+<div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded text-on-surface hover:bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">folder_open</span>
+<span class="font-semibold text-on-surface">src</span>
+</div>
+<!-- Folder: core -->
+<div class="pl-4 space-y-0.5">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded text-on-surface hover:bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">folder_open</span>
+<span class="font-semibold text-on-surface">core</span>
+</div>
+<!-- Active File: auth_orchestrator.ts -->
+<div class="pl-4 space-y-0.5">
+<div class="flex items-center justify-between px-2 py-1 rounded-md bg-primary-fixed text-primary font-semibold shadow-sm cursor-pointer">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary">data_object</span>
+<span class="truncate">auth_orchestrator.ts</span>
+</div>
+<span class="px-1 py-0.2 rounded text-[9px] bg-primary text-on-primary">PARSED</span>
+</div>
+<!-- session_cache.rs -->
+<div class="flex items-center justify-between px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="truncate">session_cache.rs</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-label-sm">Rust</span>
+</div>
+<!-- token_validator.py -->
+<div class="flex items-center justify-between px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="truncate">token_validator.py</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-label-sm">Py</span>
+</div>
+</div>
+<!-- Folder: ast -->
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded text-on-surface hover:bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">folder</span>
+<span class="text-on-surface">ast</span>
+</div>
+<div class="pl-4 space-y-0.5">
+<div class="flex items-center gap-2 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="truncate">semantic_graph.ts</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="truncate">parser_visitor.ts</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Folder: tests -->
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded text-on-surface hover:bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">folder</span>
+<span class="text-on-surface">tests</span>
+</div>
+<div class="pl-4">
+<div class="flex items-center gap-2 px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px]">science</span>
+<span class="truncate">auth_test.py</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Ast Grammar Legend -->
+<div class="m-3 p-3 rounded-lg bg-surface-container-low space-y-2 mt-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] font-bold uppercase tracking-wider text-on-surface">Node Syntax Kinds</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">info</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5 font-label-sm text-[10px]">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary"></span>
+<span class="text-on-surface">Methods / Funcs</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>
+<span class="text-on-surface">Classes / Scope</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span>
+<span class="text-on-surface">Variables</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>
+<span class="text-on-surface">Conditionals</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-cyan-600"></span>
+<span class="text-on-surface">Loops / Iter</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-error"></span>
+<span class="text-on-surface">Throws / Returns</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Language & Architecture Summary -->
+<div class="p-3 bg-surface-container-low/70">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[11px] mb-1">
+<span>Active Parser Target</span>
+<span class="text-primary font-semibold">ECMAScript 2024 / TS</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[11px]">
+<span>Tree-Sitter C-API</span>
+<span class="font-semibold text-tertiary">Clean Memory Cache</span>
+</div>
+</div>
+</aside>
+<!-- CENTER PANEL: Interactive AST Visual Canvas -->
+<main class="flex-1 relative flex flex-col bg-[#F3F6FD] overflow-hidden min-h-[500px]">
+<!-- Canvas Control Ribbon / Floating Breadcrumb -->
+<div class="absolute top-4 left-6 z-20 flex items-center gap-2 bg-surface-container-lowest/95 backdrop-blur px-3 py-1.5 rounded-lg shadow-sm">
+<div class="flex items-center gap-1 text-on-surface font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Program</span>
+<span class="text-outline-variant font-normal">›</span>
+<span class="text-on-surface-variant">Class (AuthOrchestrator)</span>
+<span class="text-outline-variant font-normal">›</span>
+<span class="font-semibold text-primary">Method (authenticateSession)</span>
+<span class="text-outline-variant font-normal">›</span>
+<span class="text-on-surface-variant">BlockStatement</span>
+</div>
+<div class="w-px h-3.5 bg-surface-container-high mx-1"></div>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-bold">DEPTH 4</span>
+</div>
+<!-- Canvas Controls Top Right -->
+<div class="absolute top-4 right-6 z-20 flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1.5 rounded-lg shadow-sm">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Layout: <strong class="text-on-surface">Orthogonal Hierarchy</strong></span>
+<button class="w-6 h-6 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container transition-colors" title="Recenter View">
+<span class="material-symbols-outlined text-[16px]">center_focus_strong</span>
+</button>
+</div>
+<!-- Interactive Blueprint Canvas with Grid Pattern -->
+<div class="flex-1 overflow-auto p-12 transition-transform duration-200" id="ast-canvas-viewport" style="background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px); background-size: 24px 24px;">
+<div class="min-w-[960px] pb-24 pt-8">
+<!-- ROOT NODE: Program -->
+<div class="flex flex-col items-center">
+<div class="group relative flex items-center gap-3 px-4 py-2.5 rounded-lg bg-surface-container-lowest shadow-sm hover:shadow-md transition-all cursor-pointer">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-md font-bold text-on-surface">Program</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-semibold">ROOT</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">L1:C0 — L84:C1 • 2 Top-Level Stmts</span>
+</div>
+<button class="w-5 h-5 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant group-hover:text-primary">
+<span class="material-symbols-outlined text-[12px]">unfold_less</span>
+</button>
+</div>
+<!-- Connector Line Down -->
+<div class="w-0.5 h-8 bg-surface-container-highest"></div>
+<!-- Subtree Root Level 1 Branching -->
+<div class="relative flex items-start justify-center gap-16 pt-4">
+<!-- Horizontal Branch Wire -->
+<div class="absolute top-0 left-24 right-24 h-0.5 bg-surface-container-highest"></div>
+<!-- BRANCH 1: ImportDeclaration -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-4 -mt-4 bg-surface-container-highest"></div>
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm hover:shadow transition-all cursor-pointer">
+<span class="w-2 h-2 rounded bg-outline"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">ImportDeclaration</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">verifyToken from './crypto'</span>
+</div>
+<span class="font-label-sm text-[9px] px-1 rounded bg-surface-container text-on-surface-variant">L1-L2</span>
+</div>
+</div>
+<!-- BRANCH 2: ClassDeclaration (AuthOrchestrator) -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-4 -mt-4 bg-surface-container-highest"></div>
+<div class="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-surface-container-lowest shadow-sm hover:shadow-md transition-all cursor-pointer">
+<span class="w-2.5 h-2.5 rounded-md bg-secondary"></span>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-md font-bold text-secondary">ClassDeclaration</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface font-label-sm text-[10px] font-bold">AuthOrchestrator</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Range L12:C0 — L68:C1 • Exported Default</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-[10px] font-semibold">2 Methods</span>
+</div>
+<!-- Wire to Class Members -->
+<div class="w-0.5 h-8 bg-surface-container-highest"></div>
+<!-- Class Members Level -->
+<div class="relative flex items-start justify-center gap-12 pt-4">
+<!-- Branch Line across methods -->
+<div class="absolute top-0 left-20 right-20 h-0.5 bg-surface-container-highest"></div>
+<!-- Constructor Definition -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-4 -mt-4 bg-surface-container-highest"></div>
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm hover:shadow transition-all opacity-80 cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-primary/70"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">MethodDefinition</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">constructor(config: AuthConfig)</span>
+</div>
+<span class="font-label-sm text-[9px] px-1 rounded bg-surface-container text-on-surface-variant">L14:C2</span>
+</div>
+</div>
+<!-- ACTIVE / SELECTED METHOD: authenticateSession -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-4 -mt-4 bg-primary"></div>
+<!-- SELECTED NODE CARD WITH RADIANT PRIMARY HALO -->
+<div class="relative flex items-center gap-3.5 px-4 py-3 rounded-lg bg-surface-container-lowest shadow-md transition-all cursor-pointer ring-2 ring-primary ring-offset-2">
+<div class="absolute -top-2.5 right-3 px-2 py-0.2 rounded-full bg-primary text-on-primary font-label-sm text-[9px] font-bold tracking-wider uppercase">Active Inspector Target</div>
+<div class="w-3 h-3 rounded-full bg-primary flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-md font-bold text-primary">MethodDefinition</span>
+<span class="px-1.5 py-0.2 rounded bg-primary-fixed text-primary font-label-sm text-[10px] font-bold">authenticateSession</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-mono">async (req: Request): Promise&lt;SessionToken&gt;</span>
+<div class="flex items-center gap-2 mt-1 font-label-sm text-[10px] text-on-surface-variant">
+<span>Span: L24:C4 → L52:C5</span>
+<span>•</span>
+<span class="text-tertiary font-semibold">Cyclomatic: 3</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+</div>
+<!-- Wire to Method BlockStatement -->
+<div class="w-0.5 h-8 bg-primary"></div>
+<!-- BlockStatement Node -->
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-2.5 px-3 py-1.5 rounded bg-surface-container-lowest shadow-sm border-l-2 border-primary">
+<span class="material-symbols-outlined text-[14px] text-primary">code_blocks</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">BlockStatement</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">3 statements</span>
+</div>
+<!-- Subtree statements under authenticateSession -->
+<div class="w-0.5 h-6 bg-surface-container-highest"></div>
+<div class="relative flex items-start justify-center gap-8 pt-4">
+<div class="absolute top-0 left-12 right-12 h-0.5 bg-surface-container-highest"></div>
+<!-- 1. VariableDeclaration -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-4 -mt-4 bg-surface-container-highest"></div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm hover:shadow transition-all cursor-pointer">
+<span class="w-2 h-2 rounded bg-tertiary"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-tertiary">VariableDeclaration</span>
+<span class="font-label-sm text-[10px] text-on-surface font-mono">payload = verifySignature(...)</span>
+</div>
+</div>
+<!-- Variable Child Wire -->
+<div class="w-0.5 h-4 bg-surface-container-highest"></div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low font-label-sm text-[10px] text-on-surface">
+<span class="material-symbols-outlined text-[12px] text-secondary">call</span>
+<span>CallExpression: verifySignature</span>
+</div>
+</div>
+<!-- 2. IfStatement (Conditional Branch) -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-4 -mt-4 bg-surface-container-highest"></div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-50 shadow-sm border-l-2 border-amber-500 hover:shadow transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[14px] text-amber-600">alt_route</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-amber-800">IfStatement</span>
+<span class="font-label-sm text-[10px] text-amber-900 font-mono">test: !payload.isValid</span>
+</div>
+</div>
+<!-- If Branch Child (Throw) -->
+<div class="w-0.5 h-4 bg-amber-200"></div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-red-50 text-error font-label-sm text-[10px]">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+<span>Throw: SecurityException</span>
+</div>
+</div>
+<!-- 3. Return Statement Node -->
+<div class="flex flex-col items-center">
+<div class="w-0.5 h-4 -mt-4 bg-surface-container-highest"></div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm hover:shadow transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[14px] text-primary">keyboard_return</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-on-surface">ReturnStatement</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">this.issueSession(...)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Minimap Navigator Corner Widget -->
+<div class="absolute bottom-4 right-6 z-20 w-44 h-28 rounded-lg bg-surface-container-lowest/95 backdrop-blur shadow-md p-2 flex flex-col justify-between hidden md:flex">
+<div class="flex items-center justify-between font-label-sm text-[9px] text-on-surface-variant">
+<span>AST MINIMAP</span>
+<span class="text-primary font-bold">1:12</span>
+</div>
+<!-- Minimap wire abstract canvas representation -->
+<div class="relative w-full flex-1 bg-surface-container-low rounded overflow-hidden my-1 flex items-center justify-center">
+<div class="w-16 h-2 bg-secondary/40 rounded-full mb-4"></div>
+<div class="absolute top-5 w-24 h-1 bg-surface-container-highest"></div>
+<div class="absolute top-7 w-8 h-2 bg-primary/60 rounded"></div>
+<div class="absolute top-11 w-12 h-2 bg-amber-400/60 rounded"></div>
+<!-- Viewport rectangle -->
+<div class="absolute inset-1.5 border border-primary/50 bg-primary/5 rounded pointer-events-none"></div>
+</div>
+<div class="flex items-center justify-between text-[8px] font-label-sm text-on-surface-variant">
+<span>auth_orchestrator</span>
+<span>4.2k nds</span>
+</div>
+</div>
+</main>
+<!-- RIGHT PANEL: AST Node Inspector & Code Slice (360px) -->
+<aside class="w-full lg:w-96 shrink-0 bg-surface-container-lowest flex flex-col justify-between shadow-[-1px_0_4px_rgba(0,0,0,0.02)] z-10 overflow-y-auto">
+<div class="flex flex-col">
+<!-- Inspector Header -->
+<div class="p-4 bg-surface-container-lowest flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">analytics</span>
+<div class="flex flex-col leading-none">
+<span class="font-headline-sm text-label-md font-bold text-on-surface">Node Inspector</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">AST Symbol Details</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="flex items-center gap-1 px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-[11px] transition-colors" id="copy-json-btn" title="Copy Node as JSON">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+<span>JSON</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Node Identification Banner -->
+<div class="p-4 bg-surface-container-low/60 space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-label-sm text-label-sm font-bold">
+              MethodDefinition
+            </span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">ID: <code class="font-bold text-on-surface">#nd_0428x</code></span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface font-label-sm">authenticateSession</h2>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5">Subtype: <span class="text-on-surface font-medium">AsyncClassMethod</span></p>
+</div>
+<!-- Metadata Badges -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-[10px] font-semibold">async: true</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-[10px] font-semibold">generator: false</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-[10px] font-semibold">kind: "method"</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-bold">exported</span>
+</div>
+</div>
+<!-- Structural Metrics Grid -->
+<div class="p-4 grid grid-cols-2 gap-3 bg-surface-container-lowest">
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-semibold">Tree Depth</span>
+<div class="font-label-md text-label-lg font-bold text-on-surface mt-0.5">4 <span class="text-on-surface-variant font-normal text-[11px]">/ 8 max</span></div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-semibold">Complexity</span>
+<div class="font-label-md text-label-lg font-bold text-tertiary mt-0.5">3 <span class="text-tertiary font-normal text-[11px]">(Low)</span></div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-semibold">Source Range</span>
+<div class="font-label-sm text-[11px] font-bold text-on-surface mt-0.5">L24:C4 → L52:C5</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-semibold">Direct Children</span>
+<div class="font-label-md text-label-lg font-bold text-on-surface mt-0.5">4 <span class="text-on-surface-variant font-normal text-[11px]">nodes</span></div>
+</div>
+</div>
+<!-- Node Property Table -->
+<div class="p-4 space-y-2">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">AST Properties</span>
+<div class="rounded-lg bg-surface-container-low p-2.5 font-label-sm text-[11px] space-y-1.5">
+<div class="flex items-center justify-between py-1">
+<span class="text-on-surface-variant">parent</span>
+<span class="font-semibold text-secondary">ClassBody (#nd_0120)</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-on-surface-variant">computed</span>
+<span class="text-on-surface font-semibold">false</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-on-surface-variant">static</span>
+<span class="text-on-surface font-semibold">false</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-on-surface-variant">returnType</span>
+<span class="text-primary font-mono font-semibold">Promise&lt;SessionToken&gt;</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-on-surface-variant">references</span>
+<span class="text-on-surface font-semibold">14 callers (3 files)</span>
+</div>
+</div>
+</div>
+<!-- Synchronized Source Code Snippet View -->
+<div class="p-4 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Source Slice</span>
+<span class="font-label-sm text-[10px] text-primary font-semibold">auth_orchestrator.ts:24</span>
+</div>
+<div class="p-3 rounded-lg bg-inverse-surface text-inverse-on-surface font-label-sm text-[11px] overflow-x-auto leading-relaxed shadow-inner">
+<div class="text-outline-variant select-none font-mono text-[9px] mb-1">// Synchronized AST selection span</div>
+<div class="flex gap-2">
+<span class="text-outline select-none w-5 text-right">24</span>
+<span><span class="text-primary-fixed-dim font-bold">async</span> <span class="text-secondary-fixed">authenticateSession</span>(req: <span class="text-secondary-fixed">Request</span>): <span class="text-secondary-fixed">Promise</span>&lt;<span class="text-secondary-fixed">SessionToken</span>&gt; {</span>
+</div>
+<div class="flex gap-2 bg-primary/20 -mx-3 px-3 py-0.5 rounded">
+<span class="text-outline select-none w-5 text-right">25</span>
+<span>  <span class="text-tertiary-fixed-dim">const</span> payload = <span class="text-secondary-fixed">verifySignature</span>(req.header);</span>
+</div>
+<div class="flex gap-2">
+<span class="text-outline select-none w-5 text-right">26</span>
+<span>  <span class="text-amber-300">if</span> (!payload.isValid) {</span>
+</div>
+<div class="flex gap-2">
+<span class="text-outline select-none w-5 text-right">27</span>
+<span>    <span class="text-error-container">throw</span> <span class="text-tertiary-fixed">new</span> <span class="text-secondary-fixed">SecurityException</span>(<span class="text-tertiary-fixed-dim">'ERR_SIGNATURE_INVALID'</span>);</span>
+</div>
+<div class="flex gap-2">
+<span class="text-outline select-none w-5 text-right">28</span>
+<span>  }</span>
+</div>
+<div class="flex gap-2">
+<span class="text-outline select-none w-5 text-right">29</span>
+<span>  <span class="text-tertiary-fixed">return</span> <span class="text-secondary-fixed">this</span>.issueSession(payload.id);</span>
+</div>
+<div class="flex gap-2">
+<span class="text-outline select-none w-5 text-right">30</span>
+<span>}</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick AI Refactor Action Hook -->
+<div class="p-4 bg-surface-container-low/50">
+<button class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-sm transition-all">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+<span>Ask AI Agent to Refactor Node</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- COLLAPSIBLE BOTTOM DRAWER: AST Generation Logs & Diagnostics -->
+<section class="shrink-0 bg-surface-container-lowest flex flex-col shadow-[0_-2px_8px_rgba(0,0,0,0.03)] z-30">
+<!-- Drawer Toggle Tabs Ribbon -->
+<div class="flex items-center justify-between px-6 py-2 bg-surface-container-low">
+<div class="flex items-center gap-1">
+<button class="flex items-center gap-2 px-3 py-1 rounded bg-surface-container-lowest text-primary font-label-sm text-label-sm font-bold shadow-sm transition-all" id="tab-btn-logs">
+<span class="material-symbols-outlined text-[15px]">receipt_long</span>
+<span>Parsing Engine Logs (Live)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm font-semibold transition-all" id="tab-btn-diag">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>Syntax Diagnostic (0 Errors)</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm font-semibold transition-all" id="tab-btn-json">
+<span class="material-symbols-outlined text-[15px]">data_object</span>
+<span>Raw AST JSON View</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Throughput: <strong class="text-on-surface">342k tokens/s</strong></span>
+<button class="w-6 h-6 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container transition-colors" id="btn-toggle-drawer" title="Collapse / Expand Terminal">
+<span class="material-symbols-outlined text-[18px]" id="drawer-toggle-icon">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<!-- Drawer Content Terminal Pane -->
+<div class="h-32 bg-surface-container-lowest px-6 py-2.5 overflow-y-auto font-label-sm text-[11px] font-mono leading-relaxed space-y-1" id="drawer-content-pane">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="text-outline">[09:42:11.014]</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed font-bold">TREE-SITTER</span>
+<span class="text-on-surface">Parsing target <code class="text-primary font-bold">src/core/auth_orchestrator.ts</code> (240 LOC, 8,912 bytes UTF-8)</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="text-outline">[09:42:11.026]</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed font-bold">AST-GEN</span>
+<span class="text-on-surface">Constructed Concrete Syntax Tree &amp; DAG: <strong class="text-tertiary">4,210 nodes</strong>, maximum tree depth 8 in <strong>12.4ms</strong>. Memory footprint: 1.84 MB.</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="text-outline">[09:42:11.028]</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface font-bold">CONSENSUS-SWARM</span>
+<span class="text-on-surface">Semantic boundary &amp; lexical scope analysis completed. <span class="text-tertiary font-bold">0 syntax anomalies</span> detected across 14 exported symbols.</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="text-outline">[09:42:11.031]</span>
+<span class="px-1.5 py-0.2 rounded bg-primary-fixed text-on-primary-fixed font-bold">INSPECTOR</span>
+<span class="text-on-surface">Focus bound to <code class="text-primary font-bold">MethodDefinition::authenticateSession</code> (Line 24, Col 4). AST Cache synchronized.</span>
+</div>
+</div>
+<!-- Very Bottom Fine Status Line -->
+<div class="h-7 px-6 bg-surface-container-high/60 flex items-center justify-between text-on-surface-variant font-label-sm text-[10px]">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface font-semibold">Engine Ready</span>
+</div>
+<span>UTF-8</span>
+<span>TypeScript 5.4.3</span>
+<span>Tree-Sitter v0.22.4 (WASM)</span>
+<span class="text-outline-variant">•</span>
+<span>DAG Cache: 100% Hit</span>
+</div>
+<div class="flex items-center gap-3">
+<span>Ln 24, Col 4</span>
+<span>Spaces: 2</span>
+<span class="text-primary font-bold">DAG Hash: 8bfa3e90</span>
+</div>
+</div>
+</section>
+<!-- Inline Client Interaction Script -->
+<script>
+    (function initASTExplorer() {
+      // Zoom State and Controls
+      let currentZoom = 100;
+      const zoomLabel = document.getElementById('zoom-label');
+      const canvasViewport = document.getElementById('ast-canvas-viewport');
+      const btnZoomIn = document.getElementById('btn-zoom-in');
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      const btnFitView = document.getElementById('btn-fit-view');
+
+      function updateZoom(delta) {
+        currentZoom = Math.min(Math.max(currentZoom + delta, 50), 175);
+        if (zoomLabel) zoomLabel.textContent = currentZoom + '%';
+        if (canvasViewport) {
+          canvasViewport.style.transform = 'scale(' + (currentZoom / 100) + ')';
+          canvasViewport.style.transformOrigin = 'top center';
+        }
+      }
+
+      if (btnZoomIn) btnZoomIn.addEventListener('click', function() { updateZoom(15); });
+      if (btnZoomOut) btnZoomOut.addEventListener('click', function() { updateZoom(-15); });
+      if (btnFitView) btnFitView.addEventListener('click', function() {
+        currentZoom = 100;
+        if (zoomLabel) zoomLabel.textContent = '100%';
+        if (canvasViewport) {
+          canvasViewport.style.transform = 'scale(1)';
+        }
+      });
+
+      // Bottom Drawer Collapse Toggle
+      const btnToggleDrawer = document.getElementById('btn-toggle-drawer');
+      const drawerPane = document.getElementById('drawer-content-pane');
+      const drawerIcon = document.getElementById('drawer-toggle-icon');
+      let isDrawerCollapsed = false;
+
+      if (btnToggleDrawer && drawerPane && drawerIcon) {
+        btnToggleDrawer.addEventListener('click', function() {
+          isDrawerCollapsed = !isDrawerCollapsed;
+          if (isDrawerCollapsed) {
+            drawerPane.style.display = 'none';
+            drawerIcon.textContent = 'keyboard_arrow_up';
+          } else {
+            drawerPane.style.display = 'block';
+            drawerIcon.textContent = 'keyboard_arrow_down';
+          }
+        });
+      }
+
+      // Copy JSON Micro-interaction
+      const copyBtn = document.getElementById('copy-json-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          const originalText = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<span class="material-symbols-outlined text-[13px] text-tertiary">check</span><span class="text-tertiary font-bold">Copied!</span>';
+          setTimeout(function() {
+            copyBtn.innerHTML = originalText;
+          }, 1600);
+        });
+      }
+
+      // Mode Switcher Toggle
+      const btnTree = document.getElementById('view-mode-tree');
+      const btnGraph = document.getElementById('view-mode-graph');
+      if (btnTree && btnGraph) {
+        btnTree.addEventListener('click', function() {
+          btnTree.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm text-primary font-label-sm text-label-sm font-semibold transition-all';
+          btnGraph.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all';
+        });
+        btnGraph.addEventListener('click', function() {
+          btnGraph.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest shadow-sm text-primary font-label-sm text-label-sm font-semibold transition-all';
+          btnTree.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all';
+        });
+      }
+
+      // Interactive AST Search Filter
+      const filterInput = document.getElementById('ast-filter-input');
+      if (filterInput) {
+        filterInput.addEventListener('input', function(e) {
+          const query = e.target.value.toLowerCase().trim();
+          const nodes = document.querySelectorAll('#ast-canvas-viewport [class*="rounded"]');
+          nodes.forEach(function(node) {
+            if (!query) {
+              node.style.opacity = '1';
+            } else if (node.textContent.toLowerCase().includes(query)) {
+              node.style.opacity = '1';
+            } else {
+              node.style.opacity = '0.35';
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

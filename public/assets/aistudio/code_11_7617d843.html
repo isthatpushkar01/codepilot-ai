@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.bg-grid-pattern{background-size:16px 16px;background-image:radial-gradient(circle,rgba(203,213,225,0.7) 1px,transparent 1px);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#7a7485","secondary":"#006398","primary-fixed":"#e8ddff","inverse-on-surface":"#eaf1ff","on-tertiary-fixed-variant":"#005236","surface-tint":"#6a40d0","surface-container-highest":"#d3e4fe","on-secondary-fixed":"#001d31","on-secondary":"#ffffff","surface-container-high":"#dce9ff","on-primary-fixed":"#21005d","tertiary-fixed-dim":"#4edea3","on-surface-variant":"#494454","on-surface":"#0b1c30","outline-variant":"#cbc3d6","on-error":"#ffffff","primary-container":"#7047d7","surface-container":"#e5eeff","tertiary-container":"#00734e","surface-variant":"#d3e4fe","background":"#f8f9ff","on-primary":"#ffffff","tertiary-fixed":"#6ffbbe","surface-bright":"#f8f9ff","on-secondary-fixed-variant":"#004b73","inverse-primary":"#cfbdff","on-error-container":"#93000a","error-container":"#ffdad6","on-background":"#0b1c30","tertiary":"#00583b","primary-fixed-dim":"#cfbdff","surface":"#f8f9ff","error":"#ba1a1a","primary":"#5729be","secondary-fixed-dim":"#93ccff","on-secondary-container":"#00476e","surface-container-lowest":"#ffffff","on-primary-container":"#e8ddff","on-tertiary-fixed":"#002113","secondary-container":"#5bb8fe","surface-dim":"#cbdbf5","on-tertiary-container":"#6efbbd","on-tertiary":"#ffffff","on-primary-fixed-variant":"#5120b8","secondary-fixed":"#cce5ff","surface-container-low":"#eff4ff","inverse-surface":"#213145"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","space-xl":"1.5rem","gutter":"1rem","margin-tablet":"1.5rem","space-lg":"1rem","margin-desktop":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"0.75rem"},fontFamily:{"label-md":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"headline-xl":["Geist"],"headline-md":["Geist"],"body-md":["Inter"],"headline-xl-mobile":["Geist"],"headline-lg":["Geist"],"body-lg":["Inter"],"label-lg":["JetBrains Mono"],"body-sm":["Inter"],"headline-sm":["Geist"]},fontSize:{"label-md":["12px",{lineHeight:"16px",letterSpacing:"0em",fontWeight:"500"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.025em",fontWeight:"600"}],"headline-md":["22px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"-0.01em",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"18px",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="min-h-screen bg-background bg-grid-pattern text-on-surface flex flex-col justify-between selection:bg-primary selection:text-on-primary"><header class="w-full pt-margin lg:pt-margin-desktop px-margin flex items-center justify-center"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shadow-[0_1px_8px_rgba(87,41,190,0.25)]"><span class="material-symbols-outlined text-on-primary text-[20px]">terminal</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">CodePilot</span><span class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm uppercase font-semibold">AI</span></div><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Auth &amp; Identity Engine</span></div></div></header><main class="flex-1 flex items-center justify-center px-margin py-space-xl w-full"><div class="flex flex-col w-full items-center justify-center">
+<!-- Interactive State Engine Script Included at bottom -->
+<!-- Main Card Container -->
+<div class="w-full max-w-xl mx-auto flex flex-col gap-space-lg">
+<!-- Top System Context Bar -->
+<div class="flex items-center justify-between px-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+<span class="uppercase tracking-widest text-on-surface font-semibold">GATEWAY NODE 04</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary font-mono">AUTH_VERIFY_DISPATCH</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-xs py-0.5 rounded text-secondary font-medium">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+<span>STUDIO v4.2 PRO</span>
+</div>
+</div>
+<!-- Core Surface Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden relative">
+<!-- Top Decorative Spectral Status Line -->
+<div class="h-1 w-full bg-gradient-to-r from-primary via-secondary to-tertiary-fixed-dim transition-all duration-500" id="state-gradient-bar"></div>
+<div class="p-margin-desktop flex flex-col items-center text-center gap-space-lg relative">
+<!-- Radar Scanning Visual Container -->
+<div class="relative w-32 h-32 flex items-center justify-center my-space-xs">
+<!-- Concentric Precision Rings -->
+<div class="absolute inset-0 rounded-full bg-surface-container-low animate-ping opacity-30"></div>
+<div class="absolute inset-2 rounded-full bg-surface-container"></div>
+<div class="absolute inset-5 rounded-full bg-surface-container-high flex items-center justify-center"></div>
+<!-- Radar Sweep Arc (SVG Micro-graphic) -->
+<svg class="absolute inset-0 w-full h-full animate-spin duration-[4000ms] text-primary/20 pointer-events-none" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-dasharray="12 180" stroke-width="2"></circle>
+</svg>
+<!-- Core Icon Bubble -->
+<div class="relative z-10 w-16 h-16 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-lg transition-transform duration-300 transform group-hover:scale-105" id="radar-core-icon">
+<span class="material-symbols-outlined text-[32px]">mark_email_read</span>
+<!-- Verified micro-badge -->
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-md" id="radar-status-dot">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</div>
+</div>
+<!-- Typography Heading Block -->
+<div class="flex flex-col gap-space-xs max-w-md">
+<div class="flex items-center justify-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Verification Protocol</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ticket #9948</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight" id="view-heading">Check your email</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="view-description">
+            We have dispatched a cryptographic reset link to your authorized engineering handle. Authenticate your link to restore your autonomous developer environment.
+          </p>
+</div>
+<!-- Email Address Highlight Capsule -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">alternate_email</span>
+</div>
+<div class="flex flex-col items-start min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Target Recipient</span>
+<span class="font-label-lg text-label-lg font-semibold text-on-surface truncate" id="target-email">alex.morgan@acme.corp</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<span class="px-space-xs py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1" id="badge-target-status">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+<span>SYNCHRONIZED</span>
+</span>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" id="copy-email-btn" onclick="copyEmailHandle()" title="Copy email address">
+<span class="material-symbols-outlined text-[16px]" id="copy-icon">content_copy</span>
+</button>
+</div>
+</div>
+<!-- 1-Click Quick Bridge Actions -->
+<div class="w-full flex flex-col sm:flex-row items-center gap-space-sm">
+<a class="w-full flex items-center justify-center gap-space-xs py-2.5 px-space-md rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" href="https://mail.google.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path>
+</svg>
+<span>Open Google Mail</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+<a class="w-full flex items-center justify-center gap-space-xs py-2.5 px-space-md rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" href="https://outlook.live.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14h2v2h-2v-2zm0-10h2v8h-2V6z"></path>
+</svg>
+<span>Open MS Outlook</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+<!-- Telemetry & Security Nonce Ribbon -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-space-xs text-left">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+<span>Nonce Expiration Window</span>
+</div>
+<div class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1">
+<span class="text-primary font-mono" id="countdown-text">14:54</span>
+<span class="text-on-surface-variant font-normal">remaining</span>
+</div>
+</div>
+<!-- Real-time Progress Bar -->
+<div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" id="countdown-progress" style="width: 82%;"></div>
+</div>
+<div class="flex items-center justify-between pt-0.5 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span>Token Nonce:</span>
+<span class="font-mono text-on-surface select-all bg-surface-container px-1 py-0.5 rounded text-[10px]">0x9f4e21a880b</span>
+</div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[12px]">security</span>
+<span>Payload Signed SHA-256</span>
+</div>
+</div>
+</div>
+<!-- Resend Prompt Block -->
+<div class="w-full flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs">
+<div class="text-left font-body-sm text-body-sm text-on-surface-variant">
+<span>Didn't receive the message? Check spam or trigger a node replay.</span>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all flex items-center gap-space-xs flex-shrink-0" id="resend-action-btn" onclick="triggerResend()">
+<span class="material-symbols-outlined text-[16px]" id="resend-icon">refresh</span>
+<span id="resend-label">Resend in 40s</span>
+</button>
+</div>
+<!-- Back to Gateway Action -->
+<div class="pt-space-xs">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Return to Login / Gateway Shell</span>
+</a>
+</div>
+</div>
+<!-- Micro Audit Bar within Card Footer -->
+<div class="bg-surface-container px-margin py-space-sm flex flex-wrap items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Mail Relays: AWS SES EU-WEST (Dedicated IP)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-mono text-[10px] text-on-surface">TRACE: CP-REQ-448201</span>
+</div>
+</div>
+</div>
+<!-- Simulator Controller Switcher (Interactive Preview Tooling) -->
+<div class="bg-surface-container rounded-lg p-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-[16px]">tune</span>
+<span class="font-semibold uppercase tracking-wider">State Preview Emulator:</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-primary text-on-primary font-medium transition-colors" id="btn-state-dispatched" onclick="setSimState('dispatched')">
+          Dispatched
+        </button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors" id="btn-state-verified" onclick="setSimState('verified')">
+          Verified
+        </button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors" id="btn-state-expired" onclick="setSimState('expired')">
+          Expired
+        </button>
+</div>
+</div>
+</div>
+<script>
+    let resendSeconds = 40;
+    let resendTimer = null;
+    let countdownMinutes = 14;
+    let countdownSeconds = 54;
+    let mainTimer = null;
+
+    function initTimers() {
+      // Countdown tick
+      mainTimer = setInterval(() => {
+        if (countdownSeconds > 0) {
+          countdownSeconds--;
+        } else {
+          if (countdownMinutes > 0) {
+            countdownMinutes--;
+            countdownSeconds = 59;
+          } else {
+            clearInterval(mainTimer);
+            setSimState('expired');
+          }
+        }
+        const minStr = String(countdownMinutes).padStart(2, '0');
+        const secStr = String(countdownSeconds).padStart(2, '0');
+        const countdownEl = document.getElementById('countdown-text');
+        if (countdownEl) countdownEl.innerText = `${minStr}:${secStr}`;
+
+        const totalSec = (countdownMinutes * 60) + countdownSeconds;
+        const totalInitial = 15 * 60;
+        const pct = Math.max(0, Math.min(100, (totalSec / totalInitial) * 100));
+        const progressEl = document.getElementById('countdown-progress');
+        if (progressEl) progressEl.style.width = pct + '%';
+      }, 1000);
+
+      // Resend cooldown tick
+      resendTimer = setInterval(() => {
+        const btn = document.getElementById('resend-action-btn');
+        const lbl = document.getElementById('resend-label');
+        if (resendSeconds > 0) {
+          resendSeconds--;
+          if (lbl) lbl.innerText = `Resend in ${resendSeconds}s`;
+          if (btn) btn.classList.add('opacity-70', 'cursor-not-allowed');
+        } else {
+          if (lbl) lbl.innerText = 'Resend Reset Link';
+          if (btn) {
+            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            btn.classList.add('bg-primary', 'hover:bg-primary-container');
+          }
+        }
+      }, 1000);
+    }
+
+    function triggerResend() {
+      if (resendSeconds > 0) return;
+      resendSeconds = 60;
+      const lbl = document.getElementById('resend-label');
+      const icon = document.getElementById('resend-icon');
+      if (lbl) lbl.innerText = 'Dispatching packet...';
+      if (icon) icon.classList.add('animate-spin');
+
+      setTimeout(() => {
+        if (icon) icon.classList.remove('animate-spin');
+        setSimState('dispatched');
+        countdownMinutes = 15;
+        countdownSeconds = 0;
+      }, 800);
+    }
+
+    function copyEmailHandle() {
+      const email = document.getElementById('target-email').innerText;
+      navigator.clipboard.writeText(email).then(() => {
+        const icon = document.getElementById('copy-icon');
+        const original = icon.innerText;
+        icon.innerText = 'check';
+        setTimeout(() => {
+          icon.innerText = original;
+        }, 1800);
+      });
+    }
+
+    function setSimState(state) {
+      // Toggle button highlights
+      ['dispatched', 'verified', 'expired'].forEach(s => {
+        const b = document.getElementById(`btn-state-${s}`);
+        if (!b) return;
+        if (s === state) {
+          b.className = "px-space-sm py-1 rounded font-label-sm text-label-sm bg-primary text-on-primary font-medium transition-colors";
+        } else {
+          b.className = "px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors";
+        }
+      });
+
+      const heading = document.getElementById('view-heading');
+      const desc = document.getElementById('view-description');
+      const coreIcon = document.getElementById('radar-core-icon');
+      const statusDot = document.getElementById('radar-status-dot');
+      const gradientBar = document.getElementById('state-gradient-bar');
+      const targetBadge = document.getElementById('badge-target-status');
+
+      if (state === 'dispatched') {
+        heading.innerText = 'Check your email';
+        desc.innerText = 'We have dispatched a cryptographic reset link to your authorized engineering handle. Authenticate your link to restore your autonomous developer environment.';
+        coreIcon.className = "relative z-10 w-16 h-16 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-lg transition-transform duration-300";
+        coreIcon.innerHTML = `<span class="material-symbols-outlined text-[32px]">mark_email_read</span><div id="radar-status-dot" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-[14px]">check</span></div>`;
+        gradientBar.className = "h-1 w-full bg-gradient-to-r from-primary via-secondary to-tertiary-fixed-dim transition-all duration-500";
+        targetBadge.className = "px-space-xs py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1";
+        targetBadge.innerHTML = `<span class="material-symbols-outlined text-[12px]">verified</span><span>SYNCHRONIZED</span>`;
+      } else if (state === 'verified') {
+        heading.innerText = 'Identity Verified';
+        desc.innerText = 'Handshake confirmed via TLS cryptographic confirmation. Your autonomous workspace has been unlocked. Redirecting to workspace studio...';
+        coreIcon.className = "relative z-10 w-16 h-16 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center shadow-lg transition-transform duration-300";
+        coreIcon.innerHTML = `<span class="material-symbols-outlined text-[32px]">task_alt</span><div id="radar-status-dot" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-[14px]">bolt</span></div>`;
+        gradientBar.className = "h-1 w-full bg-tertiary transition-all duration-500";
+        targetBadge.className = "px-space-xs py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm font-semibold flex items-center gap-1";
+        targetBadge.innerHTML = `<span class="material-symbols-outlined text-[12px]">done_all</span><span>AUTHENTICATED</span>`;
+      } else if (state === 'expired') {
+        heading.innerText = 'Link Expired';
+        desc.innerText = 'The security session nonce has exceeded its 15-minute validity window. Please trigger a fresh security token dispatch to continue.';
+        coreIcon.className = "relative z-10 w-16 h-16 rounded-xl bg-error text-on-error flex items-center justify-center shadow-lg transition-transform duration-300";
+        coreIcon.innerHTML = `<span class="material-symbols-outlined text-[32px]">running_with_errors</span><div id="radar-status-dot" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface-container-highest text-error flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-[14px]">close</span></div>`;
+        gradientBar.className = "h-1 w-full bg-error transition-all duration-500";
+        targetBadge.className = "px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1";
+        targetBadge.innerHTML = `<span class="material-symbols-outlined text-[12px]">timer_off</span><span>EXPIRED</span>`;
+      }
+    }
+
+    // Initialize timers upon mount
+    initTimers();
+  </script>
+</div></main><footer class="w-full pb-margin lg:pb-margin-desktop px-margin flex flex-col items-center justify-center gap-space-xs"><div class="flex flex-wrap items-center justify-center gap-space-md text-on-surface-variant font-label-sm text-label-sm"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-tertiary text-[14px]">lock</span><span>TLS 1.3 Strict</span></div><span class="text-outline-variant">•</span><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[14px]">verified_user</span><span>Zero-Knowledge Proofs</span></div><span class="text-outline-variant">•</span><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[14px]">key</span><span>FIPS 140-3 Compliant</span></div></div><div class="flex items-center gap-space-xs text-on-surface-variant/80 font-body-sm text-body-sm"><span>© 2025 CodePilot Systems Inc. Secure Protocol Gateway.</span></div></footer></body></html>

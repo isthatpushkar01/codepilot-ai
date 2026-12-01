@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#11131d;color:#e1e1f0;}body{overscroll-behavior:none;-webkit-font-smoothing:antialiased;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed":"#acedff","on-tertiary-fixed":"#002113","on-error-container":"#ffdad6","on-primary":"#390094","on-primary-container":"#310082","on-background":"#e1e1f0","on-primary-fixed-variant":"#5207cb","error-container":"#93000a","tertiary":"#4edea3","error":"#ffb4ab","primary-fixed-dim":"#cebdff","tertiary-fixed-dim":"#4edea3","on-secondary-fixed":"#001f26","background":"#11131d","on-surface":"#e1e1f0","secondary-container":"#00b3d1","tertiary-container":"#00a572","surface-container-low":"#191b25","primary-fixed":"#e8ddff","on-tertiary-container":"#00311f","surface-container-lowest":"#0c0e17","surface-bright":"#373944","surface-container-highest":"#32343f","on-secondary":"#003640","primary-container":"#9c7aff","inverse-primary":"#6a36e2","inverse-on-surface":"#2e303b","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","outline":"#948ea1","on-secondary-fixed-variant":"#004e5c","primary":"#cebdff","secondary":"#4bd7f6","secondary-fixed-dim":"#4bd7f6","on-surface-variant":"#cbc3d8","surface-dim":"#11131d","on-tertiary":"#003824","surface-variant":"#32343f","on-primary-fixed":"#21005e","surface-container":"#1d1f2a","surface-container-high":"#282934","inverse-surface":"#e1e1f0","outline-variant":"#494455","surface-tint":"#cebdff","on-secondary-container":"#00404c","on-error":"#690005","surface":"#11131d"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-2xs":"0.125rem","space-lg":"1rem","space-3xl":"3rem",margin:"1.5rem",gutter:"1rem","gutter-expanded":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","margin-mobile":"1rem","space-xs":"0.25rem","space-2xl":"2rem","gutter-compact":"0.5rem","space-xl":"1.5rem","margin-wide":"2rem"},fontFamily:{"label-xs":["JetBrains Mono"],"display-lg":["Geist"],"headline-xl-mobile":["Geist"],"body-md":["Inter"],"body-lg":["Inter"],"display-lg-mobile":["Geist"],"headline-md":["Geist"],"label-md":["JetBrains Mono"],"headline-xl":["Geist"],"code-lg":["JetBrains Mono"],"code-sm":["JetBrains Mono"],"body-sm":["Inter"],"headline-sm":["Geist"],"headline-lg":["Geist"]},fontSize:{"label-xs":["10px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"display-lg":["40px",{lineHeight:"48px",letterSpacing:"-0.03em",fontWeight:"600"}],"headline-xl-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"display-lg-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"500"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.025em",fontWeight:"600"}],"code-lg":["14px",{lineHeight:"22px",fontWeight:"400"}],"code-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"500"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.15)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">CodePilot</span><span class="font-label-xs text-label-xs text-primary leading-none mt-space-2xs">AUTONOMOUS AI</span></div></div><div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-low"><span class="material-symbols-outlined text-tertiary text-[14px]">lock</span><span class="font-code-sm text-code-sm text-tertiary">TLS 1.3</span></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-16 pb-16 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Mode Preview Simulator Tabs (Dev Delight HUD) -->
+<section class="w-full flex items-center justify-between mb-space-md bg-surface-container-lowest p-space-xs rounded-lg shadow-sm">
+<div class="flex items-center gap-space-xs px-space-xs">
+<span class="material-symbols-outlined text-secondary text-[15px]">tune</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Preview State</span>
+</div>
+<div class="flex items-center gap-space-2xs bg-surface-container-low p-space-2xs rounded-md">
+<button class="px-space-xs py-space-2xs rounded font-label-xs text-label-xs bg-surface-container-highest text-on-surface transition-all" id="tab-default" onclick="switchState('default')" type="button">Default</button>
+<button class="px-space-xs py-space-2xs rounded font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-all" id="tab-error" onclick="switchState('error')" type="button">Error</button>
+<button class="px-space-xs py-space-2xs rounded font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-all" id="tab-loading" onclick="switchState('loading')" type="button">Loading</button>
+</div>
+</section>
+<!-- Node & Core Telemetry Pill -->
+<section class="w-full flex items-center justify-between mb-space-sm">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-high shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="font-label-xs text-label-xs text-tertiary tracking-wide uppercase">Mesh Agents Online</span>
+</div>
+<div class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container-low">
+<span class="font-code-sm text-code-sm text-primary font-medium">Core v4.2 PRO</span>
+<span class="material-symbols-outlined text-primary text-[13px]">bolt</span>
+</div>
+</section>
+<!-- Hero Header -->
+<header class="w-full flex flex-col mb-space-lg">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface tracking-tight mb-space-xs">
+      Welcome Back, Developer.
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Resume deep-context sessions and inspect distributed agent swarms in real time.
+    </p>
+</header>
+<!-- Technical Telemetry Snapshot Card -->
+<section class="w-full bg-surface-container-lowest p-space-md rounded-xl shadow-md mb-space-lg">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">data_object</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">auth_orchestrator.ts</span>
+</div>
+<span class="inline-flex items-center gap-space-2xs px-space-xs py-space-2xs rounded bg-surface-container-high text-tertiary font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        Valid DAG • CC: 12
+      </span>
+</div>
+<!-- Active Swarm Pill Strip -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-2xs">
+<div class="inline-flex items-center gap-space-xs px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-primary text-[14px]">psychology</span>
+<span>AST Parser (12ms)</span>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-secondary text-[14px]">hub</span>
+<span>Synthesizer (4/4 consensus)</span>
+</div>
+</div>
+</section>
+<!-- Interactive Error Alert (Toggled in Error State) -->
+<aside class="hidden w-full p-space-md mb-space-lg rounded-xl bg-error-container text-on-error-container shadow-md" id="alert-banner">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-space-2xs">error</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-semibold text-error">Session Handshake Failed</span>
+<span class="font-body-sm text-body-sm text-on-error-container mt-space-2xs">Invalid ephemeral token or expired hardware key. Check your enterprise gateway credentials.</span>
+</div>
+</div>
+</aside>
+<!-- Social SSO Authentication Actions -->
+<section class="w-full flex flex-col gap-space-sm mb-space-lg">
+<!-- GitHub SSO -->
+<button class="w-full min-h-[48px] px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-[0.98] transition-all flex items-center justify-between text-on-surface shadow-sm group" type="button">
+<div class="flex items-center gap-space-md">
+<svg aria-hidden="true" class="w-5 h-5 text-on-surface fill-current" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+<span class="font-body-md text-body-md font-medium text-on-surface">Continue with GitHub</span>
+</div>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-highest text-on-surface-variant font-label-xs text-label-xs">⌘G</span>
+</button>
+<!-- Google SSO -->
+<button class="w-full min-h-[48px] px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-[0.98] transition-all flex items-center justify-between text-on-surface shadow-sm" type="button">
+<div class="flex items-center gap-space-md">
+<svg aria-hidden="true" class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.3 9 5 12 5z" fill="#EA4335"></path>
+<path d="M23.5 12.3c0-.8-.1-1.7-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z" fill="#4285F4"></path>
+<path d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.8s.2-2.1.4-2.8L1.9 6.3C.7 8.7 0 10.3 0 12s.7 3.3 1.9 5.7l3.7-2.9z" fill="#FBBC05"></path>
+<path d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.3-6.4-5.2L1.9 16C3.7 19.7 7.5 23 12 23z" fill="#34A853"></path>
+</svg>
+<span class="font-body-md text-body-md font-medium text-on-surface">Continue with Google</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">east</span>
+</button>
+</section>
+<!-- Subtle Divider -->
+<div class="relative w-full flex items-center justify-center my-space-sm mb-space-lg">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full h-px bg-surface-container-high"></div>
+</div>
+<div class="relative px-space-md bg-surface">
+<span class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant">Or continue with email</span>
+</div>
+</div>
+<!-- Primary Sign-In Form -->
+<form class="w-full flex flex-col gap-space-md" onsubmit="handleFormSubmit(event)">
+<!-- Work Email Field -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email-field">Developer Work Email</label>
+<span class="hidden items-center gap-space-2xs text-secondary font-label-xs text-label-xs" id="sso-match-badge">
+<span class="material-symbols-outlined text-[13px]">domain</span>
+<span>SSO Detected</span>
+</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-[18px] text-on-surface-variant pointer-events-none">alternate_email</span>
+<input class="w-full h-12 pl-11 pr-10 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/40 font-code-sm text-code-sm outline-none focus:bg-surface-container transition-all" id="email-field" oninput="checkSSO(this.value)" placeholder="ada.lovelace@deepmind.com" type="email" value="staff.lead@anthropic.corp"/>
+<div class="absolute right-space-md flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[18px] text-tertiary" id="email-valid-icon">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Password Input Field -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password-field">Keyphrase / Password</label>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Entropy: <span class="text-tertiary font-semibold" id="entropy-score">Strong</span></span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-[18px] text-on-surface-variant pointer-events-none">password</span>
+<input class="w-full h-12 pl-11 pr-12 rounded-xl bg-surface-container-low text-on-surface font-code-sm text-code-sm outline-none focus:bg-surface-container transition-all" id="password-field" oninput="evaluateEntropy(this.value)" placeholder="••••••••••••••••" type="password" value="quantum#synthesizer-2025"/>
+<button aria-label="Toggle password visibility" class="absolute right-space-sm p-space-xs text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center min-w-[36px] min-h-[36px]" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
+</button>
+</div>
+<!-- Entropy Micro Bar -->
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden mt-space-2xs">
+<div class="h-full w-4/5 bg-tertiary rounded-full transition-all duration-300" id="entropy-bar"></div>
+</div>
+</div>
+<!-- Options: Remember + Forgot Link -->
+<div class="w-full flex items-center justify-between pt-space-xs">
+<label class="flex items-center gap-space-sm cursor-pointer select-none py-space-xs">
+<div class="relative flex items-center justify-center">
+<input checked="" class="peer sr-only" id="remember-device" type="checkbox"/>
+<div class="w-5 h-5 rounded-md bg-surface-container-high peer-checked:bg-primary-container transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container peer-checked:block">check</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Remember this machine</span>
+</label>
+<a class="font-body-sm text-body-sm text-primary hover:text-primary-fixed transition-colors py-space-xs" href="#reset-context">
+        Forgot key?
+      </a>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-space-sm">
+<button class="w-full min-h-[50px] px-space-lg rounded-xl bg-primary hover:bg-primary-fixed active:scale-[0.99] transition-all flex items-center justify-center gap-space-sm text-on-primary shadow-lg shadow-primary/20 font-headline-sm text-headline-sm font-semibold tracking-tight" id="submit-btn" type="submit">
+<span id="btn-text">Sign In to CodePilot</span>
+<span class="material-symbols-outlined text-[20px]" id="btn-icon">arrow_forward</span>
+<!-- Loading Spinner Container (Hidden in default) -->
+<span class="hidden items-center gap-space-xs" id="btn-loader">
+<svg class="animate-spin h-5 w-5 text-on-primary" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<span class="font-code-sm text-code-sm">Validating DAG Swarm...</span>
+</span>
+</button>
+</div>
+</form>
+<!-- Secondary Actions & Corporate SAML Link -->
+<footer class="w-full flex flex-col items-center gap-space-md mt-space-xl text-center">
+<a class="inline-flex items-center gap-space-xs font-body-sm text-body-sm text-secondary hover:text-secondary-fixed transition-colors py-space-xs" href="#saml-federated-sso">
+<span class="material-symbols-outlined text-[16px]">corporate_fare</span>
+<span>Sign in with Enterprise SAML / Okta SSO</span>
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+</a>
+<div class="p-space-md rounded-xl bg-surface-container-low w-full flex flex-col items-center justify-center gap-space-2xs text-center shadow-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Don't have an enterprise account?</span>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-primary-fixed font-medium transition-colors" href="#request-workspace">
+        Request trial workspace →
+      </a>
+</div>
+<!-- Cluster Hardware Footprint -->
+<div class="flex items-center gap-space-xs pt-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant/60 text-[14px]">shield_locked</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant/60 uppercase tracking-widest">
+        Hardware-enclave isolation active
+      </span>
+</div>
+</footer>
+</div>
+<script>
+  function togglePasswordVisibility() {
+    const pwdInput = document.getElementById('password-field');
+    const eyeIcon = document.getElementById('eye-icon');
+    if (!pwdInput || !eyeIcon) return;
+
+    if (pwdInput.type === 'password') {
+      pwdInput.type = 'text';
+      eyeIcon.textContent = 'visibility_off';
+    } else {
+      pwdInput.type = 'password';
+      eyeIcon.textContent = 'visibility';
+    }
+  }
+
+  function checkSSO(val) {
+    const ssoPill = document.getElementById('sso-match-badge');
+    const emailIcon = document.getElementById('email-valid-icon');
+    if (!ssoPill || !emailIcon) return;
+
+    if (val.includes('@anthropic') || val.includes('@deepmind') || val.includes('@openai') || val.includes('.corp')) {
+      ssoPill.classList.remove('hidden');
+      ssoPill.classList.add('inline-flex');
+      emailIcon.textContent = 'verified';
+    } else {
+      ssoPill.classList.add('hidden');
+      ssoPill.classList.remove('inline-flex');
+      emailIcon.textContent = val.includes('@') && val.includes('.') ? 'check_circle' : 'pending';
+    }
+  }
+
+  function evaluateEntropy(val) {
+    const bar = document.getElementById('entropy-bar');
+    const score = document.getElementById('entropy-score');
+    if (!bar || !score) return;
+
+    if (val.length === 0) {
+      bar.style.width = '0%';
+      score.textContent = 'None';
+      score.className = 'text-on-surface-variant font-semibold';
+    } else if (val.length < 8) {
+      bar.style.width = '25%';
+      bar.className = 'h-full bg-error rounded-full transition-all duration-300';
+      score.textContent = 'Weak';
+      score.className = 'text-error font-semibold';
+    } else if (val.length < 14) {
+      bar.style.width = '60%';
+      bar.className = 'h-full bg-secondary rounded-full transition-all duration-300';
+      score.textContent = 'Optimal';
+      score.className = 'text-secondary font-semibold';
+    } else {
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-tertiary rounded-full transition-all duration-300';
+      score.textContent = 'Maximum (256b)';
+      score.className = 'text-tertiary font-semibold';
+    }
+  }
+
+  function switchState(state) {
+    const alertBox = document.getElementById('alert-banner');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const btnLoader = document.getElementById('btn-loader');
+    const submitBtn = document.getElementById('submit-btn');
+
+    const tabDefault = document.getElementById('tab-default');
+    const tabError = document.getElementById('tab-error');
+    const tabLoading = document.getElementById('tab-loading');
+
+    // Reset tab active styling
+    [tabDefault, tabError, tabLoading].forEach(tab => {
+      if (tab) {
+        tab.className = "px-space-xs py-space-2xs rounded font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-all";
+      }
+    });
+
+    if (state === 'default') {
+      if (tabDefault) tabDefault.className = "px-space-xs py-space-2xs rounded font-label-xs text-label-xs bg-surface-container-highest text-on-surface transition-all";
+      if (alertBox) alertBox.classList.add('hidden');
+      if (btnText) btnText.classList.remove('hidden');
+      if (btnIcon) btnIcon.classList.remove('hidden');
+      if (btnLoader) btnLoader.classList.add('hidden');
+      if (btnLoader) btnLoader.classList.remove('inline-flex');
+      if (submitBtn) submitBtn.disabled = false;
+    } else if (state === 'error') {
+      if (tabError) tabError.className = "px-space-xs py-space-2xs rounded font-label-xs text-label-xs bg-error-container text-on-error-container transition-all";
+      if (alertBox) alertBox.classList.remove('hidden');
+      if (btnText) btnText.classList.remove('hidden');
+      if (btnIcon) btnIcon.classList.remove('hidden');
+      if (btnLoader) btnLoader.classList.add('hidden');
+      if (btnLoader) btnLoader.classList.remove('inline-flex');
+      if (submitBtn) submitBtn.disabled = false;
+    } else if (state === 'loading') {
+      if (tabLoading) tabLoading.className = "px-space-xs py-space-2xs rounded font-label-xs text-label-xs bg-surface-container-highest text-on-surface transition-all";
+      if (alertBox) alertBox.classList.add('hidden');
+      if (btnText) btnText.classList.add('hidden');
+      if (btnIcon) btnIcon.classList.add('hidden');
+      if (btnLoader) {
+        btnLoader.classList.remove('hidden');
+        btnLoader.classList.add('inline-flex');
+      }
+      if (submitBtn) submitBtn.disabled = true;
+    }
+  }
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    switchState('loading');
+    setTimeout(() => {
+      switchState('default');
+    }, 2400);
+  }
+
+  // Initial trigger for preview demo state
+  checkSSO('staff.lead@anthropic.corp');
+  evaluateEntropy('quantum#synthesizer-2025');
+</script></main><footer class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.15)]"><div class="h-16 px-margin flex items-center justify-between text-on-surface-variant"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-secondary text-[16px]">verified_user</span><span class="font-code-sm text-code-sm text-on-surface-variant">E2E Verified</span></div><div class="flex items-center gap-space-md"><span class="font-label-xs text-label-xs text-on-surface-variant/70">CLUSTER: US-EAST-1</span><div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div></div></div></footer></body></html>

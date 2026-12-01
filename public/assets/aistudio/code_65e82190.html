@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-fixed-dim": "#4edea3",
+          "primary-container": "#9c7aff",
+          "primary": "#cebdff",
+          "error": "#ffb4ab",
+          "tertiary": "#4edea3",
+          "secondary-fixed-dim": "#4bd7f6",
+          "surface-container": "#1d1f2a",
+          "tertiary-container": "#00a572",
+          "inverse-surface": "#e1e1f0",
+          "secondary-fixed": "#acedff",
+          "on-tertiary": "#003824",
+          "surface": "#11131d",
+          "secondary": "#4bd7f6",
+          "surface-container-highest": "#32343f",
+          "primary-fixed-dim": "#cebdff",
+          "on-surface": "#e1e1f0",
+          "on-error-container": "#ffdad6",
+          "on-tertiary-container": "#00311f",
+          "on-secondary-fixed-variant": "#004e5c",
+          "on-primary-fixed": "#21005e",
+          "outline-variant": "#494455",
+          "on-secondary": "#003640",
+          "on-error": "#690005",
+          "surface-dim": "#11131d",
+          "error-container": "#93000a",
+          "secondary-container": "#00b3d1",
+          "on-surface-variant": "#cbc3d8",
+          "inverse-primary": "#6a36e2",
+          "on-secondary-fixed": "#001f26",
+          "primary-fixed": "#e8ddff",
+          "surface-variant": "#32343f",
+          "on-background": "#e1e1f0",
+          "on-primary": "#390094",
+          "surface-tint": "#cebdff",
+          "on-primary-container": "#310082",
+          "surface-container-high": "#282934",
+          "surface-container-lowest": "#0c0e17",
+          "on-primary-fixed-variant": "#5207cb",
+          "inverse-on-surface": "#2e303b",
+          "surface-container-low": "#191b25",
+          "on-tertiary-fixed": "#002113",
+          "on-secondary-container": "#00404c",
+          "outline": "#948ea1",
+          "surface-bright": "#373944",
+          "tertiary-fixed": "#6ffbbe",
+          "on-tertiary-fixed-variant": "#005236",
+          "background": "#11131d"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "margin-wide": "2rem",
+          "space-3xl": "3rem",
+          "space-lg": "1rem",
+          "gutter-compact": "0.5rem",
+          "space-xl": "1.5rem",
+          "margin": "1.5rem",
+          "gutter": "1rem",
+          "margin-mobile": "1rem",
+          "gutter-expanded": "1.5rem",
+          "space-2xs": "0.125rem",
+          "space-md": "0.75rem",
+          "space-2xl": "2rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "headline-sm": [
+            "Geist"
+          ],
+          "code-sm": [
+            "JetBrains Mono"
+          ],
+          "headline-xl": [
+            "Geist"
+          ],
+          "display-lg-mobile": [
+            "Geist"
+          ],
+          "headline-xl-mobile": [
+            "Geist"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "display-lg": [
+            "Geist"
+          ],
+          "label-xs": [
+            "JetBrains Mono"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "label-md": [
+            "JetBrains Mono"
+          ],
+          "headline-lg": [
+            "Geist"
+          ],
+          "headline-md": [
+            "Geist"
+          ],
+          "code-lg": [
+            "JetBrains Mono"
+          ],
+          "body-lg": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "code-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "30px",
+            {
+              "lineHeight": "38px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl-mobile": [
+            "26px",
+            {
+              "lineHeight": "34px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-xs": [
+            "10px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "code-lg": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      }
+    }
+  };</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-14 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[18px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">CodePilot AI</span></div></div><span class="font-label-xs text-label-xs text-secondary bg-surface-container px-space-xs py-space-2xs rounded">v3.4</span></div><div class="px-space-md py-space-xs"><div class="flex items-center justify-between px-space-sm py-space-2xs rounded bg-surface-container-lowest"><span class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>Engine Active</span><span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">AST: sync</span></div></div><nav class="flex flex-col gap-space-2xs px-space-md py-space-sm overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="overview" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span>Overview</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="repositories" href="#"><span class="material-symbols-outlined text-[18px]">source_environment</span>Repositories</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="ast-explorer" href="#"><span class="material-symbols-outlined text-[18px]">account_tree</span>AST Explorer</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="multi-agent-center" href="#"><span class="material-symbols-outlined text-[18px]">smart_toy</span>Multi-Agent Center</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="refactoring-studio" href="#"><span class="material-symbols-outlined text-[18px]">transform</span>Refactoring Studio</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="code-quality" href="#"><span class="material-symbols-outlined text-[18px]">verified</span>Code Quality</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="bug-detection-security" href="#"><span class="material-symbols-outlined text-[18px]">security</span>Bug &amp; Security</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="testing-center" href="#"><span class="material-symbols-outlined text-[18px]">rule</span>Testing Center</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="reports" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span>Reports</a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="history" href="#"><span class="material-symbols-outlined text-[18px]">history</span>History</a><div class="my-space-xs px-space-md"><div class="h-[1px] bg-surface-container-highest"></div></div><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-xs transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span>Settings</a></nav></div><div class="p-space-md bg-surface-container-lowest m-space-md rounded-lg flex items-center justify-between"><div class="flex flex-col"><span class="font-label-xs text-label-xs text-on-surface-variant uppercase">LLM Token Quota</span><span class="font-code-sm text-code-sm text-primary">84.2k / 120k</span></div><span class="font-label-xs text-label-xs text-tertiary bg-surface-container px-space-xs py-space-2xs rounded">Healthy</span></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-xs rounded-lg w-full max-w-md shadow-inner"><span class="material-symbols-outlined text-outline text-[18px]">search</span><input class="bg-transparent w-full focus:outline-none text-on-surface placeholder:text-outline font-body-sm text-body-sm" disabled="" placeholder="Search commands, symbols, or code agents..." type="text"/><div class="flex items-center gap-space-2xs bg-surface-container px-space-xs py-space-2xs rounded text-on-surface-variant font-label-xs text-label-xs"><span>⌘</span><span>K</span></div></div><div class="flex items-center gap-space-xs px-space-sm py-space-2xs rounded bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-code-sm text-code-sm text-on-surface-variant">18ms</span><span class="font-label-xs text-label-xs text-outline">RTT</span></div></div><div class="flex items-center gap-space-md"><button class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button><button class="relative w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-secondary rounded-full"></span></button><div class="h-4 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-sm"><div class="flex flex-col text-right"><span class="font-body-sm text-body-sm text-on-surface font-medium leading-none">Alex Morgan</span><span class="font-label-xs text-label-xs text-on-surface-variant">Principal Architect</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 px-space-xl pb-space-3xl bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Page Header -->
+<div class="flex flex-col gap-space-sm mb-space-xl">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<span class="hover:text-primary transition-colors cursor-pointer">Workspaces</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Global Preferences</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-medium">User Profile &amp; Settings</span>
+</div>
+<!-- Title and Action Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Account Settings &amp; Developer Profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Manage your personal developer credentials, AST analysis defaults, AI orchestrator preferences, and security access keys.</p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto shrink-0">
+<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+          Discard Changes
+        </button>
+<button class="flex items-center gap-space-xs bg-primary-container text-on-primary px-space-md py-space-xs rounded-lg font-label-md text-label-md hover:bg-primary transition-all shadow-sm active:scale-95" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Changes</span>
+<span class="bg-on-primary/20 text-on-primary text-[10px] px-1 rounded ml-1 font-mono">⌘S</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Settings Studio Layout: Sub-Sidebar + Content Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Settings Navigation Sub-Sidebar -->
+<div class="lg:col-span-3 sticky top-20 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-2xs">
+<div class="px-space-md py-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">
+          Configuration Tree
+        </div>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg bg-surface-container text-primary font-label-md text-label-md transition-colors" href="#general-profile">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">badge</span>
+<span>General Profile</span>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-space-xs py-space-2xs rounded">Complete</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors" href="#account-auth">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Account &amp; Auth</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs py-space-2xs rounded">2FA On</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors" href="#appearance-theme">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+<span>Appearance &amp; Theme</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors" href="#developer-prefs">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">code</span>
+<span>Developer Preferences</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-xs py-space-2xs rounded">TS 5.4</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors" href="#ai-swarm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+<span>AI &amp; Swarm Config</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed px-space-xs py-space-2xs rounded">Z3 Active</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors" href="#integrations-vcs">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span>Integrations &amp; VCS</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-primary font-semibold px-space-xs py-space-2xs rounded">3 Connected</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors" href="#notifications-alerts">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span>Notifications &amp; Alerts</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label-md text-label-md transition-colors" href="#sessions-security">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Sessions &amp; Security</span>
+</div>
+</a>
+<div class="h-[1px] bg-surface-container my-space-xs"></div>
+<a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-error hover:bg-error-container/20 font-label-md text-label-md transition-colors" href="#danger-zone">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span>Danger Zone</span>
+</div>
+</a>
+</div>
+<!-- System Diagnostic Mini-Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">AST Proof Engine</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Synchronized
+          </span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary-container h-full rounded-full w-[84%]"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] font-mono text-on-surface-variant mt-1">
+<span>Active Context: 4096kb</span>
+<span class="text-primary font-medium">84% alloc</span>
+</div>
+</div>
+</div>
+<!-- High-Density Settings Content Workspace -->
+<div class="lg:col-span-9 flex flex-col gap-space-xl">
+<!-- SECTION A: Developer Profile Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="general-profile">
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Developer Profile</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Public identity for multi-tenant swarms, AST commits, and internal code reviews.</p>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-space-sm py-space-2xs rounded-full font-semibold">
+            Architect Verified
+          </span>
+</div>
+<!-- Avatar & Identity Quick Strip -->
+<div class="flex flex-col sm:flex-row items-center gap-space-lg bg-surface-container-low p-space-lg rounded-xl">
+<div class="relative group">
+<img class="w-20 h-20 rounded-full object-cover shadow-sm bg-surface-container" data-alt="High-resolution studio headshot photograph of Alex Morgan, a software systems architect in their 30s with wireframe glasses, modern minimalist lighting, dark tech hoodie, subtle violet backlighting on a slate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDNWFiD3ZYeVRGkgrAP0bkqXHs_49e-NOWv3aC6eeyPuWXMd385cFmiFPJCDxXDcDjY2yHyqojVdndgpGxH2788CjqYL6Px5i86jVkJSeTcn-1-kBxxHf_h0ikIV2avjuQBFibuYFGnp0xRW0IQxZRIWpKyAHCS_lP0JxMh8HX3cDXKl1UCioVp5dzKP5ko3Ipe52wA37cFESSdKjqDSBH1KkVOGGmjOtIL_cTQdIv"/>
+<div class="absolute inset-0 bg-primary-container/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-on-primary text-[20px]">photo_camera</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs flex-1 text-center sm:text-left">
+<div class="flex flex-wrap items-center justify-center sm:justify-start gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Alex Morgan</span>
+<span class="font-mono text-body-sm text-primary">@alexmorgan_dev</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm bg-surface-container-lowest px-space-xs py-space-2xs rounded text-tertiary">
+<span class="material-symbols-outlined text-[14px]">verified</span> Acme Staff
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">PNG, SVG, or WebP. 800x800px recommended (Max 5MB).</p>
+<div class="flex items-center justify-center sm:justify-start gap-space-sm mt-1">
+<button class="bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm px-space-md py-space-xs rounded-lg transition-colors shadow-sm" type="button">
+                Change Avatar
+              </button>
+<button class="hover:bg-error-container/20 text-error font-label-sm text-label-sm px-space-md py-space-xs rounded-lg transition-colors" type="button">
+                Remove
+              </button>
+</div>
+</div>
+</div>
+<!-- Form Inputs Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Full Legal Name</label>
+<input class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="Alex Morgan"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Username / Engine Handle</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 text-outline font-mono text-body-md">@</span>
+<input class="w-full h-10 pl-8 pr-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="alexmorgan_dev"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-medium">Primary Enterprise Email</label>
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Verified
+              </span>
+</div>
+<input class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" type="email" value="alex.morgan@acme-corp.internal"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Engineering Seniority Level</label>
+<select class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option selected="">Principal / Staff Architect (10+ years)</option>
+<option>Senior Systems Engineer</option>
+<option>Compiler / LLVM Specialist</option>
+<option>VP of Infrastructure</option>
+</select>
+</div>
+<div class="md:col-span-2 flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Developer Bio / Specialization Focus</label>
+<textarea class="p-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container resize-none" rows="3">Staff Systems Architect &amp; AST Compiler Engineer @ Acme Corp. Specializing in distributed consensus, Rust concurrency, and automated formal proofs.</textarea>
+</div>
+<!-- Language Stack Tag Chips -->
+<div class="md:col-span-2 flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Primary Languages &amp; Runtimes</label>
+<div class="flex flex-wrap items-center gap-space-xs p-space-sm bg-surface-container-low rounded-lg min-h-[44px]">
+<span class="inline-flex items-center gap-space-xs bg-surface-container-lowest text-on-surface font-mono text-body-sm px-space-sm py-1 rounded shadow-sm">
+<span>TypeScript (TS 5.4)</span>
+<span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span>
+</span>
+<span class="inline-flex items-center gap-space-xs bg-surface-container-lowest text-on-surface font-mono text-body-sm px-space-sm py-1 rounded shadow-sm">
+<span>Rust 2021</span>
+<span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span>
+</span>
+<span class="inline-flex items-center gap-space-xs bg-surface-container-lowest text-on-surface font-mono text-body-sm px-space-sm py-1 rounded shadow-sm">
+<span>Go 1.22</span>
+<span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span>
+</span>
+<span class="inline-flex items-center gap-space-xs bg-surface-container-lowest text-on-surface font-mono text-body-sm px-space-sm py-1 rounded shadow-sm">
+<span>Python 3.12</span>
+<span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error">close</span>
+</span>
+<button class="inline-flex items-center gap-1 text-primary hover:text-on-primary-fixed-variant font-label-sm text-label-sm px-space-sm py-1 rounded hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Language</span>
+</button>
+</div>
+</div>
+<!-- GitHub Handle Integration Row -->
+<div class="md:col-span-2 flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">GitHub VCS Identity</span>
+<span class="font-mono text-body-sm text-on-surface-variant">github.com/alexmorgan-eng</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-space-sm py-1 rounded-full font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Active Synced
+            </span>
+</div>
+</div>
+</section>
+<!-- SECTION B: Appearance & Interface -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="appearance-theme">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Appearance &amp; Interface Density</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Calibrate your IDE environment contrast, AST node rendering palettes, and pixel grid rhythm.</p>
+</div>
+<!-- Theme Selector Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Dark Card -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="h-24 rounded-lg bg-surface-container-lowest overflow-hidden p-2.5 flex flex-col gap-1.5 shadow-inner">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-[#11131d]"></div>
+<div class="w-10 h-1.5 bg-[#282934] rounded"></div>
+</div>
+<div class="h-10 bg-[#11131d] rounded p-1.5 flex gap-1">
+<div class="w-1/3 bg-[#1d1f2a] rounded"></div>
+<div class="w-2/3 bg-[#282934] rounded"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Dark Architecture</span>
+<span class="font-label-sm text-label-sm text-outline">Terminal</span>
+</div>
+</div>
+<!-- Light Theme Selected Card -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container-low shadow-[0_0_0_2px_#7047d7] cursor-pointer relative transition-all">
+<div class="h-24 rounded-lg bg-white overflow-hidden p-2.5 flex flex-col gap-1.5 shadow-inner">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="w-10 h-1.5 bg-surface-container rounded"></div>
+</div>
+<div class="h-10 bg-surface-container-low rounded p-1.5 flex gap-1">
+<div class="w-1/3 bg-white rounded shadow-sm"></div>
+<div class="w-2/3 bg-surface-container rounded"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Light Theme</span>
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-1.5 py-0.5 rounded font-mono">Studio</span>
+</div>
+</div>
+<!-- System Synced Card -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-all">
+<div class="h-24 rounded-lg bg-surface-container-lowest overflow-hidden flex shadow-inner">
+<div class="w-1/2 bg-white p-2 flex flex-col gap-1">
+<div class="w-6 h-1.5 bg-surface-container rounded"></div>
+<div class="h-8 bg-surface-container-low rounded"></div>
+</div>
+<div class="w-1/2 bg-[#11131d] p-2 flex flex-col gap-1">
+<div class="w-6 h-1.5 bg-[#282934] rounded"></div>
+<div class="h-8 bg-[#1d1f2a] rounded"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">System Auto</span>
+<span class="font-label-sm text-label-sm text-outline">OS Native</span>
+</div>
+</div>
+</div>
+<!-- Brand Accent Swatch Selector -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">AST Highlighting &amp; Brand Accent Swatch</label>
+<div class="flex items-center gap-space-md">
+<button class="w-8 h-8 rounded-full bg-primary-container shadow-md flex items-center justify-center text-on-primary focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-secondary hover:scale-105 transition-transform" type="button"></button>
+<button class="w-8 h-8 rounded-full bg-tertiary-container hover:scale-105 transition-transform" type="button"></button>
+<button class="w-8 h-8 rounded-full bg-[#d97706] hover:scale-105 transition-transform" type="button"></button>
+<button class="w-8 h-8 rounded-full bg-error hover:scale-105 transition-transform" type="button"></button>
+<span class="font-mono text-body-sm text-on-surface-variant ml-2">Deep Violet (#7047D7 - Active)</span>
+</div>
+</div>
+<!-- Precision Density Toggles -->
+<div class="flex flex-col gap-space-md pt-space-sm">
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Compact Interface Density</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Optimized for 1440p+ ultra-wide monitors. Reduces padding in AST trees by 20%.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Monospace Typography in Code Diffs</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Enforces JetBrains Mono font metrics across all unified and side-by-side AST patches.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Animate AST Graph Transformations</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Renders spring-physics transitions during automated multi-file code refactorings.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION C: Developer & Code Analysis Preferences -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="developer-prefs">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Developer &amp; AST Analysis Preferences</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Configure parsing strategies, theorem provers, editor emulation, and diff visualizers.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Default Analysis Language Target</label>
+<select class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option selected="">TypeScript 5.4 (Strict Null Checks)</option>
+<option>Rust 2021 Edition (MIR borrow-checker)</option>
+<option>Go 1.22 (SSA Optimization)</option>
+<option>Python 3.12 (PEP 695 Type Parameter Syntax)</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Formatting &amp; Linter Engine</label>
+<select class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option selected="">Prettier + ESLint v9 Flat Config</option>
+<option>Biome.js Native Rust Toolchain</option>
+<option>Ruff Linter &amp; Formatter (Python)</option>
+<option>Rustfmt + Clippy Defaults</option>
+</select>
+</div>
+</div>
+<!-- Editor Emulation Radio Cards -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Preferred Code Keybindings &amp; Navigation</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<div class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container text-primary font-medium cursor-pointer shadow-sm">
+<span class="w-3.5 h-3.5 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md">VS Code</span>
+</div>
+<div class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container cursor-pointer transition-colors">
+<span class="w-3.5 h-3.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md">Vim / Neovim</span>
+</div>
+<div class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container cursor-pointer transition-colors">
+<span class="w-3.5 h-3.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md">Emacs</span>
+</div>
+<div class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container cursor-pointer transition-colors">
+<span class="w-3.5 h-3.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md">JetBrains</span>
+</div>
+</div>
+</div>
+<!-- Diff Mode & Verification Level -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">Auto-Refactor Diff Mode</label>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="flex-1 py-1.5 rounded-md bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm font-semibold" type="button">
+                Side-by-Side (Split)
+              </button>
+<button class="flex-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+                Unified Inline
+              </button>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium">AST SMT Verification Rigor</label>
+<select class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option selected="">Strict Z3 Theorem Prover (All 14 execution branches verified)</option>
+<option>Heuristic Static Symbolic Analysis (Fast, ~350ms)</option>
+<option>Full Formal Coq Spec Validation (Heavy, PR gates only)</option>
+</select>
+</div>
+</div>
+<!-- Autonomous Swarm Slider -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">group_work</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Autonomous Swarm Approval Threshold</span>
+</div>
+<span class="font-mono text-body-sm text-primary font-semibold">95% Consensus (BFT)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Multi-agent refactoring tasks require 95% mutual approval across the AST, Security, and Unit-Test agents before opening a staged pull request.</p>
+<input class="w-full accent-primary-container mt-space-xs cursor-pointer" max="100" min="50" type="range" value="95"/>
+<div class="flex justify-between text-[11px] font-mono text-outline">
+<span>50% (Permissive)</span>
+<span>75% (Standard)</span>
+<span class="text-primary font-bold">95% (High Assurance)</span>
+<span>100% (Strict Unanimous)</span>
+</div>
+</div>
+</section>
+<!-- SECTION D: Connected Integrations -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="integrations-vcs">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Connected Integrations &amp; Cloud Vaults</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Authorize AST agents to inspect code trees, rotate KMS keys, and post CI alerts.</p>
+</div>
+<button class="inline-flex items-center gap-1 bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_link</span>
+<span>Connect Service</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Card 1: GitHub -->
+<div class="flex flex-col justify-between p-space-md bg-surface-container-low rounded-xl gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[20px]">code_blocks</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">GitHub Enterprise</h3>
+<span class="font-mono text-body-sm text-on-surface-variant">acme-corp/alex-m</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Permissions: Full AST read/write on 42 repositories, webhook dispatch, branch protection override.
+            </div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Last ping: 4m ago</span>
+<button class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant font-medium" type="button">Configure Permissions</button>
+</div>
+</div>
+<!-- Card 2: Google Workspace -->
+<div class="flex flex-col justify-between p-space-md bg-surface-container-low rounded-xl gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Google Workspace</h3>
+<span class="font-mono text-body-sm text-on-surface-variant">alex.morgan@acme-corp.com</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded text-outline font-mono">SSO</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Identity Provider: SAML 2.0 / Okta Federation with continuous zero-trust evaluation.
+            </div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline">SAML Token Exp: 18h</span>
+<button class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant font-medium" type="button">Manage SSO</button>
+</div>
+</div>
+<!-- Card 3: AWS KMS -->
+<div class="flex flex-col justify-between p-space-md bg-surface-container-low rounded-xl gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[20px]">key</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">AWS KMS Secret Vault</h3>
+<span class="font-mono text-[11px] text-on-surface-variant truncate block max-w-[180px]">arn:aws:kms:us-east-1:acme-vault</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Envelope encryption for localized model cache &amp; agent private signing keys.
+            </div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Rotation: Auto 30d</span>
+<button class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant font-medium" type="button">Rotate Keys</button>
+</div>
+</div>
+<!-- Card 4: Slack Alerts -->
+<div class="flex flex-col justify-between p-space-md bg-surface-container-low rounded-xl gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Slack Developer Webhook</h3>
+<span class="font-mono text-body-sm text-on-surface-variant">#copilot-ai-audits</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+              Instant alerts for high-severity vulnerability detections and AST compiler rollbacks.
+            </div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Channel: Acme Engineering</span>
+<button class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant font-medium" type="button">Test Ping</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION E: Notifications & Alert Rules -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="notifications-alerts">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Notification Channels &amp; Delivery Matrix</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Routing triggers for vulnerability dispatches, CI pipeline summaries, and swarm status.</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-on-surface font-label-md text-label-md">
+<th class="py-space-sm px-space-md rounded-l-lg font-medium">Event &amp; Severity Scope</th>
+<th class="py-space-sm px-space-md text-center font-medium">Email Dispatch</th>
+<th class="py-space-sm px-space-md text-center font-medium">In-App Terminal</th>
+<th class="py-space-sm px-space-md rounded-r-lg text-center font-medium">Slack Webhook</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Critical Security &amp; CVE Alerts</span>
+<span class="text-on-surface-variant text-[12px]">CVSS score &gt;= 8.0 detected in active AST dependency graphs.</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+</tr>
+<tr>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">AST Pipeline Completion &amp; PR Ready</span>
+<span class="text-on-surface-variant text-[12px]">Multi-file refactoring passed all test assertions and AST invariants.</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+</tr>
+<tr>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Multi-Agent Consensus Regression Warning</span>
+<span class="text-on-surface-variant text-[12px]">Swarm fails to achieve BFT threshold during code generation loop.</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+</tr>
+<tr>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface">Weekly Code Quality &amp; Technical Debt Digest</span>
+<span class="text-on-surface-variant text-[12px]">Periodic summary of complexity index and circular dependency fixes.</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md text-center">
+<input class="w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- SECTION F: Sessions & Security -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="sessions-security">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Sessions &amp; Cryptographic Keys</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active JWT tokens, hardware authentication credentials, and data privacy assurances.</p>
+</div>
+<!-- 2FA Status Banner -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">security</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Two-Factor Authentication (2FA)</span>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-1.5 py-0.5 rounded">Enforced</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hardware Security Key (FIDO2 / WebAuthn) &amp; TOTP Authenticator Active</span>
+</div>
+</div>
+<button class="bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-colors shadow-sm" type="button">
+            Manage Keys
+          </button>
+</div>
+<!-- Active Sessions List -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Active Logged-In Sessions</span>
+<!-- Current Session -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md bg-surface-container-low rounded-xl gap-space-sm">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-primary text-[24px]">laptop_mac</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold">MacBook Pro 16" (M3 Max)</span>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-1.5 py-0.5 rounded font-mono">THIS DEVICE</span>
+</div>
+<span class="font-mono text-body-sm text-on-surface-variant">San Francisco, US • Chrome 124 • IP: 198.51.100.42</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1 self-start sm:self-auto">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Active Now
+            </span>
+</div>
+<!-- Secondary Session -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md bg-surface-container-low rounded-xl gap-space-sm">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-outline text-[24px]">desktop_windows</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Linux Workstation (Ubuntu 24.04 LTS)</span>
+<span class="font-mono text-body-sm text-on-surface-variant">Ashburn, US • VS Code Extension • IP: 198.51.100.89</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-start sm:self-auto">
+<span class="font-label-sm text-label-sm text-outline font-mono">Last active: 2h ago</span>
+<button class="text-error hover:bg-error-container/20 font-label-sm text-label-sm px-space-sm py-1 rounded transition-colors" type="button">
+                Revoke Session
+              </button>
+</div>
+</div>
+</div>
+<!-- Privacy & Zero Data Retention Note -->
+<div class="flex items-center gap-space-md p-space-md bg-surface-container-low rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">shield_with_heart</span>
+<span class="font-body-sm text-body-sm">Code telemetry cached for 90 days. Zero code persistence on LLM training clusters under Acme Enterprise MSA.</span>
+</div>
+</section>
+<!-- SECTION G: Danger Zone -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="danger-zone">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-error text-[24px]">gpp_maybe</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-error">Danger Zone</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Destructive operations that irreversibly purge state or terminate workspace privileges.</p>
+</div>
+</div>
+<div class="flex flex-col divide-y divide-surface-container">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between py-space-md gap-space-sm">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Purge Cached AST Repositories</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Invalidate local symbolic graphs, pre-compiled index trees, and Z3 SMT proofs across all repos.</span>
+</div>
+<button class="self-start sm:self-auto bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-colors" type="button">
+              Purge Cache
+            </button>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between py-space-md gap-space-sm">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-error font-semibold">Delete CodePilot AI Account and Disconnect VCS</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Instantly revokes all active auth tokens, destroys encrypted swarm identities, and unlinks GitHub.</span>
+</div>
+<button class="self-start sm:self-auto bg-error text-on-error hover:bg-on-error-container font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-colors" type="button">
+              Delete Account...
+            </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Interactive script for keyboard shortcut and visual confirmation -->
+<script>
+    (function() {
+      const saveBtn = document.getElementById('save-btn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function() {
+          const originalContent = saveBtn.innerHTML;
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>Saving...</span>';
+          saveBtn.classList.add('opacity-80');
+          setTimeout(() => {
+            saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Saved!</span>';
+            setTimeout(() => {
+              saveBtn.innerHTML = originalContent;
+              saveBtn.classList.remove('opacity-80');
+            }, 1800);
+          }, 600);
+        });
+
+        // ⌘S or Ctrl+S listener
+        document.addEventListener('keydown', function(e) {
+          if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+            e.preventDefault();
+            saveBtn.click();
+          }
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

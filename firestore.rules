@@ -1,0 +1,294 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== GLOBAL PRIMITIVES ====================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'is.that.pushkar01@gmail.com'
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'engineeringTitle', 'organization',
+          'plan', 'stackTags', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'engineeringTitle', 'organization',
+          'plan', 'stackTags', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.engineeringTitle is string && data.engineeringTitle.size() >= 1 && data.engineeringTitle.size() <= 80
+        && data.organization is string && data.organization.size() >= 1 && data.organization.size() <= 80
+        && data.plan in ['Starter', 'Pro', 'Enterprise']
+        && data.stackTags is list
+        && data.stackTags.size() <= 12
+        && (data.stackTags.size() == 0 || (data.stackTags[0] is string && data.stackTags[0].size() <= 40))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPreferences(data, uid) {
+      return data.keys().hasAll(['uid', 'keymap', 'diffMode', 'consensusPct', 'z3Timeout', 'theme', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'keymap', 'diffMode', 'consensusPct', 'z3Timeout', 'theme', 'updatedAt'])
+        && data.uid is string
+        && data.uid == uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.keymap in ['vscode', 'vim', 'emacs']
+        && data.diffMode in ['split', 'unified']
+        && data.consensusPct is int && data.consensusPct >= 75 && data.consensusPct <= 100
+        && data.z3Timeout is int && data.z3Timeout >= 500 && data.z3Timeout <= 60000
+        && data.theme in ['dark', 'light', 'system']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceSnapshot(data, uid) {
+      return data.keys().hasAll(['uid', 'repoName', 'branch', 'sourceType', 'qualityScore', 'issuesCount', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'repoName', 'branch', 'sourceType', 'qualityScore', 'issuesCount', 'updatedAt'])
+        && data.uid is string
+        && data.uid == uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.repoName is string && data.repoName.size() >= 1 && data.repoName.size() <= 160
+        && data.branch is string && data.branch.size() >= 1 && data.branch.size() <= 100
+        && data.sourceType in ['github', 'zip', 'sample']
+        && (data.qualityScore is int || data.qualityScore is float)
+        && data.qualityScore >= 0 && data.qualityScore <= 100
+        && data.issuesCount is int && data.issuesCount >= 0 && data.issuesCount <= 100000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGitHubConnectionMeta(data, uid) {
+      return data.keys().hasAll(['uid', 'githubLogin', 'authMethod', 'scopes', 'status', 'connectedAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'githubLogin', 'authMethod', 'scopes', 'status', 'connectedAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.githubLogin is string && data.githubLogin.size() >= 1 && data.githubLogin.size() <= 80
+        && data.authMethod in ['github_app', 'pat']
+        && data.scopes is string && data.scopes.size() <= 240
+        && data.status in ['connected', 'revoked', 'disconnected']
+        && data.connectedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCodeVersionMeta(data, uid) {
+      return data.keys().hasAll(['uid', 'repoName', 'filePath', 'source', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'repoName', 'filePath', 'source', 'summary', 'createdAt'])
+        && data.uid is string
+        && data.uid == uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.repoName is string && data.repoName.size() >= 1 && data.repoName.size() <= 160
+        && data.filePath is string && data.filePath.size() >= 1 && data.filePath.size() <= 260
+        && data.source in ['original', 'manual_save', 'ai_patch', 'restore', 'github_sync']
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAuditEventMeta(data, uid) {
+      return data.keys().hasAll(['uid', 'action', 'repoName', 'detail', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'action', 'repoName', 'detail', 'createdAt'])
+        && data.uid is string
+        && data.uid == uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.repoName is string && data.repoName.size() >= 1 && data.repoName.size() <= 160
+        && data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 400
+        && data.createdAt is timestamp;
+    }
+
+    // ==================== CONNECTION HEALTH CHECK ====================
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // ==================== ADMIN RBAC REGISTRY ====================
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isOwner(uid);
+      allow list, write: if false;
+    }
+
+    // ==================== USERS & ISOLATED SUBCOLLECTIONS ====================
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(uid)
+        && isOwner(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().plan == 'Pro'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'engineeringTitle', 'organization', 'stackTags', 'plan', 'updatedAt'])) ||
+          (isOwner(uid)
+            && incoming().plan == existing().plan
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'engineeringTitle', 'organization', 'stackTags', 'updatedAt']))
+        );
+
+      allow delete: if isAdmin();
+
+      match /preferences/{prefId} {
+        allow get: if isValidId(uid) && isValidId(prefId) && (isOwner(uid) || isAdmin());
+        allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(prefId)
+          && isOwner(uid)
+          && isValidPreferences(incoming(), uid)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow update: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(prefId)
+          && isOwner(uid)
+          && isValidPreferences(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['keymap', 'diffMode', 'consensusPct', 'z3Timeout', 'theme', 'updatedAt'])
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow delete: if isVerifiedUser() && isValidId(uid) && isValidId(prefId) && (isOwner(uid) || isAdmin());
+      }
+
+      match /workspaces/{workspaceId} {
+        allow get: if isValidId(uid) && isValidId(workspaceId) && (isOwner(uid) || isAdmin());
+        allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(workspaceId)
+          && isOwner(uid)
+          && isValidWorkspaceSnapshot(incoming(), uid)
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow update: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(workspaceId)
+          && isOwner(uid)
+          && isValidWorkspaceSnapshot(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['repoName', 'branch', 'sourceType', 'qualityScore', 'issuesCount', 'updatedAt'])
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow delete: if isVerifiedUser() && isValidId(uid) && isValidId(workspaceId) && (isOwner(uid) || isAdmin());
+      }
+
+      match /githubConnections/{connectionId} {
+        allow get: if isValidId(uid) && isValidId(connectionId) && (isOwner(uid) || isAdmin());
+        allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(connectionId)
+          && isOwner(uid)
+          && isValidGitHubConnectionMeta(incoming(), uid)
+          && incoming().connectedAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow update: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(connectionId)
+          && isValidGitHubConnectionMeta(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().connectedAt == existing().connectedAt
+          && incoming().updatedAt == request.time
+          && (
+            (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['githubLogin', 'authMethod', 'scopes', 'status', 'updatedAt'])) ||
+            (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['githubLogin', 'authMethod', 'scopes', 'status', 'updatedAt']))
+          )
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow delete: if isVerifiedUser() && isValidId(uid) && isValidId(connectionId) && (isOwner(uid) || isAdmin());
+      }
+
+      match /codeVersions/{versionId} {
+        allow get: if isValidId(uid) && isValidId(versionId) && (isOwner(uid) || isAdmin());
+        allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(versionId)
+          && isOwner(uid)
+          && isValidCodeVersionMeta(incoming(), uid)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+
+      match /auditEvents/{eventId} {
+        allow get: if isValidId(uid) && isValidId(eventId) && (isOwner(uid) || isAdmin());
+        allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(uid)
+          && isValidId(eventId)
+          && isOwner(uid)
+          && isValidAuditEventMeta(incoming(), uid)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(uid));
+
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+  }
+}

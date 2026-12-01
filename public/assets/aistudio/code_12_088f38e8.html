@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#cebdff", "surface": "#11131d", "on-error": "#690005", "on-secondary-container": "#00404c", "primary-fixed-dim": "#cebdff", "surface-container-low": "#191b25", "secondary": "#4bd7f6", "inverse-surface": "#e1e1f0", "on-tertiary-container": "#00311f", "tertiary-container": "#00a572", "secondary-fixed": "#acedff", "primary-fixed": "#e8ddff", "inverse-on-surface": "#2e303b", "inverse-primary": "#6a36e2", "error-container": "#93000a", "on-tertiary": "#003824", "on-surface-variant": "#cbc3d8", "on-tertiary-fixed": "#002113", "surface-dim": "#11131d", "tertiary-fixed-dim": "#4edea3", "on-secondary-fixed": "#001f26", "tertiary-fixed": "#6ffbbe", "on-surface": "#e1e1f0", "surface-bright": "#373944", "on-primary-fixed-variant": "#5207cb", "on-primary-fixed": "#21005e", "secondary-fixed-dim": "#4bd7f6", "surface-variant": "#32343f", "surface-container-lowest": "#0c0e17", "outline": "#948ea1", "on-secondary-fixed-variant": "#004e5c", "error": "#ffb4ab", "on-tertiary-fixed-variant": "#005236", "secondary-container": "#00b3d1", "tertiary": "#4edea3", "surface-container-high": "#282934", "on-primary-container": "#310082", "on-error-container": "#ffdad6", "on-secondary": "#003640", "on-background": "#e1e1f0", "background": "#11131d", "on-primary": "#390094", "surface-container": "#1d1f2a", "surface-tint": "#cebdff", "outline-variant": "#494455", "primary-container": "#9c7aff", "surface-container-highest": "#32343f" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-mobile": "1rem", "margin": "1.5rem", "gutter": "1rem", "gutter-expanded": "1.5rem", "space-xs": "0.25rem", "space-2xs": "0.125rem", "space-md": "0.75rem", "margin-wide": "2rem", "space-2xl": "2rem", "gutter-compact": "0.5rem", "space-xl": "1.5rem", "space-lg": "1rem", "space-sm": "0.5rem", "space-3xl": "3rem" }, "fontFamily": { "headline-xl-mobile": ["Geist"], "label-md": ["JetBrains Mono"], "body-lg": ["Inter"], "label-xs": ["JetBrains Mono"], "headline-lg": ["Geist"], "display-lg": ["Geist"], "body-md": ["Inter"], "code-sm": ["JetBrains Mono"], "headline-sm": ["Geist"], "body-sm": ["Inter"], "code-lg": ["JetBrains Mono"], "headline-xl": ["Geist"], "display-lg-mobile": ["Geist"], "headline-md": ["Geist"] }, "fontSize": { "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-xs": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "code-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "code-lg": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "600" }], "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "500" }] } } } };</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface min-h-screen relative flex flex-col justify-between selection:bg-primary-container selection:text-on-primary-container"><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden"><div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-b from-primary/15 via-secondary/5 to-transparent blur-3xl rounded-full opacity-60"></div><div class="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[540px] h-[240px] bg-gradient-to-t from-tertiary/10 via-surface-container-low to-transparent blur-3xl rounded-full opacity-40"></div><div class="absolute inset-0 bg-[radial-gradient(#494455_1px,transparent_1px)] [background-size:24px_24px] opacity-15"></div></div><header class="relative z-10 w-full pt-space-2xl pb-space-lg flex flex-col items-center justify-center"><a class="group flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-surface-container-lowest/80 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.25)] hover:bg-surface-container-low transition-colors" href="#"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center shadow-[0_0_12px_0_rgba(156,122,255,0.4)]"><span class="material-symbols-outlined text-on-primary-container text-[18px]">terminal</span></div><div class="flex items-center gap-space-2xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">CodePilot</span><span class="font-headline-sm text-headline-sm text-primary font-semibold">AI</span></div><span class="font-label-xs text-label-xs px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-md ml-space-xs">AUTH</span></a></header><main class="relative z-10 flex-1 flex flex-col items-center justify-center px-margin-mobile sm:px-margin py-space-lg w-full max-w-xl mx-auto"><div class="flex flex-col w-full">
+<div class="flex items-center justify-between mb-space-md px-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-xs text-label-xs text-outline tracking-wider uppercase">SIMULATE STATE</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+</div>
+<div class="flex items-center gap-space-xs p-space-2xs bg-surface-container-lowest rounded-lg shadow-sm">
+<button class="state-btn active-state px-space-sm py-space-2xs rounded font-label-xs text-label-xs bg-surface-container-highest text-on-surface transition-all flex items-center gap-space-2xs" id="btn-state-default" onclick="setState('default')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Default
+      </button>
+<button class="state-btn px-space-sm py-space-2xs rounded font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-space-2xs" id="btn-state-error" onclick="setState('error')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>Invalid Email
+      </button>
+<button class="state-btn px-space-sm py-space-2xs rounded font-label-xs text-label-xs text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-space-2xs" id="btn-state-rate" onclick="setState('ratelimit')" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Rate Limited
+      </button>
+</div>
+</div>
+<div class="relative w-full rounded-xl bg-surface-container-low shadow-[0_16px_40px_-8px_rgba(0,0,0,0.65)] overflow-hidden">
+<div class="absolute -top-24 -left-24 w-56 h-56 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-56 h-56 rounded-full bg-secondary/10 blur-3xl pointer-events-none"></div>
+<div class="px-space-xl pt-space-xl pb-space-lg flex items-center justify-between bg-surface-container-lowest/50">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[15px] text-primary">terminal</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface tracking-tight font-semibold">CodePilot AI</span>
+<span class="font-label-xs text-label-xs px-space-xs py-space-2xs rounded bg-surface-container text-primary font-medium tracking-wide">v4.2 PRO</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs px-space-xs py-space-2xs rounded-full bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-medium pr-space-2xs">TLS 1.3 Strict</span>
+</div>
+</div>
+<div class="px-space-xl py-space-xl relative z-10 flex flex-col">
+<div class="flex items-center justify-between mb-space-lg">
+<div class="relative flex items-center justify-center w-12 h-12 rounded-xl bg-surface-container-highest shadow-md">
+<div class="absolute inset-0 rounded-xl bg-primary/20 blur-md pointer-events-none"></div>
+<span class="material-symbols-outlined text-primary text-[26px] relative z-10" style="font-variation-settings: 'FILL' 1;">security</span>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[12px]">key</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-space-2xs rounded bg-surface-container-lowest">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">KMS ACTIVE</span>
+</div>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold mb-space-xs">
+        Forgot your password?
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-xl">
+        Enter your verified work email address and we will dispatch a cryptographic password reset token.
+      </p>
+<div class="hidden mb-space-lg p-space-md rounded-lg flex items-start gap-space-sm transition-all duration-300" id="alert-banner">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" id="alert-icon"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-medium tracking-tight" id="alert-title"></span>
+<span class="font-body-sm text-body-sm leading-snug" id="alert-desc"></span>
+</div>
+</div>
+<form class="flex flex-col gap-space-lg" id="reset-form" onsubmit="event.preventDefault(); handleSubmit();">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-medium flex items-center gap-space-xs" for="work-email">
+<span>Work Email Address</span>
+<span class="text-error">*</span>
+</label>
+<div class="flex items-center gap-space-2xs px-space-xs py-space-2xs rounded bg-secondary/10 text-secondary transition-opacity" id="sso-badge">
+<span class="material-symbols-outlined text-[13px]">domain_verification</span>
+<span class="font-label-xs text-label-xs font-semibold tracking-wide">SSO DETECTED</span>
+</div>
+</div>
+<div class="relative flex items-center">
+<div class="absolute left-space-md flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[18px]">alternate_email</span>
+</div>
+<input class="w-full bg-surface-container-lowest text-on-surface font-code-lg text-code-lg pl-10 pr-space-md py-space-md rounded-lg outline-none placeholder:text-outline/40 shadow-inner transition-colors duration-150 focus:bg-surface-container-lowest" id="work-email" name="email" oninput="handleInput(this.value)" placeholder="alex.morgan@acme.corp" required="" type="email" value="alex.morgan@acme.corp"/>
+</div>
+<div class="flex items-center justify-between px-space-2xs pt-space-2xs">
+<span class="font-label-xs text-label-xs text-outline">Must match your Git provider identity</span>
+<span class="font-label-xs text-label-xs text-outline" id="char-indicator">SHA-256 Validated</span>
+</div>
+</div>
+<button class="relative group w-full py-space-md px-space-lg rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-space-sm shadow-[0_0_16px_rgba(156,122,255,0.35)] hover:shadow-[0_0_24px_rgba(156,122,255,0.5)] transition-all duration-200 cursor-pointer" id="submit-btn" type="submit">
+<span id="btn-text">Send Reset Link</span>
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</form>
+<div class="mt-space-xl flex items-center justify-center">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-space-xs px-space-sm rounded hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Login</span>
+</a>
+</div>
+</div>
+<div class="px-space-xl py-space-md bg-surface-container-lowest/80 flex flex-col sm:flex-row items-center justify-between gap-space-xs text-center sm:text-left">
+<div class="flex items-center gap-space-xs font-label-xs text-label-xs text-outline">
+<span class="material-symbols-outlined text-[14px] text-tertiary">timer</span>
+<span>Deterministic 15m Token Lifetime</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-space-2xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          SOC2 Type II
+        </span>
+<span class="text-outline-variant">•</span>
+<span>256-bit TLS</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg flex items-center justify-center gap-space-md text-outline font-label-xs text-label-xs">
+<a class="hover:text-on-surface transition-colors" href="#">Security Advisory</a>
+<span>•</span>
+<a class="hover:text-on-surface transition-colors" href="#">Recovery Docs</a>
+<span>•</span>
+<a class="hover:text-on-surface transition-colors" href="#">PGP Verification Key</a>
+</div>
+</div>
+<script>
+  let currentState = 'default';
+
+  function setState(state) {
+    currentState = state;
+    document.querySelectorAll('.state-btn').forEach(btn => {
+      btn.classList.remove('bg-surface-container-highest', 'text-on-surface');
+      btn.classList.add('text-on-surface-variant');
+    });
+
+    const activeBtn = document.getElementById('btn-state-' + state);
+    if (activeBtn) {
+      activeBtn.classList.remove('text-on-surface-variant');
+      activeBtn.classList.add('bg-surface-container-highest', 'text-on-surface');
+    }
+
+    const banner = document.getElementById('alert-banner');
+    const title = document.getElementById('alert-title');
+    const desc = document.getElementById('alert-desc');
+    const icon = document.getElementById('alert-icon');
+    const emailInput = document.getElementById('work-email');
+    const submitBtn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    const ssoBadge = document.getElementById('sso-badge');
+
+    if (state === 'default') {
+      banner.classList.add('hidden');
+      emailInput.value = 'alex.morgan@acme.corp';
+      ssoBadge.classList.remove('opacity-0');
+      submitBtn.removeAttribute('disabled');
+      submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      btnText.textContent = 'Send Reset Link';
+    } else if (state === 'error') {
+      banner.className = 'mb-space-lg p-space-md rounded-lg flex items-start gap-space-sm bg-error-container/30 text-error';
+      icon.textContent = 'error';
+      title.textContent = 'Workspace Identity Not Found';
+      desc.textContent = 'No active CodePilot cluster or IAM account associated with this email address. Please contact your engineering admin.';
+      emailInput.value = 'developer@unknown-corp.io';
+      ssoBadge.classList.add('opacity-0');
+      submitBtn.removeAttribute('disabled');
+      submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      btnText.textContent = 'Retry Dispatch';
+    } else if (state === 'ratelimit') {
+      banner.className = 'mb-space-lg p-space-md rounded-lg flex items-start gap-space-sm bg-surface-container-highest text-secondary';
+      icon.textContent = 'hourglass_empty';
+      title.textContent = 'Dispatch Rate Limit Throttled';
+      desc.textContent = 'Too many cryptographic token requests sent from this subnet. Next attempt available in 04m:28s.';
+      ssoBadge.classList.remove('opacity-0');
+      submitBtn.setAttribute('disabled', 'true');
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      btnText.textContent = 'Rate Limited (Cooldown 04:28)';
+    }
+  }
+
+  function handleInput(val) {
+    const sso = document.getElementById('sso-badge');
+    if (val.endsWith('.corp') || val.endsWith('acme.corp') || val.includes('enterprise')) {
+      sso.classList.remove('opacity-0');
+    } else {
+      sso.classList.add('opacity-0');
+    }
+  }
+
+  function handleSubmit() {
+    if (currentState === 'ratelimit') return;
+    const btnText = document.getElementById('btn-text');
+    btnText.textContent = 'Dispatching Token...';
+    setTimeout(() => {
+      const banner = document.getElementById('alert-banner');
+      const title = document.getElementById('alert-title');
+      const desc = document.getElementById('alert-desc');
+      const icon = document.getElementById('alert-icon');
+      
+      banner.className = 'mb-space-lg p-space-md rounded-lg flex items-start gap-space-sm bg-tertiary-container/30 text-tertiary';
+      icon.textContent = 'mark_email_read';
+      title.textContent = 'Reset Vector Dispatched';
+      desc.textContent = 'A signed one-time link has been routed to your inbox with a 15-minute cryptographically sealed payload.';
+      btnText.textContent = 'Token Dispatched (Check Inbox)';
+    }, 700);
+  }
+</script></main><footer class="relative z-10 w-full py-space-lg px-margin-mobile sm:px-margin text-center"><div class="max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-space-sm py-space-xs px-space-md rounded-xl bg-surface-container-lowest/60 backdrop-blur-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-tertiary">verified_user</span><span class="font-label-xs text-label-xs">TLS 1.3 / E2E Encrypted</span></div><div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline"><span class="flex items-center gap-space-2xs"><span class="w-1.5 h-1.5 rounded-full bg-tertiary inline-block animate-pulse"></span>FIPS 140-3</span><span>•</span><span>Zero Knowledge Auth</span></div><div class="text-on-surface-variant font-code-sm text-code-sm"><span class="font-label-xs text-label-xs text-outline">© 2025 CodePilot Inc.</span></div></div></footer></body></html>

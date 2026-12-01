@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"background":"#f8f9ff","on-error-container":"#93000a","on-tertiary":"#ffffff","on-primary":"#ffffff","primary":"#5729be","tertiary-container":"#00734e","secondary-container":"#5bb8fe","on-secondary-container":"#00476e","on-tertiary-fixed":"#002113","inverse-surface":"#213145","error":"#ba1a1a","surface-tint":"#6a40d0","surface-container-highest":"#d3e4fe","surface-bright":"#f8f9ff","on-surface":"#0b1c30","on-surface-variant":"#494454","tertiary-fixed":"#6ffbbe","on-secondary":"#ffffff","on-secondary-fixed":"#001d31","inverse-primary":"#cfbdff","error-container":"#ffdad6","primary-fixed-dim":"#cfbdff","primary-fixed":"#e8ddff","secondary-fixed-dim":"#93ccff","on-primary-fixed":"#21005d","surface-dim":"#cbdbf5","secondary":"#006398","surface":"#f8f9ff","surface-container-lowest":"#ffffff","on-primary-container":"#e8ddff","secondary-fixed":"#cce5ff","primary-container":"#7047d7","surface-container-low":"#eff4ff","on-tertiary-fixed-variant":"#005236","on-background":"#0b1c30","outline":"#7a7485","tertiary":"#00583b","on-primary-fixed-variant":"#5120b8","surface-container-high":"#dce9ff","inverse-on-surface":"#eaf1ff","outline-variant":"#cbc3d6","surface-variant":"#d3e4fe","on-tertiary-container":"#6efbbd","on-error":"#ffffff","surface-container":"#e5eeff","on-secondary-fixed-variant":"#004b73","tertiary-fixed-dim":"#4edea3"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","margin-tablet":"1.5rem","gutter":"1rem","margin-desktop":"2rem","gutter-desktop":"1.5rem","space-lg":"1rem","margin":"1rem","space-xl":"1.5rem","space-xs":"0.25rem","space-md":"0.75rem"},"fontFamily":{"headline-lg":["Geist"],"headline-sm":["Geist"],"body-sm":["Inter"],"label-lg":["JetBrains Mono"],"body-md":["Inter"],"label-sm":["JetBrains Mono"],"headline-xl-mobile":["Geist"],"label-md":["JetBrains Mono"],"headline-xl":["Geist"],"body-lg":["Inter"],"headline-md":["Geist"]},"fontSize":{"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0em","fontWeight":"500"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="w-full h-full px-margin-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm"><span class="material-symbols-outlined text-[20px]">terminal</span></div><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">CodePilot AI</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container text-secondary font-medium">v3.4</span></div></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container rounded-lg"><a aria-current="page" class="px-space-md py-1.5 font-body-sm transition-colors bg-primary-container text-on-primary-container rounded-lg" data-path="quickstart" href="#">Docs</a><a class="px-space-md py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="api-reference" href="#">API Reference</a><a class="px-space-md py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="changelog" href="#">Changelog</a><a class="px-space-md py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="community" href="#">Community</a></nav></div><div class="flex-1 max-w-md hidden md:block"><button class="w-full h-9 px-space-md rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-between text-body-sm hover:bg-surface-container transition-all"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">search</span><span>Search documentation, APIs, and guides...</span></div><kbd class="px-1.5 py-0.5 rounded bg-surface-container-lowest font-label-sm text-label-sm shadow-[0_1px_3px_rgba(15,23,42,0.04)] text-on-surface-variant">⌘K</kbd></button></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">18ms RTT</span></div><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">light_mode</span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-left"><span class="font-body-sm text-body-sm font-semibold text-on-surface leading-none">Alex Morgan</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none mt-1">Staff Architect</span></div></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-72 bg-surface-container-lowest z-40 overflow-y-auto"><div class="p-space-lg"><div class="mb-space-lg"><div class="h-9 px-space-md rounded-lg bg-surface-container-low flex items-center justify-between text-body-sm text-on-surface-variant lg:hidden"><span class="material-symbols-outlined text-[18px]">search</span><span>Search docs...</span><kbd class="px-1 py-0.5 rounded bg-surface-container-lowest font-label-sm text-label-sm">⌘K</kbd></div></div><nav class="flex flex-col gap-space-lg" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-lg"><div class="flex flex-col gap-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Getting Started</span><div class="flex flex-col gap-0.5 mt-space-xs"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-1.5 transition-colors bg-primary-container text-on-primary-container font-medium rounded-lg" data-path="quickstart" href="#"><span class="material-symbols-outlined text-[18px]">rocket_launch</span><span>Quickstart</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="architecture" href="#"><span class="material-symbols-outlined text-[18px]">account_tree</span><span>Architecture</span></a></div></div><div class="flex flex-col gap-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">VCS & Repositories</span><div class="flex flex-col gap-0.5 mt-space-xs"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="connecting-github" href="#"><span class="material-symbols-outlined text-[18px]">link</span><span>Connecting GitHub</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="uploading-repositories" href="#"><span class="material-symbols-outlined text-[18px]">cloud_upload</span><span>Uploading Repositories</span></a></div></div><div class="flex flex-col gap-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Core Concepts</span><div class="flex flex-col gap-0.5 mt-space-xs"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="understanding-ast" href="#"><span class="material-symbols-outlined text-[18px]">schema</span><span>Understanding AST</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="multi-agent-swarm" href="#"><span class="material-symbols-outlined text-[18px]">hub</span><span>Multi-Agent Swarm</span></a></div></div><div class="flex flex-col gap-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Guides & Features</span><div class="flex flex-col gap-0.5 mt-space-xs"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="code-refactoring-studio" href="#"><span class="material-symbols-outlined text-[18px]">code_blocks</span><span>Code Refactoring Studio</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="code-quality-metrics" href="#"><span class="material-symbols-outlined text-[18px]">insights</span><span>Code Quality Metrics</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="testing-and-formal-verification" href="#"><span class="material-symbols-outlined text-[18px]">verified</span><span>Testing & Verification</span></a></div></div><div class="flex flex-col gap-space-xs"><span class="px-space-sm font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Resources</span><div class="flex flex-col gap-0.5 mt-space-xs"><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="faq-troubleshooting" href="#"><span class="material-symbols-outlined text-[18px]">help</span><span>FAQ & Troubleshooting</span></a><a class="flex items-center gap-space-sm px-space-sm py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="contact-support" href="#"><span class="material-symbols-outlined text-[18px]">support_agent</span><span>Contact Support</span></a></div></div></nav></div></aside><div class="pl-72"><main class="pt-16 min-h-screen bg-surface w-full px-margin-desktop"><div class="flex flex-col w-full pb-16">
+<!-- Top Ambient Glow Gradient Container -->
+<div class="relative w-full mb-space-xl">
+<div class="absolute -top-12 -left-16 w-96 h-96 rounded-full bg-primary-fixed blur-3xl opacity-30 pointer-events-none"></div>
+<div class="absolute -top-12 right-0 w-80 h-80 rounded-full bg-secondary-fixed blur-3xl opacity-25 pointer-events-none"></div>
+<!-- Header & Interactive Search Section -->
+<div class="relative pt-space-lg pb-space-xl flex flex-col items-start max-w-5xl">
+<!-- Eyebrow Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-lowest shadow-sm mb-space-md">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-wide uppercase">CodePilot Documentation & Help Center</span>
+<span class="text-outline-variant font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">v3.4 Production Spec</span>
+</div>
+<!-- Main Title -->
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight mb-space-sm">
+        Documentation & Developer Guides
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-space-xl leading-relaxed">
+        Learn how to integrate your repositories, parse deterministic AST semantics, orchestrate multi-agent swarms, and automate mathematically verified code refactoring with zero hallucinations.
+      </p>
+<!-- Search Box Area -->
+<div class="w-full max-w-3xl">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</div>
+<input class="w-full pl-12 pr-24 py-3.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-xl shadow-md placeholder-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="docs-search-input" placeholder="Search documentation, API endpoints, error codes, AST rules (⌘K)..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-space-md flex items-center gap-1.5 pointer-events-none">
+<kbd class="px-2 py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant shadow-sm">⌘</kbd>
+<kbd class="px-2 py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant shadow-sm">K</kbd>
+</div>
+</div>
+<!-- Quick filter chips -->
+<div class="flex flex-wrap items-center gap-space-xs mt-space-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-1">Quick jumps:</span>
+<button class="px-space-sm py-1 rounded-md bg-surface-container-lowest hover:bg-surface-container font-label-sm text-label-sm text-secondary shadow-sm transition-colors flex items-center gap-1" onclick="setSearch('GitHub App Auth')">
+<span class="material-symbols-outlined text-[14px]">key</span>GitHub App Auth
+          </button>
+<button class="px-space-sm py-1 rounded-md bg-surface-container-lowest hover:bg-surface-container font-label-sm text-label-sm text-secondary shadow-sm transition-colors flex items-center gap-1" onclick="setSearch('AST Visitor')">
+<span class="material-symbols-outlined text-[14px]">schema</span>AST Visitor
+          </button>
+<button class="px-space-sm py-1 rounded-md bg-surface-container-lowest hover:bg-surface-container font-label-sm text-label-sm text-secondary shadow-sm transition-colors flex items-center gap-1" onclick="setSearch('AsyncMutex Pattern')">
+<span class="material-symbols-outlined text-[14px]">lock</span>AsyncMutex Pattern
+          </button>
+<button class="px-space-sm py-1 rounded-md bg-surface-container-lowest hover:bg-surface-container font-label-sm text-label-sm text-secondary shadow-sm transition-colors flex items-center gap-1" onclick="setSearch('Z3 SMT Invariants')">
+<span class="material-symbols-outlined text-[14px]">verified</span>Z3 SMT Invariants
+          </button>
+<button class="px-space-sm py-1 rounded-md bg-surface-container-lowest hover:bg-surface-container font-label-sm text-label-sm text-secondary shadow-sm transition-colors flex items-center gap-1" onclick="setSearch('Rate Limits')">
+<span class="material-symbols-outlined text-[14px]">speed</span>Rate Limits
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: CATEGORY CARDS GRID (8 Cards) -->
+<section class="mb-space-xl">
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">category</span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Core Knowledge Modules</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">34 Guides across 8 Disciplines</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">rocket_launch</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">5 guides</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Getting Started</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Quickstart onboarding, CodePilot CLI engine installation, and foundational runtime architecture.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>Explore Quickstart</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 2 -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">hub</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">4 guides</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Connecting GitHub</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Organization permissions, automated Webhook signatures, GitHub Apps, and scoped fine-grained PATs.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>Configure VCS</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 3 -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">cloud_upload</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">3 guides</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Uploading Repositories</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Monorepo graph isolation, git submodule indexing, private NPM/Cargo registries, and .codepilotignore.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>Index Codebases</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 4 (Featured) -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden" href="#article-view">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container/10 rounded-bl-full pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[22px]">schema</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">6 guides • core</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Understanding AST</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Tree-sitter WASM grammars, cross-language semantic hypergraphs, and node coordinate inspection.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold">
+<span>Read Spec Article</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 5 -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">diversity_3</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">4 guides</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Multi-Agent Workflow</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Byzantine fault-tolerant swarm topology, agent roles (Architect, Verifier, Scribe), and quorum gates.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>Inspect Swarms</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 6 -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">transform</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">5 guides</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Code Refactoring Guide</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Deterministic rewrite transformations, safe AST replacement vectors, and atomic commit PR synthesis.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>View Pipelines</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 7 -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">query_stats</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">4 guides</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Code Quality Metrics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Maintainability index matrices, cyclomatic branching complexity, Halstead volume, and code smell taxonomy.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>Read Metrics</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 8 -->
+<a class="group p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low text-primary flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">3 guides</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">Testing & Validation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">High-order mutation testing, formal mathematical Z3 SMT solver verification, and syntactic proofs.</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>Formal Verification</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- SECTION 3: FEATURED DEEP-DIVE ARTICLE VIEW WITH ASYMMETRIC RIGHT TOC -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl mb-space-xl items-start" id="article-view">
+<!-- Main Article Body (8 or 9 cols) -->
+<article class="xl:col-span-9 bg-surface-container-lowest rounded-2xl p-space-xl sm:p-8 shadow-sm flex flex-col gap-space-xl">
+<!-- Breadcrumb Bar -->
+<div class="flex items-center flex-wrap gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Documentation</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Core Concepts</a>
+<span>/</span>
+<span class="text-primary font-medium">Understanding AST & Semantic Analysis</span>
+</div>
+<!-- Article Header -->
+<div class="flex flex-col gap-space-sm border-b-0 pb-2">
+<div class="flex flex-wrap items-center gap-space-sm text-secondary">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-semibold tracking-wide">CORE SPECIFICATION</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 6 min read
+          </span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">update</span> Updated 2 days ago
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+          Understanding Abstract Syntax Trees (AST) in CodePilot AI
+        </h1>
+<!-- Contributors Strip -->
+<div class="flex items-center gap-space-md pt-space-xs text-on-surface-variant">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-sm text-[10px] ring-2 ring-surface-container-lowest">AM</div>
+<div class="w-7 h-7 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-label-sm text-[10px] ring-2 ring-surface-container-lowest">SS</div>
+</div>
+<span class="font-label-sm text-label-sm">Contributors: <strong class="text-on-surface">@alexmorgan_dev</strong> (Lead Systems), <strong class="text-on-surface">@swarmspec</strong></span>
+</div>
+</div>
+<!-- Article Content Section 1: Introduction & Hallucination Elimination -->
+<section class="flex flex-col gap-space-md" id="toc-intro">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Why Pure LLM Text Generation Breaks Production</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Traditional generative AI coding tools interact with code as raw string token sequences. When refactoring complex monolithic codebases, string-based LLM generation frequently suffers from syntax invalidations, hallucinated function signatures, orphaned imports, and subtle runtime regression bugs.
+        </p>
+<!-- Precision Callout -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex items-start gap-space-md shadow-sm">
+<span class="material-symbols-outlined text-primary text-[24px] mt-0.5">psychology_alt</span>
+<div class="flex flex-col gap-1">
+<span class="font-headline-sm text-[15px] font-semibold text-on-surface">The Deterministic AST Advantage</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              CodePilot AI operates directly on language Abstract Syntax Trees produced by WASM Tree-Sitter grammars. Rather than prompting an LLM to rewrite entire files as raw text, CodePilot’s Multi-Agent swarm calculates precise tree diff vectors (<code class="font-label-sm text-primary px-1 py-0.5 rounded bg-surface-container">ReplaceNode</code>, <code class="font-label-sm text-primary px-1 py-0.5 rounded bg-surface-container">HoistDeclaration</code>). This guarantees 100% syntactically valid code outputs before any commit reaches VCS.
+            </p>
+</div>
+</div>
+</section>
+<!-- Article Content Section 2: Interactive AST Visualizer & Tabbed Snippet -->
+<section class="flex flex-col gap-space-md" id="toc-tree-sitter">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Interactive AST Parsing Engine</h2>
+<!-- Language Picker -->
+<div class="flex items-center p-1 rounded-lg bg-surface-container-low">
+<button class="px-space-md py-1 rounded-md bg-surface-container-lowest text-primary font-label-sm text-label-sm font-semibold shadow-sm transition-all" id="tab-ts" onclick="switchLang('ts')">TypeScript</button>
+<button class="px-space-md py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium transition-all" id="tab-rust" onclick="switchLang('rust')">Rust</button>
+<button class="px-space-md py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium transition-all" id="tab-python" onclick="switchLang('python')">Python</button>
+<button class="px-space-md py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium transition-all" id="tab-go" onclick="switchLang('go')">Go</button>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Below is a side-by-side view showing the raw source input alongside the deterministic Tree-Sitter node hierarchy constructed in memory. Click any node in the AST pane to highlight its exact byte span.
+        </p>
+<!-- Dual Column Code/AST Playground -->
+<div class="grid grid-cols-1 lg:grid-cols-2 rounded-xl bg-surface-container-low overflow-hidden shadow-sm">
+<!-- Left: Source Code Window -->
+<div class="flex flex-col">
+<div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error/70"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-warning/70"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container/70"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-2 font-medium" id="source-filename">mutex_controller.ts</span>
+</div>
+<button class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" onclick="copySnippet()">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span id="copy-status">Copy</span>
+</button>
+</div>
+<pre class="p-space-md font-label-sm text-label-sm text-on-surface overflow-x-auto leading-relaxed bg-surface-container-lowest/60 flex-1"><code id="code-snippet-body"><span class="text-primary font-semibold">import</span> { AsyncMutex } <span class="text-primary font-semibold">from</span> <span class="text-secondary">"@codepilot/runtime"</span>;
+
+<span class="text-primary font-semibold">export class</span> <span class="text-on-surface font-bold">TransactionQueue</span> {
+  <span class="text-primary font-semibold">private</span> lock = <span class="text-primary font-semibold">new</span> AsyncMutex();
+  <span class="text-primary font-semibold">private</span> queue: Buffer[] = [];
+
+  <span class="text-primary font-semibold">async</span> push(chunk: Buffer): Promise<<span class="text-secondary">void</span>> {
+    <span class="text-primary font-semibold">await</span> <span class="text-on-surface">this</span>.lock.acquire();
+    <span class="text-primary font-semibold">try</span> {
+      <span class="text-on-surface">this</span>.queue.push(chunk);
+    } <span class="text-primary font-semibold">finally</span> {
+      <span class="text-on-surface">this</span>.lock.release();
+    }
+  }
+}</code></pre>
+</div>
+<!-- Right: AST Tree Output -->
+<div class="flex flex-col bg-surface-container-low/80">
+<div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]">account_tree</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Parsed AST Node Graph (JSON)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded font-mono">depth: 4</span>
+</div>
+<div class="p-space-md font-label-sm text-label-sm overflow-x-auto leading-relaxed flex flex-col gap-1.5 flex-1 bg-surface-container-lowest/30">
+<div class="flex items-center gap-2 text-primary font-medium hover:bg-surface-container-low px-1.5 py-0.5 rounded cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+<span>program [0..284]</span>
+</div>
+<div class="pl-4 flex items-center gap-2 text-on-surface-variant hover:bg-surface-container-low px-1.5 py-0.5 rounded cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-secondary font-mono">import_statement</span> [0..47]
+              </div>
+<div class="pl-4 flex flex-col gap-1">
+<div class="flex items-center gap-2 text-primary font-medium hover:bg-surface-container-low px-1.5 py-0.5 rounded cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+<span class="text-on-surface font-semibold">class_declaration</span> [50..283]
+                </div>
+<div class="pl-6 flex items-center gap-2 text-on-surface-variant">
+<span class="text-outline-variant">•</span>
+<span>name:</span> <span class="text-on-surface font-bold">TransactionQueue</span>
+</div>
+<div class="pl-6 flex items-center gap-2 text-on-surface-variant">
+<span class="text-outline-variant">•</span>
+<span class="text-secondary">class_body</span> [81..283]
+                </div>
+<div class="pl-10 flex flex-col gap-1">
+<div class="flex items-center gap-2 text-on-surface-variant hover:bg-surface-container-low px-1 py-0.5 rounded cursor-pointer">
+<span class="text-outline-variant">•</span>
+<span class="text-primary">field_definition</span> [lock: AsyncMutex]
+                  </div>
+<div class="flex items-center gap-2 text-on-surface-variant hover:bg-surface-container-low px-1 py-0.5 rounded cursor-pointer">
+<span class="text-outline-variant">•</span>
+<span class="text-primary">field_definition</span> [queue: Buffer[]]
+                  </div>
+<div class="flex items-center gap-2 text-on-surface font-medium bg-primary-fixed/50 px-1.5 py-0.5 rounded cursor-pointer">
+<span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+<span class="text-primary">method_definition</span> [push: async (128..279)]
+                  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Article Content Section 3: Step-by-Step Architecture Pipeline -->
+<section class="flex flex-col gap-space-md" id="toc-pipeline">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Deterministic AST Refactoring Pipeline</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          The transformation cycle moves through five strict phases. Invariant checks are enforced at every boundary: if any candidate AST permutation introduces a cyclomatic spike or violates SMT invariants, the swarm immediately halts and triggers rollback.
+        </p>
+<!-- Architectural Pipeline Flow SVG / Bento Grid -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-space-sm items-stretch">
+<!-- Step 1 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center font-label-sm text-label-sm font-bold mb-2">01</div>
+<h4 class="font-headline-sm text-[14px] font-semibold text-on-surface mb-1">Source Ingestion</h4>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Raw files pulled via GitHub API with SHA lock.</p>
+</div>
+<div class="mt-3 flex items-center gap-1 font-label-sm text-[10px] text-secondary font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>SHA-256 Verified</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center font-label-sm text-label-sm font-bold mb-2">02</div>
+<h4 class="font-headline-sm text-[14px] font-semibold text-on-surface mb-1">Tree-Sitter Parsing</h4>
+<p class="font-body-sm text-[11px] text-on-surface-variant">WASM grammar generates concrete CST and semantic AST.</p>
+</div>
+<div class="mt-3 flex items-center gap-1 font-label-sm text-[10px] text-primary font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Zero Hallucination</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center font-label-sm text-label-sm font-bold mb-2">03</div>
+<h4 class="font-headline-sm text-[14px] font-semibold text-on-surface mb-1">Semantic Graph</h4>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Cross-file call graphs and type hierarchies mapped.</p>
+</div>
+<div class="mt-3 flex items-center gap-1 font-label-sm text-[10px] text-secondary font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Hypergraph DB</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded bg-surface-container-high text-primary flex items-center justify-center font-label-sm text-label-sm font-bold mb-2">04</div>
+<h4 class="font-headline-sm text-[14px] font-semibold text-on-surface mb-1">Swarm Consensus</h4>
+<p class="font-body-sm text-[11px] text-on-surface-variant">BFT voting between Architect and Verifier agents.</p>
+</div>
+<div class="mt-3 flex items-center gap-1 font-label-sm text-[10px] text-primary font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Quorum > 66%</span>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold mb-2">05</div>
+<h4 class="font-headline-sm text-[14px] font-semibold text-on-surface mb-1">Verified Rewrite</h4>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Clean AST diff committed to branch with PR summary.</p>
+</div>
+<div class="mt-3 flex items-center gap-1 font-label-sm text-[10px] text-tertiary font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Z3 Proven Valid</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Article Content Section 4: Formal Verification Note -->
+<section class="flex flex-col gap-space-md" id="toc-formal-verification">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Mathematical Correctness with Z3 SMT</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          While unit tests can only validate known edge cases, CodePilot AI injects formal satisfiability assertions into your core computational logic. The theorem prover checks for division-by-zero, buffer bounds overflows, race condition mutex deadlocks, and floating-point precision divergence before committing changes.
+        </p>
+<!-- Green Shield Formal Verification Callout -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex items-start gap-space-md shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest text-tertiary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-[15px] font-semibold text-on-surface">Z3 SMT Invariant Theorem Prover</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-tertiary font-semibold uppercase">Formal Guarantee</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Every refactored function maintains <strong class="text-on-surface">equivalence proofs</strong>. If an AST transform alters the observable input/output contract of any non-deprecated public method, CodePilot rejects the proposed patch at step 4 of consensus.
+            </p>
+</div>
+</div>
+</section>
+<!-- Article Action Footer -->
+<div class="pt-space-md flex flex-wrap items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Was this specification helpful?</span>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[16px] text-tertiary">thumb_up</span> Yes
+          </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[16px] text-error">thumb_down</span> No
+          </button>
+</div>
+<div class="flex items-center gap-space-sm">
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">edit</span> Edit this page on GitHub
+          </a>
+</div>
+</div>
+</article>
+<!-- RIGHT FLOATING 'ON THIS PAGE' TABLE OF CONTENTS (3 cols) -->
+<aside class="xl:col-span-3 sticky top-20 flex flex-col gap-space-lg">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center gap-2 pb-space-sm mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">format_list_bulleted</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface">On this page</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-primary font-medium bg-surface-container-low transition-colors" href="#toc-intro">
+            1. Why LLM Tokenizers Fail
+          </a>
+<a class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" href="#toc-tree-sitter">
+            2. Interactive AST Parsing Engine
+          </a>
+<a class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" href="#toc-pipeline">
+            3. Refactoring Pipeline
+          </a>
+<a class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" href="#toc-formal-verification">
+            4. Formal Z3 SMT Verification
+          </a>
+<a class="px-space-sm py-1.5 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" href="#faq-section">
+            5. Frequently Asked Questions
+          </a>
+</nav>
+</div>
+<!-- Quick Metrics Telemetry Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold block mb-space-sm">AST Engine Benchmarks</span>
+<div class="flex flex-col gap-space-sm">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">Parse Velocity (WASM)</span>
+<span class="text-primary font-mono">1.2ms / 1k LOC</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="w-4/5 h-full bg-primary-container rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">SMT Proof Rate</span>
+<span class="text-tertiary font-mono">99.98%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+<div class="w-[99%] h-full bg-tertiary-container rounded-full"></div>
+</div>
+</div>
+<div class="pt-2 text-on-surface-variant font-label-sm text-[11px] leading-tight">
+            Measured against React 19 and Linux Kernel 6.8 AST corpus.
+          </div>
+</div>
+</div>
+</aside>
+</section>
+<!-- SECTION 4: DEVELOPER FAQ & TROUBLESHOOTING ACCORDION -->
+<section class="mb-space-xl" id="faq-section">
+<div class="flex items-center gap-space-sm mb-space-lg">
+<span class="material-symbols-outlined text-primary text-[22px]">quiz</span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Technical FAQ & Edge-Case Troubleshooting</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- FAQ 1 (Expanded by Default) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all">
+<button class="w-full p-space-lg text-left flex items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" onclick="toggleFaq('faq-1')">
+<div class="flex items-center gap-space-md">
+<span class="w-7 h-7 rounded bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm font-bold">Q1</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">How does CodePilot AI ensure refactoring never breaks production code?</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px] transition-transform duration-200" id="faq-1-icon">expand_less</span>
+</button>
+<div class="px-space-lg pb-space-lg pt-0 flex flex-col gap-space-sm" id="faq-1-content">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            CodePilot AI utilizes a multi-layered verification envelope before any automated Pull Request is synthesized:
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm mt-1">
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary font-bold">1. AST Isomorphism</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tree-Sitter confirms symbol tables, call chains, and export definitions maintain exact structural parity.</p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-tertiary font-bold">2. Z3 SMT Theorem Prover</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Proves mathematical invariants, ensuring arithmetic safety, boundary limits, and zero null-pointer regressions.</p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold">3. Mutation Testing</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automatically injects high-order mutations into unit suites to guarantee test suite coverage adequacy.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- FAQ 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all">
+<button class="w-full p-space-lg text-left flex items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" onclick="toggleFaq('faq-2')">
+<div class="flex items-center gap-space-md">
+<span class="w-7 h-7 rounded bg-surface-container text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold">Q2</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">What exact permissions does the GitHub App require?</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200" id="faq-2-icon">expand_more</span>
+</button>
+<div class="px-space-lg pb-space-lg pt-0 hidden flex-col gap-space-sm" id="faq-2-content">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            CodePilot AI adheres strictly to the principle of least privilege. The GitHub App requires <code class="font-mono text-primary bg-surface-container px-1 py-0.5 rounded">Repository contents: Read & write</code> (to propose branches and atomic pull requests), <code class="font-mono text-primary bg-surface-container px-1 py-0.5 rounded">Pull requests: Read & write</code> (to leave inline AST review explanations), and <code class="font-mono text-primary bg-surface-container px-1 py-0.5 rounded">Workflows: Read-only</code> (to inspect CI status checks). We never request administrative or secret management privileges.
+          </p>
+</div>
+</div>
+<!-- FAQ 3 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all">
+<button class="w-full p-space-lg text-left flex items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" onclick="toggleFaq('faq-3')">
+<div class="flex items-center gap-space-md">
+<span class="w-7 h-7 rounded bg-surface-container text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold">Q3</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">How are multi-tenant AST indexes and code caches isolated?</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200" id="faq-3-icon">expand_more</span>
+</button>
+<div class="px-space-lg pb-space-lg pt-0 hidden flex-col gap-space-sm" id="faq-3-content">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Every repository index is isolated inside an encrypted ephemeral micro-VM container. AST hypergraphs and vector indexes are tagged with cryptographic tenant identifiers (KMS envelope encryption with per-repo customer-managed keys) and completely purged from RAM following swarm consensus execution.
+          </p>
+</div>
+</div>
+<!-- FAQ 4 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all">
+<button class="w-full p-space-lg text-left flex items-center justify-between gap-4 hover:bg-surface-container-low/50 transition-colors" onclick="toggleFaq('faq-4')">
+<div class="flex items-center gap-space-md">
+<span class="w-7 h-7 rounded bg-surface-container text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold">Q4</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Can we run CodePilot AI agents in an air-gapped VPC?</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200" id="faq-4-icon">expand_more</span>
+</button>
+<div class="px-space-lg pb-space-lg pt-0 hidden flex-col gap-space-sm" id="faq-4-content">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Yes. CodePilot Enterprise ships as self-hosted Helm charts deployable to AWS EKS, GCP GKE, or bare-metal Kubernetes clusters with zero egress requirements. Local LLM inferencing weights (Llama 3 70B Code, DeepSeek-Coder, StarCoder2) and on-premise Tree-Sitter daemons can be deployed within your private VPC perimeter.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: RELATED ARTICLES & NEXT STEPS (3 Sleek Cards) -->
+<section class="mb-space-xl">
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">recommend</span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Recommended Next Steps</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Related 1 -->
+<a class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center gap-2 mb-space-sm text-primary">
+<span class="material-symbols-outlined text-[18px]">group_work</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">Topology Spec</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 group-hover:text-primary transition-colors">
+            Configuring Multi-Agent Quorum Protocols
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Fine-tune Byzantine fault tolerance thresholds and agent specialization roles across custom refactoring pipelines.
+          </p>
+</div>
+<div class="mt-space-lg flex items-center text-primary font-label-sm text-label-sm font-medium">
+<span>Read Protocol Guide</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Related 2 -->
+<a class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center gap-2 mb-space-sm text-secondary">
+<span class="material-symbols-outlined text-[18px]">webhook</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">Integrations</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 group-hover:text-primary transition-colors">
+            Setting Up GitHub Enterprise Webhooks
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Establish HMAC-SHA256 signature verification for on-premise GitHub Enterprise Server push and merge events.
+          </p>
+</div>
+<div class="mt-space-lg flex items-center text-secondary font-label-sm text-label-sm font-medium">
+<span>View Webhook Docs</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Related 3 -->
+<a class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all group flex flex-col justify-between" href="#article-view">
+<div>
+<div class="flex items-center gap-2 mb-space-sm text-tertiary">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">Rule Engine</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2 group-hover:text-primary transition-colors">
+            Authoring Custom AST Refactoring Rules
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+            Write custom pattern matching transforms using declarative S-expressions to enforce architectural standards across 500+ microservices.
+          </p>
+</div>
+<div class="mt-space-lg flex items-center text-tertiary font-label-sm text-label-sm font-medium">
+<span>Read Rule Syntax</span>
+<span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- SECTION 6: CONTACT SUPPORT & DEVELOPER RESOURCES FOOTER BANNER -->
+<footer class="w-full rounded-2xl bg-surface-container-lowest p-space-xl shadow-sm relative overflow-hidden">
+<div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-xl">
+<div class="flex flex-col gap-space-xs max-w-xl">
+<div class="inline-flex items-center gap-2 text-primary font-label-sm text-label-sm font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+<span>Enterprise Developer Support</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Need specialized assistance with your codebase?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Our Staff Solutions Architects and compiler engineers can review your repository topology, AST grammar extensions, or air-gapped cluster specifications.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<a class="px-space-lg py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg font-medium flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+<span>Join Discord (14.2k devs)</span>
+</a>
+<a class="px-space-lg py-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg font-medium flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+<span>Open Support Ticket</span>
+</a>
+<button class="px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold hover:bg-primary shadow-sm hover:shadow transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Schedule Architect Review</span>
+</button>
+</div>
+</div>
+</footer>
+</div>
+<!-- Interactive Snippet & FAQ Vanilla JS Logic -->
+<script>
+  // Language Snippets Data
+  const snippets = {
+    ts: {
+      file: 'mutex_controller.ts',
+      code: `<span class="text-primary font-semibold">import</span> { AsyncMutex } <span class="text-primary font-semibold">from</span> <span class="text-secondary">"@codepilot/runtime"</span>;
+
+<span class="text-primary font-semibold">export class</span> <span class="text-on-surface font-bold">TransactionQueue</span> {
+  <span class="text-primary font-semibold">private</span> lock = <span class="text-primary font-semibold">new</span> AsyncMutex();
+  <span class="text-primary font-semibold">private</span> queue: Buffer[] = [];
+
+  <span class="text-primary font-semibold">async</span> push(chunk: Buffer): Promise<<span class="text-secondary">void</span>> {
+    <span class="text-primary font-semibold">await</span> <span class="text-on-surface">this</span>.lock.acquire();
+    <span class="text-primary font-semibold">try</span> {
+      <span class="text-on-surface">this</span>.queue.push(chunk);
+    } <span class="text-primary font-semibold">finally</span> {
+      <span class="text-on-surface">this</span>.lock.release();
+    }
+  }
+}`
+    },
+    rust: {
+      file: 'mutex_controller.rs',
+      code: `<span class="text-primary font-semibold">use</span> tokio::sync::Mutex;
+<span class="text-primary font-semibold">use</span> std::sync::Arc;
+
+<span class="text-primary font-semibold">pub struct</span> <span class="text-on-surface font-bold">TransactionQueue</span> {
+    lock: Arc<Mutex<Vec<u8>>>,
+}
+
+<span class="text-primary font-semibold">impl</span> <span class="text-on-surface font-bold">TransactionQueue</span> {
+    <span class="text-primary font-semibold">pub async fn</span> push(&<span class="text-on-surface">self</span>, chunk: Vec<u8>) {
+        <span class="text-primary font-semibold">let mut</span> queue = <span class="text-on-surface">self</span>.lock.lock().<span class="text-primary font-semibold">await</span>;
+        queue.extend(chunk);
+    }
+}`
+    },
+    python: {
+      file: 'mutex_controller.py',
+      code: `<span class="text-primary font-semibold">import</span> asyncio
+
+<span class="text-primary font-semibold">class</span> <span class="text-on-surface font-bold">TransactionQueue</span>:
+    <span class="text-primary font-semibold">def</span> <span class="text-secondary font-semibold">__init__</span>(self):
+        self._lock = asyncio.Lock()
+        self._queue = []
+
+    <span class="text-primary font-semibold">async def</span> push(self, chunk: bytes) -> <span class="text-secondary">None</span>:
+        <span class="text-primary font-semibold">async with</span> self._lock:
+            self._queue.append(chunk)`
+    },
+    go: {
+      file: 'mutex_controller.go',
+      code: `<span class="text-primary font-semibold">package</span> queue
+
+<span class="text-primary font-semibold">import</span> <span class="text-secondary">"sync"</span>
+
+<span class="text-primary font-semibold">type</span> <span class="text-on-surface font-bold">TransactionQueue</span> <span class="text-primary font-semibold">struct</span> {
+    mu    sync.Mutex
+    items [][]byte
+}
+
+<span class="text-primary font-semibold">func</span> (q *<span class="text-on-surface font-bold">TransactionQueue</span>) Push(chunk []byte) {
+    q.mu.Lock()
+    <span class="text-primary font-semibold">defer</span> q.mu.Unlock()
+    q.items = append(q.items, chunk)
+}`
+    }
+  };
+
+  function switchLang(lang) {
+    const tabs = ['ts', 'rust', 'python', 'go'];
+    tabs.forEach(t => {
+      const el = document.getElementById('tab-' + t);
+      if (t === lang) {
+        el.className = 'px-space-md py-1 rounded-md bg-surface-container-lowest text-primary font-label-sm text-label-sm font-semibold shadow-sm transition-all';
+      } else {
+        el.className = 'px-space-md py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-medium transition-all';
+      }
+    });
+
+    document.getElementById('source-filename').innerText = snippets[lang].file;
+    document.getElementById('code-snippet-body').innerHTML = snippets[lang].code;
+  }
+
+  function copySnippet() {
+    const status = document.getElementById('copy-status');
+    status.innerText = 'Copied!';
+    setTimeout(() => {
+      status.innerText = 'Copy';
+    }, 2000);
+  }
+
+  function setSearch(query) {
+    const input = document.getElementById('docs-search-input');
+    input.value = query;
+    input.focus();
+  }
+
+  function toggleFaq(id) {
+    const content = document.getElementById(id + '-content');
+    const icon = document.getElementById(id + '-icon');
+    const isHidden = content.classList.contains('hidden');
+
+    if (isHidden) {
+      content.classList.remove('hidden');
+      content.classList.add('flex');
+      icon.innerText = 'expand_less';
+      icon.classList.add('text-primary');
+      icon.classList.remove('text-on-surface-variant');
+    } else {
+      content.classList.add('hidden');
+      content.classList.remove('flex');
+      icon.innerText = 'expand_more';
+      icon.classList.remove('text-primary');
+      icon.classList.add('text-on-surface-variant');
+    }
+  }
+
+  // Keyboard shortcut for Cmd+K search focus
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      const input = document.getElementById('docs-search-input');
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+  });
+</script></main></div></body></html>

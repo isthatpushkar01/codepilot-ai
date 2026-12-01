@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "inverse-primary": "#cfbdff", "on-secondary": "#ffffff", "tertiary-container": "#00734e", "on-tertiary": "#ffffff", "primary-container": "#7047d7", "surface-dim": "#cbdbf5", "surface": "#f8f9ff", "inverse-on-surface": "#eaf1ff", "secondary-container": "#5bb8fe", "error": "#ba1a1a", "tertiary": "#00583b", "on-error-container": "#93000a", "primary-fixed-dim": "#cfbdff", "error-container": "#ffdad6", "on-secondary-fixed": "#001d31", "on-secondary-fixed-variant": "#004b73", "tertiary-fixed-dim": "#4edea3", "on-tertiary-fixed": "#002113", "outline": "#7a7485", "primary": "#5729be", "secondary-fixed": "#cce5ff", "surface-container-highest": "#d3e4fe", "tertiary-fixed": "#6ffbbe", "on-primary-fixed": "#21005d", "outline-variant": "#cbc3d6", "on-error": "#ffffff", "on-secondary-container": "#00476e", "surface-tint": "#6a40d0", "on-tertiary-fixed-variant": "#005236", "on-primary": "#ffffff", "surface-bright": "#f8f9ff", "secondary": "#006398", "surface-container": "#e5eeff", "surface-container-high": "#dce9ff", "inverse-surface": "#213145", "on-primary-fixed-variant": "#5120b8", "primary-fixed": "#e8ddff", "surface-container-low": "#eff4ff", "on-surface-variant": "#494454", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "on-surface": "#0b1c30", "secondary-fixed-dim": "#93ccff", "on-tertiary-container": "#6efbbd", "on-primary-container": "#e8ddff", "surface-container-lowest": "#ffffff", "on-background": "#0b1c30" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "margin": "1rem", "space-lg": "1rem", "space-md": "0.75rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "margin-tablet": "1.5rem", "space-xl": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "headline-sm": ["Geist"], "headline-md": ["Geist"], "label-md": ["JetBrains Mono"], "label-sm": ["JetBrains Mono"], "headline-xl-mobile": ["Geist"], "headline-lg": ["Geist"], "label-lg": ["JetBrains Mono"], "body-sm": ["Inter"], "headline-xl": ["Geist"], "body-lg": ["Inter"], "body-md": ["Inter"] }, fontSize: { "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "500" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }] } } } }</script><style>@layer base { .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col"><main class="flex-1 flex flex-col relative w-full bg-surface pt-safe pb-safe"><div class="flex flex-col w-full pb-8">
+<!-- Precision Header Metric Bar -->
+<div class="px-gutter pt-2 pb-3 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">CodePilot</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold px-1 rounded bg-primary-fixed">AI</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">TLS 1.3 MESH</span>
+</div>
+</div>
+</div>
+<!-- State Switcher Micro-Pill -->
+<div class="bg-surface-container-high p-0.5 rounded-lg flex items-center shadow-sm">
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-lowest text-primary font-medium shadow-sm transition-all" id="btn-state-default" onclick="switchState('default')">Default</button>
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" id="btn-state-error" onclick="switchState('error')">Error</button>
+<button class="px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" id="btn-state-loading" onclick="switchState('loading')">Loading</button>
+</div>
+</div>
+<!-- Agent Swarm Status Banner -->
+<div class="px-gutter mb-4">
+<div class="bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between shadow-sm">
+<div class="flex items-center space-x-2 min-w-0">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold truncate tracking-wider uppercase">Mesh Agents Online</span>
+</div>
+<div class="flex items-center space-x-1.5 bg-surface-container-lowest px-2 py-0.5 rounded shadow-sm">
+<span class="font-label-sm text-label-sm text-primary font-semibold">Core v4.2 PRO</span>
+<span class="text-[12px] leading-none">⚡</span>
+</div>
+</div>
+</div>
+<!-- Hero Title & Subtext -->
+<div class="px-gutter mb-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight">Welcome Back, Developer.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Resume deep-context sessions and inspect distributed agent swarms in real time.</p>
+</div>
+<!-- AST Code & Consensus Blueprint Container -->
+<div class="px-gutter mb-5">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Mini Blueprint Header -->
+<div class="bg-surface-container px-3 py-1.5 flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">account_tree</span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">auth_orchestrator.ts</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium">Valid DAG • CC: 12</span>
+</div>
+</div>
+<!-- Code Diagnostic Matrix -->
+<div class="p-3 bg-surface-container-low font-label-sm text-label-sm flex flex-col space-y-2">
+<div class="flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center space-x-1.5">
+<span class="text-secondary font-semibold">AST_PARSER</span>
+<span class="text-on-surface font-mono">::token_dispatch()</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-lowest text-on-surface font-semibold text-[10px]">12ms</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center space-x-1.5">
+<span class="text-primary font-semibold">SYNTHESIZER</span>
+<span class="text-on-surface font-mono">verify_quorum(agents)</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold text-[10px]">4/4 CONSENSUS</span>
+</div>
+<!-- Progress Bar Indicator -->
+<div class="w-full bg-surface-container-high rounded-full h-1 mt-1 overflow-hidden">
+<div class="bg-primary-container h-full w-[88%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Social Auth Actions -->
+<div class="px-gutter space-y-2 mb-4">
+<!-- GitHub -->
+<button class="w-full py-2.5 px-3 bg-surface-container-lowest hover:bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between text-on-surface transition-all active:scale-[0.99]">
+<div class="flex items-center space-x-2.5">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+<span class="font-label-md text-label-md font-semibold">Continue with GitHub</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">⌘G</span>
+</button>
+<!-- Google -->
+<button class="w-full py-2.5 px-3 bg-surface-container-lowest hover:bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between text-on-surface transition-all active:scale-[0.99]">
+<div class="flex items-center space-x-2.5">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z" fill="#34A853"></path>
+<path d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-md text-label-md font-semibold">Continue with Google</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_forward</span>
+</button>
+</div>
+<!-- Blueprint Divider -->
+<div class="px-gutter my-2 flex items-center justify-between space-x-3">
+<div class="flex-1 h-px bg-surface-container-high"></div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Or continue with email</span>
+<div class="flex-1 h-px bg-surface-container-high"></div>
+</div>
+<!-- Form Fields Container -->
+<form class="px-gutter space-y-3 mt-2" id="auth-form" onsubmit="event.preventDefault(); simulateSubmit();">
+<!-- Work Email Input -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-md text-label-md font-medium text-on-surface" for="email">Work Email</label>
+<div class="flex items-center space-x-1 text-tertiary font-label-sm text-label-sm bg-tertiary-fixed px-1.5 py-0.2 rounded font-semibold" id="sso-badge">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>SSO DETECTED</span>
+</div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest font-body-md text-body-md text-on-surface px-3 py-2 rounded-lg shadow-sm focus:outline-none focus:bg-surface-container-low transition-all pl-9" id="email" placeholder="name@company.com" type="email" value="alex.morgan@acme.corp"/>
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-[18px] text-on-surface-variant">mail</span>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-tertiary">check_circle</span>
+</div>
+</div>
+<!-- Password Input Field -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-label-md text-label-md font-medium text-on-surface" for="password">Master Key / Password</label>
+<div class="flex items-center space-x-1 text-on-surface-variant font-label-sm text-label-sm">
+<span>Entropy:</span>
+<span class="font-mono text-tertiary font-semibold">256b Max</span>
+</div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest font-body-md text-body-md text-on-surface px-3 py-2 rounded-lg shadow-sm focus:outline-none focus:bg-surface-container-low transition-all pl-9 pr-10 font-mono" id="password" placeholder="Enter secret key..." type="password" value="••••••••••••••••"/>
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-[18px] text-on-surface-variant">vpn_key</span>
+<button class="absolute right-2.5 top-2.5 text-on-surface-variant hover:text-on-surface" onclick="togglePassVisibility()" type="button">
+<span class="material-symbols-outlined text-[18px]" id="pass-icon">visibility</span>
+</button>
+</div>
+<!-- Password Strength Entropy Meter -->
+<div class="grid grid-cols-4 gap-1.5 mt-2">
+<div class="h-1 rounded-full bg-tertiary"></div>
+<div class="h-1 rounded-full bg-tertiary"></div>
+<div class="h-1 rounded-full bg-tertiary"></div>
+<div class="h-1 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<!-- State Error Diagnostic Banner (Toggled by error state) -->
+<div class="hidden bg-error-container text-on-error-container p-2.5 rounded-lg flex items-start space-x-2" id="error-banner">
+<span class="material-symbols-outlined text-[18px] text-error mt-0.5">error</span>
+<div class="flex-1 min-w-0">
+<div class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-error">Handshake Exception [ERR_AUTH_REJECTED]</div>
+<div class="font-body-sm text-body-sm mt-0.5">Active session expired on agent cluster node 0x9AF. Please re-authenticate.</div>
+</div>
+</div>
+<!-- Checkbox & Forgot Password -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center space-x-2 cursor-pointer">
+<div class="w-4 h-4 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Remember this machine</span>
+</label>
+<a class="font-label-sm text-label-sm text-primary hover:underline font-semibold" href="javascript:void(0)">Forgot key?</a>
+</div>
+<!-- Primary CTA: Electric Violet Sign In Button -->
+<button class="w-full mt-2 py-3 px-4 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-md flex items-center justify-center space-x-2 hover:opacity-95 active:scale-[0.99] transition-all" id="submit-button" type="submit">
+<span class="flex items-center space-x-2" id="button-label">
+<span>Sign In to CodePilot</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</span>
+<span class="hidden flex items-center space-x-2" id="button-spinner">
+<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
+<span>Negotiating Quorum...</span>
+</span>
+</button>
+</form>
+<!-- Enterprise SSO / Corporate Options -->
+<div class="px-gutter mt-4 flex flex-col space-y-2">
+<button class="w-full py-2 px-3 bg-surface-container-high hover:bg-surface-container rounded-lg text-on-surface flex items-center justify-center space-x-2 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[16px] text-secondary">domain</span>
+<span class="font-label-sm text-label-sm font-semibold">Sign in with Enterprise SAML / Okta SSO ↗</span>
+</button>
+<!-- Workspace Trial Callout -->
+<div class="bg-surface-container-lowest p-3 rounded-lg flex items-center justify-between shadow-sm">
+<div class="min-w-0 pr-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Don't have an enterprise account?</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Request trial workspace →</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center flex-shrink-0 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[16px]">code_blocks</span>
+</div>
+</div>
+</div>
+<!-- Security Architectural Footer -->
+<div class="px-gutter mt-6 pt-3 flex flex-col items-center space-y-2">
+<div class="flex items-center space-x-2 flex-wrap justify-center gap-y-1">
+<div class="flex items-center space-x-1 px-2 py-0.5 rounded bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant font-mono">
+<span class="material-symbols-outlined text-[13px] text-tertiary">lock</span>
+<span>ENCLAVE ISOLATION ACTIVE</span>
+</div>
+<div class="flex items-center space-x-1 px-2 py-0.5 rounded bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant font-mono">
+<span class="material-symbols-outlined text-[13px] text-primary">security</span>
+<span>E2E VERIFIED</span>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono tracking-wider">
+      CLUSTER: US-EAST-1 • NODE ID: CP-MESH-9042
+    </div>
+</div>
+</div>
+<script>
+  function switchState(state) {
+    const defaultBtn = document.getElementById('btn-state-default');
+    const errorBtn = document.getElementById('btn-state-error');
+    const loadingBtn = document.getElementById('btn-state-loading');
+    const errorBanner = document.getElementById('error-banner');
+    const buttonLabel = document.getElementById('button-label');
+    const buttonSpinner = document.getElementById('button-spinner');
+    const submitBtn = document.getElementById('submit-button');
+
+    // Reset Pill Styling
+    [defaultBtn, errorBtn, loadingBtn].forEach(b => {
+      b.className = 'px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all';
+    });
+
+    if (state === 'default') {
+      defaultBtn.className = 'px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-lowest text-primary font-medium shadow-sm transition-all';
+      errorBanner.classList.add('hidden');
+      buttonLabel.classList.remove('hidden');
+      buttonSpinner.classList.add('hidden');
+      submitBtn.removeAttribute('disabled');
+    } else if (state === 'error') {
+      errorBtn.className = 'px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-lowest text-error font-medium shadow-sm transition-all';
+      errorBanner.classList.remove('hidden');
+      buttonLabel.classList.remove('hidden');
+      buttonSpinner.classList.add('hidden');
+      submitBtn.removeAttribute('disabled');
+    } else if (state === 'loading') {
+      loadingBtn.className = 'px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-lowest text-secondary font-medium shadow-sm transition-all';
+      errorBanner.classList.add('hidden');
+      buttonLabel.classList.add('hidden');
+      buttonSpinner.classList.remove('hidden');
+      submitBtn.setAttribute('disabled', 'true');
+    }
+  }
+
+  function togglePassVisibility() {
+    const passInput = document.getElementById('password');
+    const passIcon = document.getElementById('pass-icon');
+    if (passInput.type === 'password') {
+      passInput.type = 'text';
+      passIcon.textContent = 'visibility_off';
+    } else {
+      passInput.type = 'password';
+      passIcon.textContent = 'visibility';
+    }
+  }
+
+  function simulateSubmit() {
+    switchState('loading');
+    setTimeout(() => {
+      switchState('default');
+    }, 1800);
+  }
+</script></main></body></html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary":"#4bd7f6","on-primary":"#390094","primary-fixed-dim":"#cebdff","on-secondary-fixed-variant":"#004e5c","on-error":"#690005","on-tertiary-fixed":"#002113","inverse-primary":"#6a36e2","on-background":"#e1e1f0","secondary-fixed":"#acedff","on-primary-container":"#310082","on-error-container":"#ffdad6","on-secondary-fixed":"#001f26","primary-fixed":"#e8ddff","secondary-fixed-dim":"#4bd7f6","error":"#ffb4ab","surface-container-highest":"#32343f","tertiary-fixed-dim":"#4edea3","primary-container":"#9c7aff","surface-container-low":"#191b25","on-secondary-container":"#00404c","surface-tint":"#cebdff","tertiary":"#4edea3","error-container":"#93000a","surface-container":"#1d1f2a","outline":"#948ea1","on-surface":"#e1e1f0","primary":"#cebdff","on-tertiary":"#003824","surface-variant":"#32343f","inverse-surface":"#e1e1f0","surface":"#11131d","secondary-container":"#00b3d1","tertiary-container":"#00a572","on-primary-fixed":"#21005e","background":"#11131d","on-tertiary-fixed-variant":"#005236","on-tertiary-container":"#00311f","on-primary-fixed-variant":"#5207cb","on-secondary":"#003640","tertiary-fixed":"#6ffbbe","surface-dim":"#11131d","surface-container-lowest":"#0c0e17","surface-container-high":"#282934","on-surface-variant":"#cbc3d8","outline-variant":"#494455","surface-bright":"#373944","inverse-on-surface":"#2e303b"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1rem","space-md":"0.75rem","gutter":"1rem","space-xs":"0.25rem","gutter-expanded":"1.5rem","space-sm":"0.5rem","space-2xl":"2rem","space-xl":"1.5rem","gutter-compact":"0.5rem","margin-wide":"2rem","space-3xl":"3rem","margin-mobile":"1rem","space-2xs":"0.125rem","margin":"1.5rem"},fontFamily:{"label-md":["JetBrains Mono"],"body-md":["Inter"],"headline-sm":["Geist"],"body-sm":["Inter"],"code-lg":["JetBrains Mono"],"headline-md":["Geist"],"headline-xl-mobile":["Geist"],"body-lg":["Inter"],"headline-xl":["Geist"],"label-xs":["JetBrains Mono"],"code-sm":["JetBrains Mono"],"headline-lg":["Geist"],"display-lg":["Geist"],"display-lg-mobile":["Geist"]},fontSize:{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"code-lg":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"500"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.025em","fontWeight":"600"}],"label-xs":["10px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"code-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.03em","fontWeight":"600"}],"display-lg-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest z-40 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="px-space-lg pt-space-lg pb-space-md flex flex-col gap-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">CodePilot</span><span class="font-label-xs text-label-xs text-primary">v4.2 PRO</span></div></div><div class="px-space-xs py-space-2xs rounded-full bg-surface-container-high flex items-center gap-space-2xs"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-xs text-label-xs text-on-surface-variant">Mesh</span></div></div><div class="mt-space-xs px-space-sm py-space-xs rounded bg-surface-container flex items-center justify-between text-on-surface-variant"><span class="font-label-xs text-label-xs flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[14px] text-tertiary">sensors</span>Autonomous Core</span><span class="font-label-xs text-label-xs text-tertiary">SYNCED</span></div></div><nav class="flex flex-col gap-space-2xs px-space-sm mt-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="overview" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm text-body-sm">Overview</span></a><a aria-current="page" class="flex items-center justify-between px-space-md py-space-xs rounded-lg transition-all duration-150 bg-primary-container text-on-primary-container font-semibold" data-path="repositories" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-[18px]">folder_code</span><span class="font-body-sm text-body-sm">Repositories</span></div><span class="font-label-xs text-label-xs px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">24</span></a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="ast-explorer" href="#"><span class="material-symbols-outlined text-[18px]">account_tree</span><span class="font-body-sm text-body-sm">AST Explorer</span></a><a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="multi-agent-center" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-[18px]">neurology</span><span class="font-body-sm text-body-sm">Multi-Agent Center</span></div><span class="w-2 h-2 rounded-full bg-secondary"></span></a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="refactoring-studio" href="#"><span class="material-symbols-outlined text-[18px]">auto_fix_high</span><span class="font-body-sm text-body-sm">Refactoring Studio</span></a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="code-quality" href="#"><span class="material-symbols-outlined text-[18px]">verified</span><span class="font-body-sm text-body-sm">Code Quality</span></a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="testing-center" href="#"><span class="material-symbols-outlined text-[18px]">checklist</span><span class="font-body-sm text-body-sm">Testing Center</span></a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="reports" href="#"><span class="material-symbols-outlined text-[18px]">insights</span><span class="font-body-sm text-body-sm">Reports</span></a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="history" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-sm text-body-sm">History</span></a><a class="flex items-center gap-space-md px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm text-body-sm">Settings</span></a></nav></div><div class="p-space-md flex flex-col gap-space-md bg-surface-container-lowest/80"><div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs"><span class="flex items-center gap-space-2xs"><span class="material-symbols-outlined text-[14px]">storage</span>AST Quota</span><span class="text-on-surface font-semibold">71%</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[71%]"></div></div><div class="flex justify-between font-label-xs text-label-xs text-outline"><span class="font-code-sm text-code-sm">14.2 / 20 GB</span><span>Tier 1 Pro</span></div></div><div class="flex flex-col gap-space-2xs"><a class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#"><span class="flex items-center gap-space-sm font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">menu_book</span>Docs &amp; API Spec</span><span class="material-symbols-outlined text-[14px]">arrow_outward</span></a><button class="flex items-center justify-between px-space-sm py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors w-full text-left" type="button"><span class="flex items-center gap-space-sm font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">keyboard_double_arrow_left</span>Minimize Rail</span><span class="font-label-xs text-label-xs bg-surface-container-high px-space-xs py-space-2xs rounded">⌘B</span></button></div></div></aside><div class="pl-64 flex flex-col min-h-screen"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-30 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="flex items-center w-full px-space-md py-space-xs rounded-lg bg-surface-container text-on-surface-variant gap-space-sm focus-within:ring-1 focus-within:ring-primary focus-within:text-on-surface"><span class="material-symbols-outlined text-[18px]">search</span><input class="bg-transparent w-full text-on-surface placeholder:text-outline focus:outline-none font-body-sm text-body-sm" placeholder="Search repositories, branches, AST nodes..." type="text"><kbd class="font-label-xs text-label-xs bg-surface-container-high px-space-xs py-space-2xs rounded text-outline">⌘K</kbd></div></div><div class="flex items-center gap-space-lg"><div class="hidden lg:flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-surface-container"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-xs text-label-xs text-on-surface font-medium">4 Agents Online</span><span class="font-label-xs text-label-xs px-space-xs rounded bg-surface-container-highest text-tertiary">0.02s AST</span></div><div class="flex items-center gap-space-sm"><button class="p-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><button class="p-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button></div><div class="h-6 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-md cursor-pointer"><div class="flex flex-col text-right hidden sm:flex"><span class="font-body-sm text-body-sm text-on-surface font-medium leading-none">Alex Morgan</span><span class="font-label-xs text-label-xs text-outline leading-none mt-space-2xs">Principal Architect · Acme Corp</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 bg-surface flex-1 w-full px-space-xl"><div class="flex flex-col w-full pb-space-3xl space-y-space-xl">
+<!-- TOP BREADCRUMB & CONTEXTUAL HUD STRIP -->
+<section class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-xs text-label-xs tracking-wider uppercase">
+<span class="hover:text-on-surface transition-colors cursor-pointer">Workspaces</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Acme Core Mesh</span>
+<span class="text-outline">/</span>
+<span class="text-primary font-semibold">Repositories</span>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Repository Management</h1>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container-high text-tertiary font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>42 Connected Repositories • 38 Synchronized</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="h-9 px-space-md rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" id="btn-quick-sync" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">sync</span>
+<span>Sync All Webhooks</span>
+</button>
+<button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-primary transition-all duration-150 shadow-md flex items-center gap-space-xs" id="open-add-repo-cta" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Repository</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SEARCH & GRANULAR FILTER TOOLBAR -->
+<section class="p-space-sm rounded-xl bg-surface-container-low shadow-sm flex flex-col md:flex-row gap-space-sm items-center justify-between">
+<div class="flex items-center gap-space-sm w-full md:w-auto flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm pl-9 pr-14 py-space-xs rounded-lg focus:outline-none focus:ring-1 focus:ring-primary" id="repo-search-input" placeholder="Filter by repo, language, tag... (⌘F)" type="text">
+<kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 font-label-xs text-label-xs bg-surface-container px-space-xs py-space-2xs rounded text-outline">⌘F</kbd>
+</div>
+<!-- Branch selector -->
+<div class="relative">
+<select class="bg-surface-container-lowest text-on-surface font-label-xs text-label-xs py-space-xs pl-space-sm pr-7 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary">
+<option>Branch: All</option>
+<option>main</option>
+<option>develop</option>
+<option>release/v3</option>
+</select>
+<span class="material-symbols-outlined absolute right-1.5 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Language Filter Pills -->
+<div class="flex items-center gap-space-2xs w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+<button class="lang-filter-btn px-space-sm py-space-2xs rounded font-label-xs text-label-xs bg-primary-container text-on-primary-container font-semibold transition-colors" data-lang="all">All</button>
+<button class="lang-filter-btn px-space-sm py-space-2xs rounded font-label-xs text-label-xs bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" data-lang="typescript">TypeScript</button>
+<button class="lang-filter-btn px-space-sm py-space-2xs rounded font-label-xs text-label-xs bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" data-lang="rust">Rust</button>
+<button class="lang-filter-btn px-space-sm py-space-2xs rounded font-label-xs text-label-xs bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" data-lang="python">Python</button>
+<button class="lang-filter-btn px-space-sm py-space-2xs rounded font-label-xs text-label-xs bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" data-lang="go">Go</button>
+</div>
+</section>
+<!-- METRIC OVERVIEW STRIP (4 Instrument Cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Total Connected -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Total Connected</span>
+<span class="material-symbols-outlined text-[20px] text-primary">folder_managed</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-sm">
+<span class="font-display-lg text-display-lg font-semibold text-on-surface tracking-tight">42</span>
+<span class="font-label-xs text-label-xs text-tertiary font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+3 this mo
+        </span>
+</div>
+<div class="mt-space-xs font-label-xs text-label-xs text-on-surface-variant flex items-center justify-between">
+<span>38 Active</span>
+<span class="text-outline">4 Archived</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary/20 group-hover:bg-primary transition-colors"></div>
+</div>
+<!-- Active Pipelines -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Active Pipelines</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">memory</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl font-semibold text-on-surface tracking-tight">18 Swarms</span>
+</div>
+<div class="mt-space-xs flex items-center justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span class="text-secondary flex items-center gap-space-2xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span> Real-time AST parsing
+        </span>
+<span class="text-outline">14.8k ops/s</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary/20 group-hover:bg-secondary transition-colors"></div>
+</div>
+<!-- Recently Analyzed -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Recently Analyzed</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">pace</span>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl font-semibold text-on-surface tracking-tight">12m ago</span>
+</div>
+<div class="mt-space-xs font-code-sm text-code-sm text-outline truncate" title="acme-corp/distributed-kv-mesh">
+        acme-corp/distributed-kv-mesh
+      </div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-tertiary/20 group-hover:bg-tertiary transition-colors"></div>
+</div>
+<!-- Monitored Languages -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Monitored Languages</span>
+<span class="font-label-xs text-label-xs text-primary font-medium">6 Runtimes</span>
+</div>
+<!-- Stacked Distribution Bar -->
+<div class="mt-space-md w-full h-2 rounded-full overflow-hidden flex bg-surface-container-highest">
+<div class="bg-primary h-full w-[54%]" title="TypeScript 54%"></div>
+<div class="bg-secondary h-full w-[22%]" title="Rust 22%"></div>
+<div class="bg-tertiary h-full w-[14%]" title="Python 14%"></div>
+<div class="bg-tertiary-fixed-dim h-full w-[7%]" title="Go 7%"></div>
+<div class="bg-outline h-full w-[3%]" title="Others 3%"></div>
+</div>
+<div class="mt-space-xs flex items-center justify-between font-label-xs text-label-xs text-outline">
+<span class="text-on-surface">TS 54%</span>
+<span>Rust 22%</span>
+<span>Py 14%</span>
+<span>Go 7%</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary/20 group-hover:bg-primary transition-colors"></div>
+</div>
+</section>
+<!-- 'ADD REPOSITORY' MODULAR SECTION (Two High-Impact Selection Cards) -->
+<section class="flex flex-col gap-space-md" id="onboarding-module">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">add_circle</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Connect or Ingest Codebase</h2>
+</div>
+<span class="font-label-xs text-label-xs text-outline">Instant Swarm Synthesis • Non-Destructive Ingestion</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Card A: Connect GitHub Repository -->
+<div class="p-space-xl rounded-xl bg-surface-container-low shadow-md relative flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface">
+<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Connect GitHub Repository</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct Webhook &amp; GitHub App synchronization with granular branch isolation.</p>
+</div>
+</div>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container font-label-xs text-label-xs text-primary font-medium">OAuth App</span>
+</div>
+<div class="space-y-space-sm pt-space-xs">
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">GitHub Repository URL</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[16px]">link</span>
+<input class="w-full bg-surface-container text-on-surface font-code-sm text-code-sm pl-9 pr-3 py-space-xs rounded-lg focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="https://github.com/acme-corp/distributed-kv-mesh">
+</div>
+</div>
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Default Branch &amp; Tracking Scope</label>
+<select class="w-full bg-surface-container text-on-surface font-code-sm text-code-sm px-space-sm py-space-xs rounded-lg focus:outline-none focus:ring-1 focus:ring-primary">
+<option selected="" value="main">main (Default • Protected Production Tree)</option>
+<option value="develop">develop (Active Swarm Ingestion)</option>
+<option value="release/v3">release/v3 (Release Candidate)</option>
+</select>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-start gap-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-tertiary mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm text-outline">
+<span class="text-on-surface font-medium">Zero-Trust Isolation:</span> Read-only AST &amp; code tree inspection. CodePilot signs cryptographic audit receipts for every ingested commit.
+              </p>
+</div>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-tertiary flex items-center gap-space-2xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Webhook ready
+          </span>
+<button class="h-9 px-space-lg rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-primary transition-all duration-150 flex items-center gap-space-xs" type="button">
+<span>Connect &amp; Initialize Swarm</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card B: Upload ZIP Repository -->
+<div class="p-space-xl rounded-xl bg-surface-container-low shadow-md relative flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">folder_zip</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Upload ZIP Repository</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Analyze air-gapped codebases or local bundles without git credentials.</p>
+</div>
+</div>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container font-label-xs text-label-xs text-secondary font-medium">Air-Gap Local</span>
+</div>
+<!-- Drag and drop zone -->
+<div class="p-space-lg rounded-xl bg-surface-container/60 hover:bg-surface-container transition-all cursor-pointer flex flex-col items-center justify-center text-center group">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-space-xs font-medium">Drop your .zip, .tar.gz bundle here</p>
+<p class="font-body-sm text-body-sm text-outline mt-space-2xs">or <span class="text-primary hover:underline font-medium">Browse Files</span> (Max 500 MB AST boundary)</p>
+<div class="flex gap-space-xs mt-space-sm">
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-xs text-label-xs">.zip</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-xs text-label-xs">.tar.gz</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-xs text-label-xs">.tgz</span>
+</div>
+</div>
+<!-- Active Upload Simulator Strip -->
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between font-label-xs text-label-xs">
+<span class="font-code-sm text-code-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px] text-secondary">inventory_2</span>
+                compiler-core-v2.zip <span class="text-outline">(148.2 MB)</span>
+</span>
+<span class="text-secondary font-semibold">78% • 12s left</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[78%] transition-all duration-300"></div>
+</div>
+<div class="flex justify-between font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-space-2xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Ingesting manifest: Parsing AST nodes (18,402 / 24,190)...
+              </span>
+<span>Chunk 4/5</span>
+</div>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-end">
+<button class="h-9 px-space-lg rounded-lg bg-surface-container text-on-surface font-headline-sm text-headline-sm font-medium hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+<span>Awaiting Upload Completion</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW SWITCHER & INTERACTIVE STATES BAR -->
+<section class="flex flex-col sm:flex-row items-center justify-between gap-space-md border-b-0">
+<div class="flex items-center gap-space-xs p-space-2xs rounded-lg bg-surface-container-low w-full sm:w-auto">
+<button class="view-tab-btn px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold transition-all" id="tab-grid">
+        Repository Grid (12)
+      </button>
+<button class="view-tab-btn px-space-md py-space-xs rounded-lg text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-all" id="tab-explorer">
+        File Tree &amp; AST Inspector
+      </button>
+<button class="view-tab-btn px-space-md py-space-xs rounded-lg text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-all" id="tab-empty">
+        Empty State Preview
+      </button>
+</div>
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline w-full sm:w-auto justify-end">
+<span>Sort by:</span>
+<select class="bg-surface-container-low text-on-surface py-space-2xs px-space-sm rounded focus:outline-none">
+<option>Last Analyzed</option>
+<option>AST Grade (High to Low)</option>
+<option>Open Smells</option>
+<option>Alphabetical</option>
+</select>
+</div>
+</section>
+<!-- REPOSITORY CARDS GRID VIEW CONTAINER -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-space-lg" id="view-repo-grid">
+<!-- CARD 1: distributed-kv-mesh (Rust) -->
+<div class="repo-card p-space-lg rounded-xl bg-surface-container-low hover:bg-surface-container transition-all shadow-md relative flex flex-col justify-between" data-repo-lang="rust">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<a class="font-headline-sm text-headline-sm text-on-surface font-semibold hover:text-primary transition-colors" href="#">acme-corp/distributed-kv-mesh</a>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-highest font-label-xs text-label-xs text-outline">Public</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs">High-throughput raft-replicated storage engine with lock-free memory indexing.</p>
+</div>
+</div>
+<!-- Grade Pill -->
+<div class="flex flex-col items-end">
+<span class="px-space-sm py-space-2xs rounded-lg bg-tertiary-container text-on-tertiary-container font-label-xs text-label-xs font-semibold">
+              94 / 100 • Grade A
+            </span>
+<span class="font-label-xs text-label-xs text-outline mt-1">0 Critical</span>
+</div>
+</div>
+<!-- Technical Metadata Strip -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs">
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Runtime</span>
+<span class="font-label-xs text-label-xs text-secondary font-medium mt-space-2xs flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Rust 1.78
+            </span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Default Branch</span>
+<span class="font-code-sm text-code-sm text-on-surface mt-space-2xs truncate">main</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">AST Nodes</span>
+<span class="font-label-xs text-label-xs text-on-surface font-medium mt-space-2xs">4,210 nodes</span>
+</div>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 12m ago
+          </span>
+<span>•</span>
+<span>Commit 4f29a0</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-sm rounded bg-surface-container text-on-surface font-label-xs text-label-xs hover:bg-surface-container-high transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary">account_tree</span>
+<span>Inspect AST</span>
+</button>
+<button class="h-8 px-space-sm rounded bg-primary-container text-on-primary-container font-label-xs text-label-xs font-semibold hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>Run Swarm</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 2: payments-orchestrator (TypeScript) -->
+<div class="repo-card p-space-lg rounded-xl bg-surface-container-low hover:bg-surface-container transition-all shadow-md relative flex flex-col justify-between" data-repo-lang="typescript">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<a class="font-headline-sm text-headline-sm text-on-surface font-semibold hover:text-primary transition-colors" href="#">acme-corp/payments-orchestrator</a>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-highest font-label-xs text-label-xs text-outline">Internal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs">PCI-compliant transactional gateway router with automated circuit breaking.</p>
+</div>
+</div>
+<!-- Grade Pill -->
+<div class="flex flex-col items-end">
+<span class="px-space-sm py-space-2xs rounded-lg bg-surface-container-highest text-secondary font-label-xs text-label-xs font-semibold">
+              88 / 100 • Grade B+
+            </span>
+<span class="font-label-xs text-label-xs text-error mt-1">3 High Smells</span>
+</div>
+</div>
+<!-- Technical Metadata Strip -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs">
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Runtime</span>
+<span class="font-label-xs text-label-xs text-primary font-medium mt-space-2xs flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span> TS 5.4
+            </span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Default Branch</span>
+<span class="font-code-sm text-code-sm text-on-surface mt-space-2xs truncate">release/v3.2</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">AST Nodes</span>
+<span class="font-label-xs text-label-xs text-on-surface font-medium mt-space-2xs">9,840 nodes</span>
+</div>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 1h ago
+          </span>
+<span>•</span>
+<span class="text-error font-medium">3 Smells Flagged</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-sm rounded bg-surface-container text-on-surface font-label-xs text-label-xs hover:bg-surface-container-high transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Refactor</span>
+</button>
+<button class="h-8 px-space-sm rounded bg-error-container text-on-error-container font-label-xs text-label-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">auto_fix_high</span>
+<span>Fix Smells</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 3: agent-consensus-engine (Go) -->
+<div class="repo-card p-space-lg rounded-xl bg-surface-container-low hover:bg-surface-container transition-all shadow-md relative flex flex-col justify-between" data-repo-lang="go">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">neurology</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<a class="font-headline-sm text-headline-sm text-on-surface font-semibold hover:text-primary transition-colors" href="#">acme-corp/agent-consensus-engine</a>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-highest font-label-xs text-label-xs text-outline">Mesh Core</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs">Decentralized agent handoff protocols with Byzantine fault tolerance verification.</p>
+</div>
+</div>
+<!-- Grade Pill -->
+<div class="flex flex-col items-end">
+<span class="px-space-sm py-space-2xs rounded-lg bg-tertiary-container text-on-tertiary-container font-label-xs text-label-xs font-semibold">
+              96 / 100 • Grade A+
+            </span>
+<span class="font-label-xs text-label-xs text-tertiary mt-1">100% Tests Pass</span>
+</div>
+</div>
+<!-- Technical Metadata Strip -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs">
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Runtime</span>
+<span class="font-label-xs text-label-xs text-tertiary font-medium mt-space-2xs flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Go 1.22
+            </span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Default Branch</span>
+<span class="font-code-sm text-code-sm text-on-surface mt-space-2xs truncate">feat/p2p-sync</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">AST Nodes</span>
+<span class="font-label-xs text-label-xs text-on-surface font-medium mt-space-2xs">6,120 nodes</span>
+</div>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 3h ago
+          </span>
+<span>•</span>
+<span>Verified Pure AST</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-sm rounded bg-surface-container text-on-surface font-label-xs text-label-xs hover:bg-surface-container-high transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">view_timeline</span>
+<span>Trace</span>
+</button>
+<button class="h-8 px-space-sm rounded bg-primary-container text-on-primary-container font-label-xs text-label-xs font-semibold hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+<span>Simulate</span>
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 4: compiler-ast-runtime (TypeScript) -->
+<div class="repo-card p-space-lg rounded-xl bg-surface-container-low hover:bg-surface-container transition-all shadow-md relative flex flex-col justify-between" data-repo-lang="typescript">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<a class="font-headline-sm text-headline-sm text-on-surface font-semibold hover:text-primary transition-colors" href="#">acme-corp/compiler-ast-runtime</a>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-highest font-label-xs text-label-xs text-outline">Framework</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs">Polyglot Abstract Syntax Tree generator and graph node transformer runtime.</p>
+</div>
+</div>
+<!-- Grade Pill -->
+<div class="flex flex-col items-end">
+<span class="px-space-sm py-space-2xs rounded-lg bg-tertiary-container text-on-tertiary-container font-label-xs text-label-xs font-semibold">
+              92 / 100 • Grade A
+            </span>
+<span class="font-label-xs text-label-xs text-secondary mt-1">PR #142 Ready</span>
+</div>
+</div>
+<!-- Technical Metadata Strip -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs">
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Runtime</span>
+<span class="font-label-xs text-label-xs text-primary font-medium mt-space-2xs flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span> TS 5.4
+            </span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Default Branch</span>
+<span class="font-code-sm text-code-sm text-on-surface mt-space-2xs truncate">main</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">AST Nodes</span>
+<span class="font-label-xs text-label-xs text-on-surface font-medium mt-space-2xs">12,450 nodes</span>
+</div>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs text-outline">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">history</span> Yesterday
+          </span>
+<span>•</span>
+<span class="text-tertiary">Refactor PR #142</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-sm rounded bg-surface-container text-on-surface font-label-xs text-label-xs hover:bg-surface-container-high transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">merge</span>
+<span>Review PR</span>
+</button>
+<button class="h-8 px-space-sm rounded bg-primary-container text-on-primary-container font-label-xs text-label-xs font-semibold hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+<span>Synthesize</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE FILE TREE & AST EXPLORER SPLIT PANEL (Embedded) -->
+<section class="hidden flex flex-col gap-space-sm" id="view-explorer-panel">
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-xl">
+<div class="flex items-center justify-between pb-space-sm border-b-0">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[22px] text-primary">source</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Repository Explorer &amp; AST File Tree</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant ml-space-sm">acme-corp/distributed-kv-mesh @ main</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-xs text-label-xs text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> In-Sync
+          </span>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant" id="close-explorer-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md mt-space-sm">
+<!-- LEFT: File Tree Hierarchy (5 cols) -->
+<div class="lg:col-span-5 p-space-md rounded-lg bg-surface-container-lowest font-code-sm text-code-sm text-on-surface">
+<div class="flex items-center justify-between pb-space-xs text-outline font-label-xs text-label-xs uppercase">
+<span>Project Hierarchy</span>
+<span>File Size / Date</span>
+</div>
+<div class="space-y-space-2xs mt-space-xs font-code-sm">
+<!-- src/ -->
+<div class="file-tree-node flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container cursor-pointer text-on-surface">
+<span class="flex items-center gap-space-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">folder_open</span> src/
+              </span>
+<span class="text-outline font-label-xs text-label-xs">14 items</span>
+</div>
+<!-- src/core/ -->
+<div class="file-tree-node flex items-center justify-between py-1 px-2 pl-6 rounded hover:bg-surface-container cursor-pointer text-on-surface">
+<span class="flex items-center gap-space-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">folder_open</span> core/
+              </span>
+<span class="text-outline font-label-xs text-label-xs">8 items</span>
+</div>
+<!-- src/core/parser.ts -->
+<div class="file-tree-node flex items-center justify-between py-1 px-2 pl-10 rounded bg-surface-container hover:bg-surface-container-high cursor-pointer text-primary">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">description</span> parser.ts
+              </span>
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs">
+<span class="text-outline">24.2 KB</span>
+<span class="text-tertiary">2h ago</span>
+</div>
+</div>
+<!-- src/core/tokenizer.rs -->
+<div class="file-tree-node flex items-center justify-between py-1 px-2 pl-10 rounded hover:bg-surface-container cursor-pointer text-on-surface-variant">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">description</span> tokenizer.rs
+              </span>
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs">
+<span class="text-outline">48.6 KB</span>
+<span class="text-outline">Yesterday</span>
+</div>
+</div>
+<!-- src/core/ast/ -->
+<div class="file-tree-node flex items-center justify-between py-1 px-2 pl-6 rounded hover:bg-surface-container cursor-pointer text-on-surface">
+<span class="flex items-center gap-space-xs text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">folder</span> ast/
+              </span>
+<span class="text-outline font-label-xs text-label-xs">6 items</span>
+</div>
+<!-- types.d.ts -->
+<div class="file-tree-node flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container cursor-pointer text-on-surface-variant">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">code</span> types.d.ts
+              </span>
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs">
+<span class="text-outline">12.1 KB</span>
+<span class="text-outline">3d ago</span>
+</div>
+</div>
+<!-- Cargo.toml -->
+<div class="file-tree-node flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container cursor-pointer text-on-surface-variant">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">settings</span> Cargo.toml
+              </span>
+<div class="flex items-center gap-space-sm font-label-xs text-label-xs">
+<span class="text-outline">3.4 KB</span>
+<span class="text-outline">May 14</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT: Detailed Node Inspector (7 cols) -->
+<div class="lg:col-span-7 p-space-md rounded-lg bg-surface-container-lowest flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Repository Details</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold mt-space-2xs">acme-corp/distributed-kv-mesh</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Owner: Acme Architectural Core • Mesh Swarm Node #4</span>
+</div>
+<span class="px-space-sm py-space-xs rounded bg-surface-container-high font-label-xs text-label-xs text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span> AST Validated
+              </span>
+</div>
+<!-- Stats Bar -->
+<div class="grid grid-cols-4 gap-space-sm">
+<div class="p-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Total Files</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">1,482</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Lines of Code</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">128.4k</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Grammar Version</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-semibold mt-1">Rust 2021</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container flex flex-col">
+<span class="font-label-xs text-label-xs text-outline">Coverage</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-semibold mt-1">98.2%</span>
+</div>
+</div>
+<!-- Language Breakdown Bar -->
+<div class="space-y-space-2xs">
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Repository Runtime Composition</span>
+<div class="h-2 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="bg-secondary h-full w-[78%]" title="Rust 78%"></div>
+<div class="bg-primary h-full w-[16%]" title="TypeScript 16%"></div>
+<div class="bg-outline h-full w-[6%]" title="Config / Other 6%"></div>
+</div>
+<div class="flex justify-between font-label-xs text-label-xs text-outline">
+<span class="text-secondary font-medium">Rust 78%</span>
+<span class="text-primary font-medium">TypeScript 16%</span>
+<span>Config / TOML 6%</span>
+</div>
+</div>
+<!-- Analysis Receipt Box -->
+<div class="p-space-sm rounded-lg bg-surface-container font-code-sm text-code-sm space-y-space-2xs text-on-surface-variant">
+<div class="flex items-center justify-between text-outline font-label-xs text-label-xs">
+<span>Cryptographic Audit Receipt</span>
+<span>SHA-256 Digest</span>
+</div>
+<div class="truncate text-tertiary">
+                0x7f9a84b39c011e488da12bc556488d01b1a9c394781df03429
+              </div>
+<div class="text-outline text-label-xs font-label-xs">
+                Signed by CodePilot Mesh Authority on 2025-05-18T14:28:10Z
+              </div>
+</div>
+</div>
+<div class="pt-space-lg flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-outline">Last AST manifest built in 420ms</span>
+<button class="h-9 px-space-xl rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-primary transition-all shadow-md flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>⚡ Analyze Repository</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EMPTY STATE PREVIEW CONTAINER (Hidden toggleable preview) -->
+<section class="hidden flex flex-col items-center justify-center p-space-3xl rounded-xl bg-surface-container-low text-center shadow-md" id="view-empty-state">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-highest flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[32px]">folder_off</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold">No Connected Repositories Found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-xs">
+      There are currently no active codebases tracked in this workspace branch. Link a GitHub organization repo or upload a local zipped manifest.
+    </p>
+<div class="flex items-center gap-space-sm mt-space-lg">
+<button class="h-9 px-space-md rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container-high transition-colors" type="button">
+        Read Ingestion Guide
+      </button>
+<button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-primary transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Connect Codebase Now</span>
+</button>
+</div>
+</section>
+<!-- SYSTEM FOOTER AUDIT METADATA -->
+<footer class="pt-space-xl flex flex-col sm:flex-row items-center justify-between text-outline font-label-xs text-label-xs gap-space-sm">
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1 text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Engine Cluster: US-EAST-1 (Mesh Verified)
+      </span>
+<span>•</span>
+<span>AST Quota: 14.2 GB / 20.0 GB (Tier 1 Pro)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<a class="hover:text-on-surface transition-colors" href="#">Security Policy</a>
+<a class="hover:text-on-surface transition-colors" href="#">API Spec</a>
+<a class="hover:text-on-surface transition-colors" href="#">Telemetry Nodes</a>
+</div>
+</footer>
+</div>
+<script>
+  // Interactive View Switcher Logic
+  const tabGrid = document.getElementById('tab-grid');
+  const tabExplorer = document.getElementById('tab-explorer');
+  const tabEmpty = document.getElementById('tab-empty');
+
+  const viewRepoGrid = document.getElementById('view-repo-grid');
+  const viewExplorerPanel = document.getElementById('view-explorer-panel');
+  const viewEmptyState = document.getElementById('view-empty-state');
+  const closeExplorerBtn = document.getElementById('close-explorer-btn');
+
+  const openAddRepoCta = document.getElementById('open-add-repo-cta');
+  const onboardingModule = document.getElementById('onboarding-module');
+
+  function resetTabs() {
+    [tabGrid, tabExplorer, tabEmpty].forEach(tab => {
+      tab.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+      tab.classList.add('text-on-surface-variant');
+    });
+  }
+
+  function setActiveTab(activeBtn) {
+    resetTabs();
+    activeBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+    activeBtn.classList.remove('text-on-surface-variant');
+  }
+
+  tabGrid.addEventListener('click', () => {
+    setActiveTab(tabGrid);
+    viewRepoGrid.classList.remove('hidden');
+    viewExplorerPanel.classList.add('hidden');
+    viewEmptyState.classList.add('hidden');
+  });
+
+  tabExplorer.addEventListener('click', () => {
+    setActiveTab(tabExplorer);
+    viewRepoGrid.classList.add('hidden');
+    viewExplorerPanel.classList.remove('hidden');
+    viewEmptyState.classList.add('hidden');
+  });
+
+  tabEmpty.addEventListener('click', () => {
+    setActiveTab(tabEmpty);
+    viewRepoGrid.classList.add('hidden');
+    viewExplorerPanel.classList.add('hidden');
+    viewEmptyState.classList.remove('hidden');
+  });
+
+  if (closeExplorerBtn) {
+    closeExplorerBtn.addEventListener('click', () => {
+      tabGrid.click();
+    });
+  }
+
+  // Smooth scroll to modular add card
+  if (openAddRepoCta && onboardingModule) {
+    openAddRepoCta.addEventListener('click', () => {
+      onboardingModule.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // Language Filter Buttons Filter logic
+  const langFilterBtns = document.querySelectorAll('.lang-filter-btn');
+  const repoCards = document.querySelectorAll('.repo-card');
+
+  langFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      langFilterBtns.forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+      btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+      const selectedLang = btn.getAttribute('data-lang');
+      repoCards.forEach(card => {
+        if (selectedLang === 'all' || card.getAttribute('data-repo-lang') === selectedLang) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Simple instantaneous search bar simulation
+  const repoSearchInput = document.getElementById('repo-search-input');
+  if (repoSearchInput) {
+    repoSearchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      repoCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(query)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  }
+</script></main></div>
+
+<div id="github-oauth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-space-md sm:p-space-xl overflow-y-auto bg-surface-container-lowest/80 backdrop-blur-md">
+  <div id="github-oauth-backdrop" class="fixed inset-0"></div>
+  <div class="relative w-full max-w-2xl bg-surface-container-low border border-surface-container-highest rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10 my-auto animate-in fade-in zoom-in-95 duration-200">
+    <!-- Modal Header -->
+    <div class="px-space-xl pt-space-xl pb-space-md bg-surface-container/60 border-b border-surface-container-highest flex items-start justify-between relative">
+      <div class="flex items-start gap-space-md">
+        <div class="flex items-center -space-x-2">
+          <div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-on-surface border border-surface-container">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-headline-sm shadow-md border border-surface-container">
+            <span class="material-symbols-outlined text-[20px]">neurology</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-space-xs">
+            <h2 class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">Connect GitHub Organization</h2>
+            <span class="px-space-xs py-space-2xs rounded bg-tertiary-container/30 text-tertiary text-label-xs font-semibold uppercase">OAuth 2.0</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Authorize CodePilot AI to analyze ASTs and inspect repositories with read-only cryptographic verification.</p>
+        </div>
+      </div>
+      <button id="close-oauth-modal" type="button" class="p-space-xs rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" aria-label="Close modal">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <!-- Modal Body Scrollable Content -->
+    <div class="p-space-xl space-y-space-lg max-h-[68vh] overflow-y-auto font-body-sm">
+      <!-- Step 1: Organization Selection Dropdown -->
+      <div class="space-y-space-2xs">
+        <label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Target GitHub Organization or Account</label>
+        <div class="relative">
+          <select class="w-full bg-surface-container-lowest text-on-surface font-code-sm text-code-sm px-space-md py-space-sm rounded-xl appearance-none cursor-pointer border border-surface-container-highest focus:outline-none focus:ring-1 focus:ring-primary pl-10">
+            <option selected="" value="acme-corp">acme-corp (Enterprise • 142 Members • Verified)</option>
+            <option value="acme-labs">acme-labs (Research Sandbox • 28 Members)</option>
+            <option value="personal">personal / alex-morgan (Personal Tier)</option>
+          </select>
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary text-[18px]">corporate_fare</span>
+          <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">unfold_more</span>
+        </div>
+        <div class="flex items-center justify-between text-label-xs font-label-xs text-outline px-space-xs pt-1">
+          <span class="flex items-center gap-1 text-tertiary"><span class="material-symbols-outlined text-[14px]">verified</span> Org Identity Verified</span>
+          <span>Single Sign-On (SAML Enforced)</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Repository Scope Selection -->
+      <div class="p-space-md rounded-xl bg-surface-container space-y-space-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label-xs text-label-xs text-on-surface font-semibold uppercase tracking-wider">Repository Access Boundary</span>
+          <span class="text-label-xs font-label-xs text-secondary font-medium">38 Repositories in Org</span>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-space-xs p-space-2xs bg-surface-container-lowest rounded-lg">
+          <label class="flex items-center justify-center gap-space-xs py-space-xs px-space-sm rounded cursor-pointer transition-colors bg-surface-container-high text-on-surface font-medium text-body-sm">
+            <input type="radio" name="repo_scope" value="all" checked="" class="accent-primary w-3.5 h-3.5">
+            <span>All Repositories (38)</span>
+          </label>
+          <label class="flex items-center justify-center gap-space-xs py-space-xs px-space-sm rounded cursor-pointer transition-colors text-on-surface-variant hover:text-on-surface text-body-sm">
+            <input type="radio" name="repo_scope" value="selected" class="accent-primary w-3.5 h-3.5">
+            <span>Selected Only (3)</span>
+          </label>
+        </div>
+
+        <!-- Included repositories chips -->
+        <div class="space-y-space-xs pt-space-xs">
+          <span class="text-label-xs font-label-xs text-outline">Active in-scope targets for instant pipeline provisioning:</span>
+          <div class="space-y-space-2xs">
+            <div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest border border-surface-container-high text-body-sm">
+              <div class="flex items-center gap-space-xs truncate font-code-sm text-code-sm">
+                <input type="checkbox" checked="" class="accent-primary rounded">
+                <span class="text-on-surface font-medium">acme-corp/distributed-kv-mesh</span>
+              </div>
+              <span class="text-label-xs font-label-xs text-secondary bg-surface-container px-space-xs py-space-2xs rounded">Rust 1.78</span>
+            </div>
+            <div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest border border-surface-container-high text-body-sm">
+              <div class="flex items-center gap-space-xs truncate font-code-sm text-code-sm">
+                <input type="checkbox" checked="" class="accent-primary rounded">
+                <span class="text-on-surface font-medium">acme-corp/payments-orchestrator</span>
+              </div>
+              <span class="text-label-xs font-label-xs text-primary bg-surface-container px-space-xs py-space-2xs rounded">TypeScript 5.4</span>
+            </div>
+            <div class="flex items-center justify-between p-space-xs rounded bg-surface-container-lowest border border-surface-container-high text-body-sm">
+              <div class="flex items-center gap-space-xs truncate font-code-sm text-code-sm">
+                <input type="checkbox" checked="" class="accent-primary rounded">
+                <span class="text-on-surface font-medium">acme-corp/compiler-ast-runtime</span>
+              </div>
+              <span class="text-label-xs font-label-xs text-tertiary bg-surface-container px-space-xs py-space-2xs rounded">TypeScript 5.4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Zero-Trust Permissions & Scopes -->
+      <div class="space-y-space-xs">
+        <div class="flex items-center justify-between">
+          <label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Granular OAuth &amp; GitHub App Scopes</label>
+          <span class="font-label-xs text-label-xs text-tertiary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> Zero-Trust Read-Only AST</span>
+        </div>
+
+        <div class="space-y-space-xs">
+          <div class="p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container flex items-start justify-between gap-space-sm">
+            <div class="flex items-start gap-space-sm">
+              <span class="material-symbols-outlined text-tertiary text-[18px] mt-0.5">fact_check</span>
+              <div>
+                <p class="font-medium text-on-surface text-body-sm">Read-Only AST &amp; Repository Tree</p>
+                <p class="text-label-xs text-outline">Required to build abstract syntax trees and compute code smell metrics.</p>
+              </div>
+            </div>
+            <span class="px-space-xs py-space-2xs rounded bg-tertiary/20 text-tertiary font-label-xs text-label-xs font-semibold">Enforced</span>
+          </div>
+
+          <div class="p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container flex items-start justify-between gap-space-sm">
+            <div class="flex items-start gap-space-sm">
+              <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">commit</span>
+              <div>
+                <p class="font-medium text-on-surface text-body-sm">Pull Request &amp; Inline Comments</p>
+                <p class="text-label-xs text-outline">Allows autonomous swarm agents to submit refactor PRs and smell annotations.</p>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked="" class="sr-only peer">
+              <div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+            </label>
+          </div>
+
+          <div class="p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container flex items-start justify-between gap-space-sm">
+            <div class="flex items-start gap-space-sm">
+              <span class="material-symbols-outlined text-primary text-[18px] mt-0.5">webhook</span>
+              <div>
+                <p class="font-medium text-on-surface text-body-sm">Commit Webhook Events</p>
+                <p class="text-label-xs text-outline">Instant triggers on push, branch create, and PR synchronization.</p>
+              </div>
+            </div>
+            <span class="px-space-xs py-space-2xs rounded bg-primary/20 text-primary font-label-xs text-label-xs font-semibold">Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Guarantee Callout -->
+      <div class="p-space-sm rounded-xl bg-surface-container border border-surface-container-high flex items-start gap-space-sm">
+        <span class="material-symbols-outlined text-[20px] text-tertiary mt-0.5">shield</span>
+        <div class="space-y-space-2xs">
+          <p class="font-medium text-on-surface text-body-sm">Zero Code Retention Policy</p>
+          <p class="text-label-xs text-outline leading-relaxed">
+            No raw source code is stored on CodePilot servers or disk cache. All evaluation occurs via in-memory ephemeral Abstract Syntax Trees with SHA-256 cryptographic audit receipts.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer Actions -->
+    <div class="px-space-xl py-space-md bg-surface-container/80 border-t border-surface-container-highest flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-xs text-label-xs font-label-xs text-outline">
+        <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+        <span>OAuth 2.0 PKCE Handshake</span>
+      </div>
+      <div class="flex items-center gap-space-sm">
+        <button id="cancel-oauth-modal" type="button" class="h-9 px-space-md rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-body-sm font-medium">
+          Cancel
+        </button>
+        <button id="submit-oauth-modal" type="button" class="h-9 px-space-lg rounded-lg bg-[#238636] hover:bg-[#2ea043] text-white font-headline-sm text-headline-sm font-semibold shadow-md flex items-center gap-space-xs transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+          <span>Authorize &amp; Install on GitHub →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // OAuth Modal open/close wiring
+  const oauthModal = document.getElementById('github-oauth-modal');
+  const closeOauthBtn = document.getElementById('close-oauth-modal');
+  const cancelOauthBtn = document.getElementById('cancel-oauth-modal');
+  const oauthBackdrop = document.getElementById('github-oauth-backdrop');
+  const submitOauthBtn = document.getElementById('submit-oauth-modal');
+  const openAddRepoBtn = document.getElementById('open-add-repo-cta');
+
+  function hideOAuthModal() {
+    if (oauthModal) oauthModal.classList.add('hidden');
+  }
+  function showOAuthModal() {
+    if (oauthModal) oauthModal.classList.remove('hidden');
+  }
+
+  if (closeOauthBtn) closeOauthBtn.addEventListener('click', hideOAuthModal);
+  if (cancelOauthBtn) cancelOauthBtn.addEventListener('click', hideOAuthModal);
+  if (oauthBackdrop) oauthBackdrop.addEventListener('click', hideOAuthModal);
+
+  if (openAddRepoBtn) {
+    openAddRepoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showOAuthModal();
+    });
+  }
+
+  if (submitOauthBtn) {
+    submitOauthBtn.addEventListener('click', () => {
+      submitOauthBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>Authorizing with GitHub...</span>';
+      setTimeout(() => {
+        hideOAuthModal();
+        submitOauthBtn.innerHTML = '<span>Authorize &amp; Install on GitHub →</span>';
+      }, 800);
+    });
+  }
+</script></body></html>

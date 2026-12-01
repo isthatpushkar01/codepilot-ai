@@ -1,0 +1,273 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated developer profile anchored to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Developer display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified developer email address.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "engineeringTitle": {
+          "type": "string",
+          "description": "Developer job title (non-privilege metadata).",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "organization": {
+          "type": "string",
+          "description": "Organization slug.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["Starter", "Pro", "Enterprise"],
+          "description": "Workspace tier."
+        },
+        "stackTags": {
+          "type": "array",
+          "description": "Bounded list of up to 12 primary language/framework tags."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "name", "email", "engineeringTitle", "organization", "plan", "stackTags", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Developer IDE, diff, theme, and verification preferences isolated per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "keymap": {
+          "type": "string",
+          "enum": ["vscode", "vim", "emacs"]
+        },
+        "diffMode": {
+          "type": "string",
+          "enum": ["split", "unified"]
+        },
+        "consensusPct": {
+          "type": "integer"
+        },
+        "z3Timeout": {
+          "type": "integer"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light", "system"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "keymap", "diffMode", "consensusPct", "z3Timeout", "theme", "updatedAt"]
+    },
+    "WorkspaceSnapshot": {
+      "title": "WorkspaceSnapshot",
+      "description": "Metadata snapshot for an indexed repository scoped to a specific user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "repoName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["github", "zip", "sample"]
+        },
+        "qualityScore": {
+          "type": "number"
+        },
+        "issuesCount": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "repoName", "branch", "sourceType", "qualityScore", "issuesCount", "updatedAt"]
+    },
+    "GitHubConnectionMeta": {
+      "title": "GitHubConnectionMeta",
+      "description": "Non-secret GitHub integration status metadata isolated per user. OAuth tokens remain encrypted strictly server-side.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "githubLogin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authMethod": {
+          "type": "string",
+          "enum": ["github_app", "pat"]
+        },
+        "scopes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["connected", "revoked", "disconnected"]
+        },
+        "connectedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "githubLogin", "authMethod", "scopes", "status", "connectedAt", "updatedAt"]
+    },
+    "CodeVersionMeta": {
+      "title": "CodeVersionMeta",
+      "description": "Immutable file snapshot summary metadata for version history and rollback tracking.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "repoName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "filePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "source": {
+          "type": "string",
+          "enum": ["original", "manual_save", "ai_patch", "restore", "github_sync"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "repoName", "filePath", "source", "summary", "createdAt"]
+    },
+    "AuditEventMeta": {
+      "title": "AuditEventMeta",
+      "description": "Immutable per-user audit ledger entry for GitHub, patch approval, and version restore operations.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "repoName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "action", "repoName", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated developer profile document."
+    },
+    "/users/{uid}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Owner-isolated developer studio preferences."
+    },
+    "/users/{uid}/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSnapshot" },
+      "description": "Owner-isolated repository AST workspace summaries."
+    },
+    "/users/{uid}/githubConnections/{connectionId}": {
+      "schema": { "$ref": "#/entities/GitHubConnectionMeta" },
+      "description": "Owner-isolated non-secret GitHub integration connection metadata."
+    },
+    "/users/{uid}/codeVersions/{versionId}": {
+      "schema": { "$ref": "#/entities/CodeVersionMeta" },
+      "description": "Immutable owner-isolated version history metadata entries."
+    },
+    "/users/{uid}/auditEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AuditEventMeta" },
+      "description": "Immutable owner-isolated audit ledger events."
+    }
+  }
+}

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface": "#f8f9ff", "on-error-container": "#93000a", "on-surface": "#0b1c30", "on-surface-variant": "#494454", "error-container": "#ffdad6", "secondary": "#006398", "surface-container-low": "#eff4ff", "error": "#ba1a1a", "on-error": "#ffffff", "primary-fixed-dim": "#cfbdff", "surface-tint": "#6a40d0", "on-tertiary": "#ffffff", "surface-dim": "#cbdbf5", "primary-container": "#7047d7", "tertiary-fixed": "#6ffbbe", "inverse-on-surface": "#eaf1ff", "on-primary-container": "#e8ddff", "tertiary-container": "#00734e", "outline": "#7a7485", "on-background": "#0b1c30", "tertiary": "#00583b", "surface-container": "#e5eeff", "on-tertiary-fixed-variant": "#005236", "surface-bright": "#f8f9ff", "on-primary": "#ffffff", "secondary-fixed": "#cce5ff", "secondary-container": "#5bb8fe", "inverse-primary": "#cfbdff", "primary-fixed": "#e8ddff", "on-secondary": "#ffffff", "background": "#f8f9ff", "on-secondary-container": "#00476e", "on-secondary-fixed-variant": "#004b73", "surface-container-high": "#dce9ff", "primary": "#5729be", "on-secondary-fixed": "#001d31", "surface-container-highest": "#d3e4fe", "on-tertiary-fixed": "#002113", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#93ccff", "on-primary-fixed": "#21005d", "tertiary-fixed-dim": "#4edea3", "surface-variant": "#d3e4fe", "on-primary-fixed-variant": "#5120b8", "outline-variant": "#cbc3d6", "inverse-surface": "#213145", "on-tertiary-container": "#6efbbd" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "gutter": "1rem", "space-lg": "1rem", "space-md": "0.75rem", "margin": "1rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "margin-tablet": "1.5rem", "space-xl": "1.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-md": [ "JetBrains Mono" ], "body-sm": [ "Inter" ], "headline-xl": [ "Geist" ], "headline-md": [ "Geist" ], "body-lg": [ "Inter" ], "label-sm": [ "JetBrains Mono" ], "body-md": [ "Inter" ], "headline-xl-mobile": [ "Geist" ], "headline-lg": [ "Geist" ], "headline-sm": [ "Geist" ], "label-lg": [ "JetBrains Mono" ] }, "fontSize": { "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "500" } ], "body-sm": [ "12px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-xl": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" } ], "headline-md": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "headline-lg": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "headline-sm": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between select-none"><div class="flex flex-col flex-1 min-h-0"><div class="h-16 px-gutter flex items-center justify-between border-b border-outline-variant/30"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">CodePilot</span><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase leading-none mt-1">Intelligence</span></div></div><button class="w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Toggle Sidebar" type="button"><span class="material-symbols-outlined text-[18px]">dock_to_left</span></button></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md"><div class="px-space-sm pb-space-xs text-outline font-label-sm text-label-sm uppercase tracking-wider">Navigation</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-medium shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Overview</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="repositories" href="#"><span class="material-symbols-outlined text-[20px]">source_environment</span><span>Repositories</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="ast-explorer" href="#"><span class="material-symbols-outlined text-[20px]">account_tree</span><span>AST Explorer</span></a><a aria-current="page" class="flex items-center justify-between px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary font-medium shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]" data-path="multi-agent-center" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-[20px]">smart_toy</span><span>Multi-Agent Center</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-medium">Live</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="refactoring-studio" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Refactoring Studio</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="code-quality" href="#"><span class="material-symbols-outlined text-[20px]">verified</span><span>Code Quality</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="testing-center" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span>Testing Center</span></a><div class="my-space-xs border-t border-outline-variant/30"></div><div class="px-space-sm py-space-xs text-outline font-label-sm text-label-sm uppercase tracking-wider">Intelligence Ops</div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span>Reports</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="history" href="#"><span class="material-symbols-outlined text-[20px]">schedule</span><span>History</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div></div><div class="p-space-md border-t border-outline-variant/30 bg-surface-container-low/40"><div class="flex items-center justify-between px-space-sm py-space-xs bg-surface-container-lowest rounded-lg border border-outline-variant/30"><div class="flex items-center gap-space-sm"><span class="inline-block w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">v2.4.0-orch</span></div><span class="font-label-sm text-label-sm text-outline">Syncing</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/30 z-40 px-gutter-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full h-9 pl-9 pr-12 rounded-lg bg-surface-container-lowest border border-outline-variant/40 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Query active agents, AST symbols, pipelines (Cmd+K)..." type="text"/><kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant/40 font-label-sm text-label-sm text-on-surface-variant">⌘K</kbd></div><div class="hidden lg:flex items-center gap-space-xs px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span><span class="font-label-md text-label-md text-on-surface font-medium">14/16</span><span class="font-label-sm text-label-sm text-outline">Agents Active</span></div></div><div class="flex items-center gap-space-md"><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Toggle Theme" type="button"><span class="material-symbols-outlined text-[18px]">light_mode</span></button><button class="relative w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Notifications" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></button><div class="h-5 w-px bg-outline-variant/30 mx-space-xs"></div><div class="flex items-center gap-space-sm cursor-pointer select-none"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden xl:flex flex-col text-left"><span class="font-body-sm text-body-sm font-medium text-on-surface leading-none">Alex Morgan</span><span class="font-label-sm text-label-sm text-outline leading-none mt-1">Lead Architect</span></div><span class="material-symbols-outlined text-outline text-[16px]">expand_more</span></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow Accents -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/4 w-96 h-96 bg-primary-fixed-dim/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute -top-24 right-1/4 w-80 h-80 bg-secondary-fixed/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="p-gutter-desktop max-w-[1720px] mx-auto w-full flex flex-col gap-space-xl">
+<!-- HEADER / CONTROL DECK -->
+<section class="flex flex-col xl:flex-row items-start xl:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold tracking-wide uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+              Autonomous Swarm Orchestration
+            </span>
+<span class="font-label-sm text-label-sm text-outline">Cluster-US-East (Active Session #8942)</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+            Multi-Agent Intelligence Center
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Autonomous Swarm Orchestration &amp; Codebase Consensus Pipeline. Real-time distributed AST mutation, heuristic synthesis, and semantic verification.
+          </p>
+<!-- Swarm Telemetry Line -->
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 mt-1 pt-1 font-label-md text-label-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary">memory</span>
+              Live Mesh: v4.2 PRO
+            </span>
+<span class="text-outline-variant">•</span>
+<span><strong class="text-on-surface">6</strong> Agents Registered (<span class="text-tertiary-container font-semibold">4 Active</span>, 2 Idle)</span>
+<span class="text-outline-variant">•</span>
+<span>Throughput: <strong class="text-on-surface">142 ops/s</strong></span>
+<span class="text-outline-variant">•</span>
+<span>Consensus Latency: <strong class="text-primary font-semibold">18.4ms</strong></span>
+</div>
+</div>
+<!-- Quick Action CTAs -->
+<div class="flex items-center gap-space-sm flex-wrap self-stretch sm:self-auto">
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-space-xs px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all" id="btn-pause-swarm" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">pause_circle</span>
+<span>Pause Swarm</span>
+</button>
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-space-xs px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md shadow-sm transition-all" id="btn-audit-logs" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">receipt_long</span>
+<span>Audit Logs</span>
+</button>
+<button class="w-full sm:w-auto flex items-center justify-center gap-space-xs px-4 py-2 rounded-lg bg-primary-container text-on-primary hover:opacity-95 font-label-md text-label-md shadow-md transition-all active:scale-[0.98]" id="btn-trigger-pipeline" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Trigger Full Pipeline</span>
+</button>
+</div>
+</section>
+<!-- 1. CENTRAL ORCHESTRATION WORKFLOW VISUALIZATION -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md overflow-hidden relative">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">DAG Orchestration Pipeline</h2>
+<span class="font-label-sm text-label-sm text-outline">Synchronized Topological Sort • Epoch #1,294</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold uppercase tracking-wider">Mesh Synchronized</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Round-Robin Failover Active</span>
+</div>
+</div>
+<!-- Pipeline Nodes Rail -->
+<div class="overflow-x-auto py-space-sm -mx-space-lg px-space-lg">
+<div class="min-w-[1100px] flex items-center justify-between relative gap-space-xs">
+<!-- Step 1: Scanner -->
+<div class="flex-1 bg-surface-container-low rounded-xl p-space-md shadow-sm transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Step 01</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-emerald-100 text-tertiary font-medium">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> Completed
+                </span>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">folder_copy</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Repo Scanner</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">12,410 files indexed</div>
+<div class="font-label-sm text-label-sm text-outline mt-2 pt-1 border-t border-outline-variant/20 flex justify-between">
+<span>Duration</span>
+<span class="font-semibold text-on-surface">1.2s</span>
+</div>
+</div>
+<!-- Connector Arrow -->
+<div class="flex items-center text-outline-variant px-1">
+<span class="material-symbols-outlined text-[20px] text-tertiary">trending_flat</span>
+</div>
+<!-- Step 2: AST Analyzer -->
+<div class="flex-1 bg-surface-container-low rounded-xl p-space-md shadow-sm transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Step 02</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-emerald-100 text-tertiary font-medium">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> Completed
+                </span>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">account_tree</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">AST Analyzer</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">4,210 nodes hydrated</div>
+<div class="font-label-sm text-label-sm text-outline mt-2 pt-1 border-t border-outline-variant/20 flex justify-between">
+<span>Duration</span>
+<span class="font-semibold text-on-surface">840ms</span>
+</div>
+</div>
+<!-- Connector Arrow -->
+<div class="flex items-center text-primary px-1">
+<span class="material-symbols-outlined text-[20px] animate-pulse">trending_flat</span>
+</div>
+<!-- Step 3: Bug Detector (ACTIVE) -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-space-md shadow-md ring-2 ring-primary/60 transition-transform hover:-translate-y-0.5 relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-20 h-20 bg-primary/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Step 03 • Processing</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> 62%
+                </span>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">radar</span>
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Bug Detector</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface truncate">3 Smells &amp; 1 CVE evaluating</div>
+<!-- Mini Progress Bar -->
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 62%"></div>
+</div>
+</div>
+<!-- Connector Arrow -->
+<div class="flex items-center text-outline-variant px-1">
+<span class="material-symbols-outlined text-[20px]">trending_flat</span>
+</div>
+<!-- Step 4: Refactoring -->
+<div class="flex-1 bg-surface-container-low rounded-xl p-space-md opacity-85 transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Step 04</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Queued</span>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-outline text-[20px]">transform</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Refactoring Agent</span>
+</div>
+<div class="font-body-sm text-body-sm text-outline truncate">Awaiting AST validation</div>
+<div class="font-label-sm text-label-sm text-outline mt-2 pt-1 border-t border-outline-variant/20 flex justify-between">
+<span>Slot</span>
+<span class="font-semibold text-on-surface">Queue #1</span>
+</div>
+</div>
+<!-- Connector Arrow -->
+<div class="flex items-center text-outline-variant px-1">
+<span class="material-symbols-outlined text-[20px]">trending_flat</span>
+</div>
+<!-- Step 5: Testing -->
+<div class="flex-1 bg-surface-container-low rounded-xl p-space-md opacity-70 transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Step 05</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Standby</span>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-outline text-[20px]">terminal</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Testing Agent</span>
+</div>
+<div class="font-body-sm text-body-sm text-outline truncate">Mutation suite ready</div>
+<div class="font-label-sm text-label-sm text-outline mt-2 pt-1 border-t border-outline-variant/20 flex justify-between">
+<span>Preload</span>
+<span class="font-semibold text-on-surface">42 Tests</span>
+</div>
+</div>
+<!-- Connector Arrow -->
+<div class="flex items-center text-outline-variant px-1">
+<span class="material-symbols-outlined text-[20px]">trending_flat</span>
+</div>
+<!-- Step 6: QA Agent -->
+<div class="flex-1 bg-surface-container-low rounded-xl p-space-md opacity-70 transition-transform hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Step 06</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Standby</span>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-outline text-[20px]">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">QA Agent</span>
+</div>
+<div class="font-body-sm text-body-sm text-outline truncate">SLA validation gatekeeper</div>
+<div class="font-label-sm text-label-sm text-outline mt-2 pt-1 border-t border-outline-variant/20 flex justify-between">
+<span>Tolerance</span>
+<span class="font-semibold text-on-surface">0 CVE Gate</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. AGENT CARDS GRID (6 Specialized Swarm Agents) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Autonomous Swarm Members</h2>
+<span class="font-label-md text-label-md px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">6 Registered</span>
+</div>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>Filter:</span>
+<button class="px-2 py-1 rounded bg-surface-container-lowest text-primary font-semibold shadow-sm">All</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors">Active (4)</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors">Idle (2)</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-lg">
+<!-- Agent 1: Repository Scanner -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">source_environment</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Repository Scanner</h3>
+<span class="font-label-sm text-label-sm text-outline">#AGT-001 • Fast-path Walker</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Idle / Ready</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Fast-path Git tree walker, webhook listener, and incremental file hasher. Keeps AST cache warm.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Idle / Listening
+                </span>
+<span class="text-outline">Last run: 4m ago</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">3,842 tasks completed</span>
+<button class="open-agent-drawer font-label-md text-label-md text-primary hover:text-primary-container font-medium flex items-center gap-0.5" data-agent-id="AGT-001" type="button">
+                  View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Agent 2: AST Analysis Agent -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">account_tree</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">AST Analysis Agent</h3>
+<span class="font-label-sm text-label-sm text-outline">#AGT-002 • Tree-Sitter &amp; Roslyn</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-emerald-100 text-tertiary font-medium">Completed</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Tree-Sitter &amp; Roslyn parser engine converting source to semantic DAGs and lexical token matrices.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Hydrated Graph Active
+                </span>
+<span class="text-outline">Last run: 2m ago</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">14,210 tasks completed</span>
+<button class="open-agent-drawer font-label-md text-label-md text-primary hover:text-primary-container font-medium flex items-center gap-0.5" data-agent-id="AGT-002" type="button">
+                  View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Agent 3: Bug Detection Agent (FEATURED / ACTIVE) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md ring-2 ring-primary/40 hover:shadow-xl transition-all flex flex-col justify-between group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full pointer-events-none"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[24px]">bug_report</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Bug Detection Agent</h3>
+<span class="font-label-sm text-label-sm text-primary font-semibold">#AGT-003 • Security &amp; Heuristics</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Active
+                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Heuristic &amp; pattern-matching smell detector, security CVE auditor, and static vulnerability assessor.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1.5 text-primary font-medium">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> Processing 142 files
+                </span>
+<span class="text-outline">Last run: Just now</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">8,912 tasks completed</span>
+<button class="open-agent-drawer px-2.5 py-1 rounded bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-medium flex items-center gap-1 shadow-sm transition-all" data-agent-id="AGT-003" type="button">
+                  Inspect State <span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Agent 4: Refactoring Agent -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">tune</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Refactoring Agent</h3>
+<span class="font-label-sm text-label-sm text-outline">#AGT-004 • AST Rewriter</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Queued</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                AST node rewriter, cyclomatic complexity reducer, semantic refactoring, and clean pull request generator.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span> Synthesizing AST Diff
+                </span>
+<span class="text-outline">Last run: 18m ago</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">2,415 tasks completed</span>
+<button class="open-agent-drawer font-label-md text-label-md text-primary hover:text-primary-container font-medium flex items-center gap-0.5" data-agent-id="AGT-004" type="button">
+                  View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Agent 5: Testing Agent -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">terminal</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Testing Agent</h3>
+<span class="font-label-sm text-label-sm text-outline">#AGT-005 • Mutation &amp; Regression</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Standby</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Autonomous mutation testing and regression validator using LLM test synthesizer and mock fixtures.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Mutation Suite Ready
+                </span>
+<span class="text-outline">Last run: 1h ago</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">5,610 tasks completed</span>
+<button class="open-agent-drawer font-label-md text-label-md text-primary hover:text-primary-container font-medium flex items-center gap-0.5" data-agent-id="AGT-005" type="button">
+                  View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Agent 6: Quality Assurance Agent -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">QA Agent</h3>
+<span class="font-label-sm text-label-sm text-outline">#AGT-006 • SLA Gatekeeper</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">Standby</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Strict architectural SLA gatekeeper and Byzantine consensus validator ensuring zero regression merges.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/20 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Consensus Pool Armed
+                </span>
+<span class="text-outline">Last run: 1h ago</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">7,890 tasks completed</span>
+<button class="open-agent-drawer font-label-md text-label-md text-primary hover:text-primary-container font-medium flex items-center gap-0.5" data-agent-id="AGT-006" type="button">
+                  View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. EXECUTION MONITOR & TIMELINE -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Metrics and Timeline Panel (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Key Metrics Quad -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Running Tasks</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">4</span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium">Concurrent</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate mt-1">Bug, Memory, Lint, IPC</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Completed Today</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold">14,892</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary font-medium truncate mt-1">+18.4% vs 24h avg</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Failed (Recovered)</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-xl text-headline-xl text-error font-bold">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Retried</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate mt-1">Fallback node engaged</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Avg Processing</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-xl text-headline-xl text-on-surface font-bold">342</span>
+<span class="font-label-sm text-label-sm text-outline">ms/file</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate mt-1">99.2% P95 latency</span>
+</div>
+</div>
+<!-- Horizontal Timeline Tracks (Gantt-like Concurrency Chart) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">waterfall_chart</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Concurrency Tracks (Last 15m)</h3>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-primary-container"></span> AST Parse</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-secondary"></span> Bug Scan</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-tertiary"></span> Mutation</span>
+</div>
+</div>
+<!-- Gantt Visualization Matrix -->
+<div class="flex flex-col gap-3 pt-2">
+<!-- Timeline Axis -->
+<div class="flex justify-between font-label-sm text-label-sm text-outline px-2 border-b border-outline-variant/30 pb-1">
+<span>-15m</span>
+<span>-12m</span>
+<span>-9m</span>
+<span>-6m</span>
+<span>-3m</span>
+<span class="font-semibold text-primary">Now</span>
+</div>
+<!-- Track 1: Tree Parsing -->
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface font-medium w-28 truncate">AST Engine</span>
+<div class="flex-1 h-6 bg-surface-container rounded-lg relative overflow-hidden flex items-center">
+<div class="absolute left-[5%] w-[25%] h-4 rounded bg-primary/20 text-primary font-label-sm text-[10px] flex items-center px-2 font-mono">AST Bulk</div>
+<div class="absolute left-[40%] w-[18%] h-4 rounded bg-primary/20 text-primary font-label-sm text-[10px] flex items-center px-2 font-mono">Delta Diff</div>
+<div class="absolute left-[70%] w-[22%] h-4 rounded bg-primary-container text-on-primary font-label-sm text-[10px] flex items-center px-2 font-mono">Tree Synthesize</div>
+</div>
+</div>
+<!-- Track 2: Bug & Security -->
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface font-medium w-28 truncate">Bug Detector</span>
+<div class="flex-1 h-6 bg-surface-container rounded-lg relative overflow-hidden flex items-center">
+<div class="absolute left-[15%] w-[30%] h-4 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] flex items-center px-2 font-mono">CVE Sieve #12</div>
+<div class="absolute left-[55%] w-[42%] h-4 rounded bg-secondary text-on-secondary font-label-sm text-[10px] flex items-center px-2 font-mono animate-pulse">AST Smell Search (Active)</div>
+</div>
+</div>
+<!-- Track 3: Refactoring -->
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface font-medium w-28 truncate">Refactorer</span>
+<div class="flex-1 h-6 bg-surface-container rounded-lg relative overflow-hidden flex items-center">
+<div class="absolute left-[32%] w-[20%] h-4 rounded bg-surface-variant text-on-surface-variant font-label-sm text-[10px] flex items-center px-2 font-mono">Clean Imports</div>
+<div class="absolute left-[62%] w-[12%] h-4 rounded bg-surface-variant text-on-surface-variant font-label-sm text-[10px] flex items-center px-2 font-mono">Inline Polyfill</div>
+</div>
+</div>
+<!-- Track 4: Mutation Tests -->
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface font-medium w-28 truncate">Tester</span>
+<div class="flex-1 h-6 bg-surface-container rounded-lg relative overflow-hidden flex items-center">
+<div class="absolute left-[20%] w-[15%] h-4 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] flex items-center px-2 font-mono">Jest Pass</div>
+<div class="absolute left-[45%] w-[22%] h-4 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] flex items-center px-2 font-mono">Mutation Suite</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Task Console / Stream Logs (4 Cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Live Swarm Console</h3>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase">Streaming</span>
+</div>
+</div>
+<!-- Terminal Log Feed -->
+<div class="flex flex-col gap-2.5 mt-3 max-h-[380px] overflow-y-auto pr-1 font-label-sm text-label-sm select-text">
+<div class="p-2 rounded bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed font-bold text-[10px]">CONSENSUS</span>
+<span class="text-outline text-[11px]">10:42:19.412</span>
+</div>
+<div class="text-on-surface font-mono text-xs">
+<span class="text-primary font-semibold">[QA_AGENT]</span> Reached quorum on DAG hash <span class="text-outline">#0x8f2d</span> (5/6 approved)
+                </div>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col gap-1 border-l-2 border-primary">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.2 rounded bg-primary-fixed text-on-primary-fixed font-bold text-[10px]">INFO</span>
+<span class="text-outline text-[11px]">10:42:18.890</span>
+</div>
+<div class="text-on-surface font-mono text-xs">
+<span class="text-primary font-semibold">[BUG_AGENT]</span> Evaluating race condition in <code class="text-primary font-semibold">auth_orchestrator.ts:142</code>
+</div>
+</div>
+<div class="p-2 rounded bg-amber-50 flex flex-col gap-1 border-l-2 border-amber-500">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.2 rounded bg-amber-200 text-amber-900 font-bold text-[10px]">WARN</span>
+<span class="text-outline text-[11px]">10:42:16.021</span>
+</div>
+<div class="text-amber-950 font-mono text-xs">
+<span class="text-primary font-semibold">[AST_AGENT]</span> Circular import cycle detected: <span class="underline">session_store.ts</span> &lt;-&gt; <span class="underline">auth_token.ts</span>
+</div>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.2 rounded bg-surface-variant text-on-surface-variant font-bold text-[10px]">DEBUG</span>
+<span class="text-outline text-[11px]">10:42:14.331</span>
+</div>
+<div class="text-on-surface font-mono text-xs">
+<span class="text-primary font-semibold">[SCANNER]</span> Incremental diff hydrated 14 modified blobs into IPC shared memory
+                </div>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-tertiary font-bold text-[10px]">INFO</span>
+<span class="text-outline text-[11px]">10:42:11.104</span>
+</div>
+<div class="text-on-surface font-mono text-xs">
+<span class="text-primary font-semibold">[TESTER]</span> 42 mutation candidates synthesized; zero compiler faults detected
+                </div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/30 flex items-center justify-between font-label-sm text-label-sm">
+<button class="text-primary hover:text-primary-container font-medium flex items-center gap-1" id="toggle-json-payload">
+<span class="material-symbols-outlined text-[16px]">data_object</span>
+<span>Inspect JSON Telemetry</span>
+</button>
+<span class="text-outline">Auto-scroll Active</span>
+</div>
+</div>
+</section>
+<!-- JSON Telemetry Dropdown / Inspector (Initially Collapsed) -->
+<section class="hidden bg-inverse-surface text-inverse-on-surface rounded-xl p-space-md font-mono text-xs overflow-x-auto shadow-xl" id="json-inspector-box">
+<div class="flex items-center justify-between pb-2 border-b border-white/10 mb-2 font-label-md text-label-md">
+<span class="text-tertiary-fixed font-bold">Consensus IPC Telemetry Snapshot (Agent Mesh #8942)</span>
+<button class="text-white/60 hover:text-white" id="close-json-btn">Close</button>
+</div>
+<pre class="text-slate-300 leading-relaxed"><code>{
+  "epoch": 1294,
+  "quorum_status": "LOCKED",
+  "active_agent_vector": ["AGT-001", "AGT-002", "AGT-003", "AGT-004"],
+  "telemetry": {
+    "ast_fingerprint": "sha256:8f2d59ae3c40...",
+    "cve_heuristics_elapsed_ms": 341.2,
+    "memory_pressure_mb": 420.4,
+    "candidate_mutations_pending": 1
+  }
+}</code></pre>
+</section>
+</div>
+</div>
+<!-- 4. AGENT DETAIL DRAWER (Inspecting 'Bug Detection Agent') -->
+<aside class="fixed inset-y-0 right-0 w-full sm:w-[540px] bg-surface-container-lowest shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between border-l border-outline-variant/30" id="agent-detail-drawer">
+<!-- Drawer Header -->
+<div class="p-space-lg border-b border-outline-variant/30 flex flex-col gap-space-sm bg-surface-container-low/40">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">bug_report</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold" id="drawer-agent-title">Bug Detection Agent</h3>
+<span class="font-label-sm text-label-sm text-outline" id="drawer-agent-code">#AGT-003 • Core Security</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors" id="close-drawer-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> Active • Running Swarm #891
+        </span>
+<span class="font-label-sm text-label-sm text-outline">Priority Level: P0 Critical</span>
+</div>
+<!-- Agent Switcher Tabs -->
+<div class="flex items-center gap-1 mt-2 pt-2 border-t border-outline-variant/20 overflow-x-auto font-label-sm text-label-sm">
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-primary font-semibold shadow-xs">#AGT-003</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface transition-colors">#AGT-001</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface transition-colors">#AGT-002</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface transition-colors">#AGT-004</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface transition-colors">#AGT-005</button>
+<button class="px-2.5 py-1 rounded text-outline hover:text-on-surface transition-colors">#AGT-006</button>
+</div>
+</div>
+<!-- Drawer Navigation Tabs -->
+<div class="flex items-center border-b border-outline-variant/30 px-space-lg font-label-md text-label-md bg-surface">
+<button class="py-2.5 px-3 border-b-2 border-primary text-primary font-semibold">Overview &amp; Specs</button>
+<button class="py-2.5 px-3 text-outline hover:text-on-surface">Input / Output</button>
+<button class="py-2.5 px-3 text-outline hover:text-on-surface">Findings (3)</button>
+<button class="py-2.5 px-3 text-outline hover:text-on-surface">Logs</button>
+</div>
+<!-- Drawer Body (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-space-lg flex flex-col gap-space-md">
+<!-- Responsibilities Summary -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Role &amp; Responsibilities</span>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          Analyzes semantic syntax trees for memory leaks, reentrancy vulnerabilities, type mismatches, and architectural anti-patterns using static DAG traverses and dynamic constraint heuristics.
+        </p>
+</div>
+<!-- Live Target Input/Output Bento -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Live Pipeline Target</span>
+<div class="p-space-md bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Target File</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">TS 5.4 • 240 LOC</span>
+</div>
+<div class="font-mono text-body-sm text-primary font-medium truncate">
+            src/core/auth_orchestrator.ts
+          </div>
+</div>
+<div class="p-space-md bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-outline">Live Telemetry Output</span>
+<div class="font-body-sm text-body-sm text-on-surface font-medium">
+            Detected: <span class="text-error font-semibold">1 Potential Reentrancy Race</span> at L142, <span class="text-amber-600 font-semibold">2 Circular Import Warnings</span>
+</div>
+</div>
+</div>
+<!-- Findings List -->
+<div class="flex flex-col gap-space-sm mt-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Detected Findings</span>
+<span class="font-label-sm text-label-sm text-error font-bold">1 High • 2 Med</span>
+</div>
+<!-- Finding 1: High -->
+<div class="p-space-md rounded-xl bg-error-container/20 border border-error-container flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-error text-on-error font-label-sm text-label-sm font-bold">HIGH SEVERITY</span>
+<span class="font-mono text-xs text-outline font-semibold">Line 142:18</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+            Unprotected Async Token Mutation
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Reentrancy vulnerability detected inside token refresh routine. Mutual exclusion lock missing before writing to memory cache.
+          </p>
+<div class="pt-2 border-t border-error-container/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">CVE-2024-CWE-362</span>
+<button class="px-3 py-1 rounded bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-semibold transition-all shadow-sm">
+              Send to Refactoring Agent
+            </button>
+</div>
+</div>
+<!-- Finding 2: Medium -->
+<div class="p-space-md rounded-xl bg-amber-50 border border-amber-200 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-amber-200 text-amber-900 font-label-sm text-label-sm font-bold">MEDIUM</span>
+<span class="font-mono text-xs text-outline font-semibold">Line 88:04</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+            Circular Import Dependency
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Module dynamically depends on <code class="font-mono text-xs">session_store.ts</code> creating potential undefined initialization states during SSR.
+          </p>
+<div class="pt-2 border-t border-amber-200/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Code Smell</span>
+<button class="px-3 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium transition-all">
+              Auto-Resolve
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-lg border-t border-outline-variant/30 bg-surface-container-low/50 flex items-center gap-space-sm">
+<button class="flex-1 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all shadow-sm">
+        Pause Agent
+      </button>
+<button class="flex-1 py-2 rounded-lg bg-primary-container text-on-primary hover:opacity-95 font-label-md text-label-md transition-all shadow-sm">
+        Rerun Static Heuristic
+      </button>
+</div>
+</aside>
+<!-- Drawer Backdrop Overlay -->
+<div class="fixed inset-0 bg-on-surface/20 backdrop-blur-xs z-40 hidden transition-opacity" id="drawer-backdrop"></div>
+</div>
+<!-- Client-side Interactive Script -->
+<script>
+  (function initMultiAgentDashboard() {
+    const drawer = document.getElementById('agent-detail-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const closeBtn = document.getElementById('close-drawer-btn');
+    const openButtons = document.querySelectorAll('.open-agent-drawer');
+    const toggleJsonBtn = document.getElementById('toggle-json-payload');
+    const closeJsonBtn = document.getElementById('close-json-btn');
+    const jsonBox = document.getElementById('json-inspector-box');
+    const pauseBtn = document.getElementById('btn-pause-swarm');
+    const triggerBtn = document.getElementById('btn-trigger-pipeline');
+
+    function openDrawer(agentId) {
+      if (!drawer || !backdrop) return;
+      drawer.classList.remove('translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      if (!drawer || !backdrop) return;
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    openButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const agentId = btn.getAttribute('data-agent-id');
+        openDrawer(agentId);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+    if (toggleJsonBtn && jsonBox) {
+      toggleJsonBtn.addEventListener('click', () => {
+        jsonBox.classList.toggle('hidden');
+        if (!jsonBox.classList.contains('hidden')) {
+          jsonBox.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    if (closeJsonBtn && jsonBox) {
+      closeJsonBtn.addEventListener('click', () => {
+        jsonBox.classList.add('hidden');
+      });
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        const isPaused = pauseBtn.getAttribute('data-paused') === 'true';
+        if (!isPaused) {
+          pauseBtn.setAttribute('data-paused', 'true');
+          pauseBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-tertiary">play_circle</span><span>Resume Swarm</span>';
+        } else {
+          pauseBtn.setAttribute('data-paused', 'false');
+          pauseBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-outline">pause_circle</span><span>Pause Swarm</span>';
+        }
+      });
+    }
+
+    if (triggerBtn) {
+      triggerBtn.addEventListener('click', () => {
+        const originalText = triggerBtn.innerHTML;
+        triggerBtn.disabled = true;
+        triggerBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">sync</span><span>Dispatching Agents...</span>';
+        setTimeout(() => {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = originalText;
+        }, 1200);
+      });
+    }
+  })();
+</script></main></div></body></html>
