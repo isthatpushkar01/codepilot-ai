@@ -15,14 +15,14 @@ CodePilot AI is organized into two independent deployment-ready services:
 CodePilot-AI/
 ├── frontend/
 │   ├── public/
+│   │   └── _redirects
 │   ├── src/
 │   ├── index.html
 │   ├── package.json
 │   ├── vite.config.ts
 │   ├── tsconfig.json
 │   ├── eslint.config.mjs
-│   ├── .env.example
-│   └── _redirects
+│   └── .env.example
 ├── backend/
 │   ├── server.ts
 │   ├── server/
@@ -68,7 +68,7 @@ npm run dev            # listens on http://localhost:3000
 - **Root Directory**: `frontend`
 - **Build Command**: `npm install && npm run build`
 - **Publish Directory**: `dist`
-- **SPA Routing Fallback**: Add Rewrite Rule `/*` -> `/index.html` (also included in `frontend/_redirects`)
+- **SPA Routing Fallback**: Handled automatically by `frontend/public/_redirects` (copied to `dist/_redirects`), or add Rewrite Rule `/*` → `/index.html` in Render Dashboard.
 - **Environment Variable**:
   - `VITE_API_BASE_URL`: Leave empty for initial Phase 1 smoke test, then set to `https://<your-backend-service>.onrender.com` after Phase 2 deploys and trigger a Static Site rebuild (`VITE_*` variables are embedded at build time).
 

@@ -8,6 +8,10 @@ export default defineConfig(() => {
   const apiProxyTarget = process.env.VITE_DEV_API_PROXY || 'http://localhost:3001';
 
   return {
+    publicDir: 'public',
+    build: {
+      outDir: 'dist',
+    },
     plugins: [
       react(),
       tailwindcss(),
