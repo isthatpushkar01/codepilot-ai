@@ -13,6 +13,8 @@ export interface StartupEnvValidationReport {
   };
   gemini: {
     configured: boolean;
+    model: string;
+    warnings: string[];
   };
   auth: {
     secretConfigured: boolean;
@@ -39,6 +41,17 @@ export interface StartupEnvValidationReport {
   warnings: string[];
 }
 
+export const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
+
+const DEPRECATED_GEMINI_MODEL_PREFIXES = [
+  'gemini-1.0',
+  'gemini-1.5',
+  'gemini-2.0',
+  'gemini-pro',
+  'text-bison',
+  'chat-bison',
+];
+
 function readEnv(name: string): string {
   return (process.env[name] || '').trim();
 }
@@ -50,6 +63,15 @@ function isPlaceholder(val: string, placeholders: string[]): boolean {
 export function isGeminiApiKeyConfigured(): boolean {
   const key = readEnv('GEMINI_API_KEY');
   return Boolean(key) && key !== 'MY_GEMINI_API_KEY';
+}
+
+export function getConfiguredGeminiModel(): string {
+  return readEnv('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL;
+}
+
+export function isDeprecatedGeminiModel(model: string): boolean {
+  const normalized = model.trim().toLowerCase();
+  return DEPRECATED_GEMINI_MODEL_PREFIXES.some((prefix) => normalized.startsWith(prefix));
 }
 
 export function validateStartupEnvironment(): StartupEnvValidationReport {
@@ -84,20 +106,45 @@ export function validateStartupEnvironment(): StartupEnvValidationReport {
       dbWarnings.push('DATABASE_URL could not be parsed as a valid PostgreSQL connection URI.');
     }
   }
+
+  let directUrlConfigured = false;
+  if (rawDirectUrl) {
+    if (!/^postgres(ql)?:\/\//i.test(rawDirectUrl)) {
+      dbWarnings.push('DIRECT_URL is set but does not use a valid postgresql:// or postgres:// scheme.');
+    } else {
+      try {
+        const parsedDirect = new URL(rawDirectUrl);
+        directUrlConfigured = Boolean(parsedDirect.hostname);
+      } catch {
+        dbWarnings.push('DIRECT_URL could not be parsed as a valid PostgreSQL connection URI.');
+      }
+    }
+  }
   warnings.push(...dbWarnings);
 
-  // 2. Gemini API Key
+  // 2. Gemini API Key & Model
+  const geminiWarnings: string[] = [];
   const geminiConfigured = isGeminiApiKeyConfigured();
+  const geminiModel = getConfiguredGeminiModel();
   if (!geminiConfigured) {
-    warnings.push('GEMINI_API_KEY is not set; AI refactoring, code-fixing, and multi-agent endpoints will require a valid key.');
+    geminiWarnings.push('GEMINI_API_KEY is not set; AI generation, debugging, refactoring, and multi-agent endpoints will require a valid key.');
   }
+  if (isDeprecatedGeminiModel(geminiModel)) {
+    geminiWarnings.push(`GEMINI_MODEL="${geminiModel}" uses a deprecated model family. Switch to ${DEFAULT_GEMINI_MODEL} or another supported Gemini 4 model.`);
+  }
+  warnings.push(...geminiWarnings);
 
   // 3. Better Auth Secret & App URLs
   const authWarnings: string[] = [];
   const authSecret = readEnv('BETTER_AUTH_SECRET');
   const secretConfigured = authSecret.length >= 16;
+  const nodeEnv = readEnv('NODE_ENV') || 'development';
   if (!authSecret) {
-    authWarnings.push('BETTER_AUTH_SECRET is not set; using an ephemeral in-memory secret for this process.');
+    authWarnings.push(
+      nodeEnv === 'production'
+        ? 'BETTER_AUTH_SECRET is not set in production; set a persistent >=32-char secret so user sessions survive restarts.'
+        : 'BETTER_AUTH_SECRET is not set; using an ephemeral in-memory secret for this process.'
+    );
   } else if (authSecret.length < 32) {
     authWarnings.push('BETTER_AUTH_SECRET is shorter than the recommended 32 characters.');
   }
@@ -220,19 +267,22 @@ export function validateStartupEnvironment(): StartupEnvValidationReport {
 
   return {
     ok: dbConfigured && missingRequired.length === 0,
-    nodeEnv: readEnv('NODE_ENV') || 'development',
-    prismaVersionNote: 'Prisma 7.10.1 uses DATABASE_URL via prisma.config.ts (DIRECT_URL not required).',
+    nodeEnv,
+    prismaVersionNote:
+      'Prisma 7.10.1 uses DATABASE_URL for pooled runtime connections and optional DIRECT_URL for direct CLI migrations via prisma.config.ts.',
     database: {
       configured: dbConfigured,
       pooledOrValidUri: dbConfigured,
       sslEnforced,
-      directUrlConfigured: Boolean(rawDirectUrl),
+      directUrlConfigured,
       directUrlRequired: false,
       missingRequired: dbMissing,
       warnings: dbWarnings,
     },
     gemini: {
       configured: geminiConfigured,
+      model: geminiModel,
+      warnings: geminiWarnings,
     },
     auth: {
       secretConfigured,
@@ -264,6 +314,7 @@ export function logStartupEnvironmentReport(report: StartupEnvValidationReport):
   const statusSummary = [
     `DATABASE_URL=${report.database.configured ? 'configured' : 'MISSING'}`,
     `GEMINI_API_KEY=${report.gemini.configured ? 'configured' : 'unset'}`,
+    `GEMINI_MODEL=${report.gemini.model}`,
     `BETTER_AUTH_SECRET=${report.auth.secretConfigured ? 'configured' : 'ephemeral-dev'}`,
     `EMAIL=${report.email.provider}`,
     `STORAGE=${report.objectStorage.provider}`,

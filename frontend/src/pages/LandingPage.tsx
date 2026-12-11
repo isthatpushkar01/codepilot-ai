@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { PublicLayout } from '../components/layout/PublicLayout';
 import { Icon } from '../components/ui/Icon';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
@@ -108,7 +107,7 @@ export function LandingPage() {
   const snippet = HERO_SNIPPETS[activeLang];
 
   return (
-    <PublicLayout>
+    <>
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-outline-variant/35">
         <canvas
@@ -268,6 +267,6 @@ export function LandingPage() {
           ))}
         </div>
       </section>
-    </PublicLayout>
+    </>
   );
 }

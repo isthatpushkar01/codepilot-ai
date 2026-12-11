@@ -12,6 +12,11 @@ export interface MigrationRunResult {
   detail: string;
 }
 
+function sanitizeMigrationError(err: unknown, fallback: string): string {
+  const raw = err instanceof Error ? err.message : fallback;
+  return raw.replace(/postgres(?:ql)?:\/\/[^\s'"]+/gi, '[REDACTED_DATABASE_URL]');
+}
+
 /**
  * Safely ensures Prisma migrations in `prisma/migrations/` are applied to Neon PostgreSQL
  * without ever dropping, resetting, or deleting existing database tables or user data.
@@ -80,7 +85,7 @@ export async function ensureNeonMigrationsApplied(): Promise<MigrationRunResult>
           detail: 'Applied Prisma migrations to Neon PostgreSQL via prisma migrate deploy.',
         };
       } catch (cliErr) {
-        const msg = cliErr instanceof Error ? cliErr.message : String(cliErr);
+        const msg = sanitizeMigrationError(cliErr, 'prisma migrate deploy fallback');
         console.warn('[Migration] prisma migrate deploy fallback check:', msg.slice(0, 200));
       }
     }
@@ -144,7 +149,7 @@ export async function ensureNeonMigrationsApplied(): Promise<MigrationRunResult>
       await client.query('ROLLBACK').catch(() => {});
       return {
         status: 'error',
-        detail: txErr instanceof Error ? txErr.message : 'Failed to apply Neon migration.',
+        detail: sanitizeMigrationError(txErr, 'Failed to apply Neon migration.'),
       };
     } finally {
       client.release();
@@ -152,7 +157,7 @@ export async function ensureNeonMigrationsApplied(): Promise<MigrationRunResult>
   } catch (err) {
     return {
       status: 'error',
-      detail: err instanceof Error ? err.message : 'Unable to check migration state.',
+      detail: sanitizeMigrationError(err, 'Unable to check migration state.'),
     };
   }
 }

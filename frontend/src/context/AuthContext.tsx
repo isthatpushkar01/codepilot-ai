@@ -27,11 +27,16 @@ export interface AuthUser {
 }
 
 export interface DatabaseStatus {
+  checking: boolean;
+  reachable: boolean;
   configured: boolean;
   connected: boolean;
+  select1Ok: boolean;
+  schemaReady: boolean;
   pooled: boolean;
   directUrlConfigured: boolean;
   sslMode: string;
+  postgresVersion?: string;
   latencyMs?: number;
   message: string;
 }
@@ -103,6 +108,7 @@ interface AuthContextValue {
   ) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshSession: () => Promise<void>;
+  recheckDatabaseHealth: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -142,8 +148,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   });
   const [loading, setLoading] = useState<boolean>(true);
   const [databaseStatus, setDatabaseStatus] = useState<DatabaseStatus>({
+    checking: true,
+    reachable: false,
     configured: false,
     connected: false,
+    select1Ok: false,
+    schemaReady: false,
     pooled: false,
     directUrlConfigured: false,
     sslMode: 'require',
@@ -181,31 +191,99 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(nextUser);
   }, []);
 
+  const applyDbHealthPayload = useCallback((db: Record<string, unknown>) => {
+    const connected = Boolean(db.connected && db.select1Ok !== false);
+    setDatabaseStatus({
+      checking: false,
+      reachable: true,
+      configured: Boolean(db.configured),
+      connected,
+      select1Ok: Boolean(db.select1Ok ?? connected),
+      schemaReady: Boolean(db.schemaReady ?? db.tablesVerified ?? connected),
+      pooled: Boolean(db.pooled ?? db.pooledUrlConfigured),
+      directUrlConfigured: Boolean(db.directUrlConfigured),
+      sslMode: String(db.sslMode || 'require'),
+      postgresVersion: typeof db.postgresVersion === 'string' ? db.postgresVersion : undefined,
+      latencyMs: typeof db.latencyMs === 'number' ? db.latencyMs : undefined,
+      message:
+        (typeof db.message === 'string' && db.message) ||
+        (typeof db.error === 'string' && db.error) ||
+        (connected
+          ? `Connected to Neon (${String(db.postgresVersion || 'PostgreSQL')}, ${Number(db.latencyMs ?? 0)}ms).`
+          : 'Neon PostgreSQL connection could not be verified.'),
+    });
+  }, []);
+
+  const recheckDatabaseHealth = useCallback(async () => {
+    setDatabaseStatus((prev) => ({
+      ...prev,
+      checking: true,
+      message: 'Checking Neon PostgreSQL connection status...',
+    }));
+    try {
+      const res = await fetch(apiUrl('/api/health/db'), {
+        credentials: 'include',
+        headers: { Accept: 'application/json' },
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        setDatabaseStatus((prev) => ({
+          ...prev,
+          checking: false,
+          reachable: false,
+          configured: false,
+          connected: false,
+          select1Ok: false,
+          message:
+            'Backend API returned a non-JSON response. Confirm the backend service is running and VITE_API_BASE_URL is configured.',
+        }));
+        return;
+      }
+      const db = (await res.json()) as Record<string, unknown>;
+      applyDbHealthPayload(db);
+    } catch {
+      setDatabaseStatus((prev) => ({
+        ...prev,
+        checking: false,
+        reachable: false,
+        configured: false,
+        connected: false,
+        select1Ok: false,
+        message:
+          'Unable to reach backend database health endpoint (/api/health/db). Confirm the backend server is live.',
+      }));
+    }
+  }, [applyDbHealthPayload]);
+
   const refreshSession = useCallback(async () => {
     const storedToken = localStorage.getItem(TOKEN_KEY);
     try {
-      const res = await fetch(apiUrl('/api/auth/status'), {
-        credentials: 'include',
-        headers: storedToken ? { Authorization: `Bearer ${storedToken}` } : {},
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.database) {
-          const db = data.database;
-          setDatabaseStatus({
-            configured: Boolean(db.configured),
-            connected: Boolean(db.connected),
-            pooled: Boolean(db.pooled ?? db.pooledUrlConfigured),
-            directUrlConfigured: Boolean(db.directUrlConfigured),
-            sslMode: db.sslMode || 'require',
-            latencyMs: db.latencyMs,
-            message:
-              db.message ||
-              db.error ||
-              (db.connected
-                ? `Connected to Neon (${db.postgresVersion || 'PostgreSQL'}, ${db.latencyMs ?? 0}ms).`
-                : 'Neon PostgreSQL is not configured yet.'),
-          });
+      const [healthRes, authRes] = await Promise.all([
+        fetch(apiUrl('/api/health/db'), {
+          credentials: 'include',
+          headers: { Accept: 'application/json' },
+        }).catch(() => null),
+        fetch(apiUrl('/api/auth/status'), {
+          credentials: 'include',
+          headers: storedToken ? { Authorization: `Bearer ${storedToken}` } : {},
+        }),
+      ]);
+
+      let appliedDbFromHealth = false;
+      if (healthRes && (healthRes.headers.get('content-type') || '').includes('application/json')) {
+        const dbPayload = (await healthRes.json().catch(() => null)) as Record<string, unknown> | null;
+        if (dbPayload) {
+          applyDbHealthPayload(dbPayload);
+          appliedDbFromHealth = true;
+        }
+      }
+
+      const authCt = authRes.headers.get('content-type') || '';
+      if (authRes.ok && authCt.includes('application/json')) {
+        const data = await authRes.json();
+        if (!appliedDbFromHealth && data.database) {
+          applyDbHealthPayload(data.database as Record<string, unknown>);
+          appliedDbFromHealth = true;
         }
         if (data.emailProvider) setEmailProviderStatus(data.emailProvider);
         if (data.storage) {
@@ -237,12 +315,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(null);
         }
       }
+
+      if (!appliedDbFromHealth) {
+        setDatabaseStatus((prev) => ({
+          ...prev,
+          checking: false,
+          reachable: false,
+          configured: false,
+          connected: false,
+          select1Ok: false,
+          message:
+            'Backend API did not return a JSON database health status. Check VITE_API_BASE_URL and backend availability.',
+        }));
+      }
     } catch {
-      // Backend might be restarting briefly during dev reload
+      setDatabaseStatus((prev) => ({
+        ...prev,
+        checking: false,
+        reachable: false,
+        configured: false,
+        connected: false,
+        select1Ok: false,
+        message:
+          'Unable to reach backend database health endpoint (/api/health/db).',
+      }));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [applyDbHealthPayload]);
 
   useEffect(() => {
     void refreshSession();
@@ -521,6 +621,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updateProfile,
         logout,
         refreshSession,
+        recheckDatabaseHealth,
       }}
     >
       {children}

@@ -84,3 +84,64 @@ export interface AssistantChatMessage {
   patchId?: string;
   createdAt: string;
 }
+
+export interface AiCodeGenerationResult {
+  model: string;
+  language: string;
+  suggestedFilePath: string;
+  code: string;
+  explanation: string;
+  dependencies: string[];
+  unitTestsCode: string;
+  validation: {
+    syntaxValid: boolean;
+    syntaxErrors: { line: number; message: string }[];
+    qaStatus: 'verified' | 'rejected_syntax' | 'needs_review';
+  };
+}
+
+export interface AiCodeExplanationResult {
+  model: string;
+  filePath: string;
+  language: string;
+  overview: string;
+  stepByStep: { title: string; lineRange: string; explanation: string }[];
+  functionsAndClasses: { name: string; kind: string; purpose: string }[];
+  dependencies: string[];
+  executionFlow: string;
+}
+
+export interface AiCodeDebugResult {
+  model: string;
+  filePath: string;
+  language: string;
+  likelyCauses: string[];
+  explanation: string;
+  fixSteps: string[];
+  correctedCode: string;
+  unitTestsCode: string;
+}
+
+export interface AiCodeReviewResult {
+  model: string;
+  filePath: string;
+  language: string;
+  overallScore: number;
+  summary: string;
+  qualityIssues: {
+    line: number;
+    severity: 'Critical' | 'High' | 'Medium' | 'Low';
+    title: string;
+    explanation: string;
+    suggestion: string;
+  }[];
+  securityRisks: {
+    line: number;
+    severity: 'Critical' | 'High' | 'Medium' | 'Low';
+    cwe: string;
+    title: string;
+    explanation: string;
+    remediation: string;
+  }[];
+  improvements: string[];
+}

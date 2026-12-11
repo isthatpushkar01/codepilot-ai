@@ -9,7 +9,7 @@ import { useToast } from '../../context/ToastContext';
 
 export function SignUpPage() {
   const navigate = useNavigate();
-  const { signup, databaseStatus } = useAuth();
+  const { signup, databaseStatus, recheckDatabaseHealth } = useAuth();
   const { addToast } = useToast();
 
   const [name, setName] = useState('');
@@ -36,6 +36,17 @@ export function SignUpPage() {
     e.preventDefault();
     setErrorMsg('');
 
+    if (databaseStatus.checking) {
+      setErrorMsg('Still verifying Neon PostgreSQL connectivity. Please wait a moment.');
+      return;
+    }
+    if (!databaseStatus.connected) {
+      setErrorMsg(
+        databaseStatus.message ||
+          'Database is currently unavailable. Registration cannot proceed until Neon PostgreSQL is connected.'
+      );
+      return;
+    }
     if (name.trim().length < 2) {
       setErrorMsg('Please enter your full name (at least 2 characters).');
       return;
@@ -96,12 +107,35 @@ export function SignUpPage() {
           </p>
         </div>
 
-        {!databaseStatus.configured && (
-          <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start gap-2">
-            <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
-            <span>
-              Neon PostgreSQL is not configured yet (<code>DATABASE_URL</code> missing). Configure Secrets before registering accounts.
-            </span>
+        {databaseStatus.checking ? (
+          <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/45 text-xs text-on-surface-variant flex items-center gap-2">
+            <GlobalLoader variant="inline" message="Checking Neon PostgreSQL connection..." />
+          </div>
+        ) : databaseStatus.connected ? (
+          <div className="p-3 rounded-xl bg-tertiary/10 border border-tertiary/35 text-xs text-on-surface flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Icon name="verified_user" className="text-[17px] text-tertiary shrink-0" />
+              <span>
+                Neon PostgreSQL Connected
+                {databaseStatus.postgresVersion ? ` · ${databaseStatus.postgresVersion}` : ''}
+                {typeof databaseStatus.latencyMs === 'number' ? ` · ${databaseStatus.latencyMs}ms` : ''}
+              </span>
+            </div>
+            <span className="font-mono-code text-[10px] text-tertiary font-semibold uppercase">Ready</span>
+          </div>
+        ) : (
+          <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start justify-between gap-3">
+            <div className="flex items-start gap-2">
+              <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
+              <span>{databaseStatus.message}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void recheckDatabaseHealth()}
+              className="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant/50 text-[11px] font-semibold text-on-surface hover:border-primary/50 shrink-0"
+            >
+              Retry
+            </button>
           </div>
         )}
 
@@ -200,11 +234,15 @@ export function SignUpPage() {
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || databaseStatus.checking || !databaseStatus.connected}
             className="w-full h-10 rounded-xl bg-primary text-on-primary font-semibold hover:opacity-95 transition-opacity disabled:opacity-60 flex items-center justify-center"
           >
             {submitting ? (
               <GlobalLoader variant="inline" message="Creating Account..." />
+            ) : databaseStatus.checking ? (
+              'Checking Database...'
+            ) : !databaseStatus.connected ? (
+              'Database Unavailable'
             ) : (
               'Create Account & Send Verification'
             )}

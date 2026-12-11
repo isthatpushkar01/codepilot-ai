@@ -88,6 +88,7 @@ npm run dev            # listens on http://localhost:3000
   - `FRONTEND_URL=https://<your-frontend-site>.onrender.com`
   - `CORS_ORIGIN=https://<your-frontend-site>.onrender.com`
   - `GEMINI_API_KEY=<server-side-gemini-api-key>`
+  - `GEMINI_MODEL=gemini-4-hydrogen`
   - `RESEND_API_KEY` or `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `EMAIL_FROM` (for email verification and password reset)
   - Optional `OBJECT_STORAGE_*` variables for S3/R2 persistent repository blob storage
 

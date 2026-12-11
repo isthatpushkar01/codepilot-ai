@@ -10,7 +10,7 @@ import { useToast } from '../../context/ToastContext';
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, databaseStatus } = useAuth();
+  const { login, databaseStatus, recheckDatabaseHealth } = useAuth();
   const { addToast } = useToast();
 
   const redirectTo = (location.state as { from?: string } | null)?.from || '/overview';
@@ -113,12 +113,23 @@ export function LoginPage() {
             </p>
           </div>
 
-          {!databaseStatus.configured && (
-            <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start gap-2">
-              <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
-              <span>
-                Neon PostgreSQL secret (<code>DATABASE_URL</code>) is not configured yet. Set it in AI Studio Secrets before signing in.
-              </span>
+          {databaseStatus.checking ? (
+            <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/45 text-xs text-on-surface-variant flex items-center gap-2">
+              <GlobalLoader variant="inline" message="Checking Neon PostgreSQL connection..." />
+            </div>
+          ) : !databaseStatus.connected && (
+            <div className="p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs text-on-surface flex items-start justify-between gap-3">
+              <div className="flex items-start gap-2">
+                <Icon name="warning" className="text-[17px] text-warning shrink-0 mt-0.5" />
+                <span>{databaseStatus.message}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => void recheckDatabaseHealth()}
+                className="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant/50 text-[11px] font-semibold text-on-surface hover:border-primary/50 shrink-0"
+              >
+                Retry
+              </button>
             </div>
           )}
 

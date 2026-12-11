@@ -5,6 +5,7 @@ export interface DatabaseHealthStatus {
   configured: boolean;
   connected: boolean;
   select1Ok: boolean;
+  tablesVerified?: boolean;
   provider: 'neon-postgresql';
   missingEnv: string[];
   pooledUrlConfigured: boolean;
@@ -12,6 +13,8 @@ export interface DatabaseHealthStatus {
   latencyMs?: number;
   postgresVersion?: string;
   rlsVerified?: boolean;
+  schemaReady?: boolean;
+  appliedMigrations?: number;
   message?: string;
   error?: string;
 }
@@ -29,6 +32,11 @@ export function getRuntimeDatabaseUrl(): string {
 
 export function isDatabaseConfigured(): boolean {
   const url = getRuntimeDatabaseUrl();
+  return /^postgres(ql)?:\/\//i.test(url);
+}
+
+export function isDirectDatabaseConfigured(): boolean {
+  const url = (process.env.DIRECT_URL || '').trim();
   return /^postgres(ql)?:\/\//i.test(url);
 }
 
@@ -59,6 +67,7 @@ export function getPgPool(): Pool {
 export async function checkDatabaseHealth(): Promise<DatabaseHealthStatus> {
   const rawDbUrl = getRuntimeDatabaseUrl();
   const pooledUrlConfigured = isDatabaseConfigured();
+  const directUrlConfigured = isDirectDatabaseConfigured();
   const missingEnv: string[] = [];
 
   if (!rawDbUrl) {
@@ -68,16 +77,17 @@ export async function checkDatabaseHealth(): Promise<DatabaseHealthStatus> {
   if (!pooledUrlConfigured) {
     const msg = rawDbUrl
       ? 'DATABASE_URL is present but does not appear to be a valid PostgreSQL connection URI.'
-      : 'Missing required environment variable: DATABASE_URL. Configure it in Settings -> Secrets.';
+      : 'Missing required environment variable: DATABASE_URL. Configure it in server environment variables.';
     return {
       ok: false,
       configured: false,
       connected: false,
       select1Ok: false,
+      tablesVerified: false,
       provider: 'neon-postgresql',
       missingEnv,
       pooledUrlConfigured: false,
-      directUrlConfigured: false,
+      directUrlConfigured,
       message: msg,
       error: msg,
     };
@@ -91,16 +101,42 @@ export async function checkDatabaseHealth(): Promise<DatabaseHealthStatus> {
 
     let postgresVersion = 'PostgreSQL';
     let rlsVerified = false;
+    let schemaReady = false;
+    let tablesVerified = false;
+    let appliedMigrations = 0;
     try {
-      const metaRes = await pool.query<{ version: string; rls_count: string }>(
+      const metaRes = await pool.query<{
+        version: string;
+        rls_count: string;
+        users_tbl: string | null;
+        sessions_tbl: string | null;
+        accounts_tbl: string | null;
+        verifications_tbl: string | null;
+        mig_tbl: string | null;
+      }>(
         `SELECT version() AS version,
-                (SELECT COUNT(*)::text FROM pg_policies WHERE schemaname = 'public') AS rls_count`
+                (SELECT COUNT(*)::text FROM pg_policies WHERE schemaname = 'public') AS rls_count,
+                to_regclass('public.users')::text AS users_tbl,
+                to_regclass('public.sessions')::text AS sessions_tbl,
+                to_regclass('public.accounts')::text AS accounts_tbl,
+                to_regclass('public.verifications')::text AS verifications_tbl,
+                to_regclass('public._prisma_migrations')::text AS mig_tbl`
       );
       const row = metaRes.rows[0];
       if (row?.version) {
         postgresVersion = row.version.split(' ').slice(0, 2).join(' ');
       }
       rlsVerified = Number(row?.rls_count || 0) > 0;
+      tablesVerified = Boolean(
+        row?.users_tbl && row?.sessions_tbl && row?.accounts_tbl && row?.verifications_tbl
+      );
+      schemaReady = tablesVerified;
+      if (row?.mig_tbl) {
+        const migRes = await pool.query<{ count: string }>(
+          `SELECT COUNT(*)::text AS count FROM "_prisma_migrations" WHERE "finished_at" IS NOT NULL`
+        );
+        appliedMigrations = Number(migRes.rows[0]?.count || 0);
+      }
     } catch {
       // Metadata check is non-fatal if SELECT 1 succeeded
     }
@@ -111,13 +147,16 @@ export async function checkDatabaseHealth(): Promise<DatabaseHealthStatus> {
       configured: true,
       connected: select1Ok,
       select1Ok,
+      tablesVerified,
       provider: 'neon-postgresql',
       missingEnv,
       pooledUrlConfigured: true,
-      directUrlConfigured: Boolean((process.env.DIRECT_URL || '').trim()),
+      directUrlConfigured,
       latencyMs,
       postgresVersion,
       rlsVerified,
+      schemaReady,
+      appliedMigrations,
       message: select1Ok
         ? `Connected to Neon (${postgresVersion}, ${latencyMs}ms${rlsVerified ? ', RLS active' : ''}).`
         : 'Neon PostgreSQL SELECT 1 verification failed.',
@@ -129,10 +168,11 @@ export async function checkDatabaseHealth(): Promise<DatabaseHealthStatus> {
       configured: true,
       connected: false,
       select1Ok: false,
+      tablesVerified: false,
       provider: 'neon-postgresql',
       missingEnv,
       pooledUrlConfigured: true,
-      directUrlConfigured: Boolean((process.env.DIRECT_URL || '').trim()),
+      directUrlConfigured,
       latencyMs: Math.round(performance.now() - t0),
       message: sanitized,
       error: sanitized,

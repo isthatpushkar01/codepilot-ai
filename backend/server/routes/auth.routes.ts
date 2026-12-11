@@ -20,6 +20,14 @@ import {
 
 export const authRouter = express.Router();
 
+function safeAuthError(err: unknown, fallback: string): string {
+  if (process.env.NODE_ENV === 'production') {
+    return fallback;
+  }
+  const raw = err instanceof Error ? err.message : fallback;
+  return raw.replace(/postgres(?:ql)?:\/\/[^\s'"]+/gi, '[REDACTED_DATABASE_URL]');
+}
+
 function forwardAuthHeaders(fromHeaders: Headers, res: Response) {
   const getSetCookie = (fromHeaders as Headers & { getSetCookie?: () => string[] }).getSetCookie;
   if (typeof getSetCookie === 'function') {
@@ -50,6 +58,11 @@ authRouter.get('/health', async (_req: Request, res: Response) => {
     storage: getObjectStorageStatus(),
     emailProvider: getEmailProviderStatus(),
     geminiConfigured: isGeminiApiKeyConfigured(),
+    geminiModel: envReport.gemini.model,
+    gemini: {
+      configured: envReport.gemini.configured,
+      model: envReport.gemini.model,
+    },
     environment: {
       missingRequired: envReport.missingRequired,
       prismaVersionNote: envReport.prismaVersionNote,
@@ -108,20 +121,32 @@ authRouter.get('/auth/status', async (req: Request, res: Response) => {
     return;
   }
 
-  const prisma = getPrisma();
-  const userRow = await prisma.user.findUnique({
-    where: { id: resolved.auth.userId },
-    include: { organization: true },
-  });
+  try {
+    const prisma = getPrisma();
+    const userRow = await prisma.user.findUnique({
+      where: { id: resolved.auth.userId },
+      include: { organization: true },
+    });
 
-  res.json({
-    authenticated: Boolean(userRow),
-    pendingVerification: false,
-    user: userRow ? serializeClientUser(userRow) : null,
-    database: dbHealth,
-    emailProvider,
-    storage,
-  });
+    res.json({
+      authenticated: Boolean(userRow),
+      pendingVerification: false,
+      user: userRow ? serializeClientUser(userRow) : null,
+      database: dbHealth,
+      emailProvider,
+      storage,
+    });
+  } catch (err) {
+    res.status(503).json({
+      authenticated: false,
+      pendingVerification: false,
+      user: null,
+      database: dbHealth,
+      emailProvider,
+      storage,
+      error: safeAuthError(err, 'Unable to verify user status.'),
+    });
+  }
 });
 
 authRouter.post('/auth/signup', async (req: Request, res: Response) => {
@@ -228,7 +253,7 @@ authRouter.post('/auth/signup', async (req: Request, res: Response) => {
     });
   } catch (err) {
     res.status(500).json({
-      error: err instanceof Error ? err.message : 'Unable to register account.',
+      error: safeAuthError(err, 'Unable to register account.'),
     });
   }
 });
@@ -348,7 +373,7 @@ authRouter.post('/auth/login', async (req: Request, res: Response) => {
     });
   } catch (err) {
     res.status(500).json({
-      error: err instanceof Error ? err.message : 'Unable to reach authentication service.',
+      error: safeAuthError(err, 'Unable to reach authentication service.'),
     });
   }
 });
@@ -464,35 +489,35 @@ authRouter.post('/auth/resend-verification', async (req: Request, res: Response)
     return;
   }
 
-  const prisma = getPrisma();
-  const rateKey = `${email}::${req.ip || 'ip'}`;
-  const now = Date.now();
-  const existingLog = await prisma.verificationResendLog.findUnique({ where: { rateKey } });
-  const lastSentAt = existingLog ? Number(existingLog.lastSentAt) : 0;
-  const timestamps = Array.isArray(existingLog?.timestamps)
-    ? (existingLog.timestamps as number[]).filter((t) => now - t < 60 * 60 * 1000)
-    : [];
-
-  const cooldownRemainingSec = Math.ceil((lastSentAt + 45_000 - now) / 1000);
-  if (cooldownRemainingSec > 0) {
-    res.status(429).json({
-      allowed: false,
-      cooldownRemainingSec,
-      error: `Please wait ${cooldownRemainingSec}s before requesting another verification email.`,
-    });
-    return;
-  }
-
-  if (timestamps.length >= 5) {
-    res.status(429).json({
-      allowed: false,
-      cooldownRemainingSec: 300,
-      error: 'Hourly verification email limit reached (max 5/hour). Try again later.',
-    });
-    return;
-  }
-
   try {
+    const prisma = getPrisma();
+    const rateKey = `${email}::${req.ip || 'ip'}`;
+    const now = Date.now();
+    const existingLog = await prisma.verificationResendLog.findUnique({ where: { rateKey } });
+    const lastSentAt = existingLog ? Number(existingLog.lastSentAt) : 0;
+    const timestamps = Array.isArray(existingLog?.timestamps)
+      ? (existingLog.timestamps as number[]).filter((t) => now - t < 60 * 60 * 1000)
+      : [];
+
+    const cooldownRemainingSec = Math.ceil((lastSentAt + 45_000 - now) / 1000);
+    if (cooldownRemainingSec > 0) {
+      res.status(429).json({
+        allowed: false,
+        cooldownRemainingSec,
+        error: `Please wait ${cooldownRemainingSec}s before requesting another verification email.`,
+      });
+      return;
+    }
+
+    if (timestamps.length >= 5) {
+      res.status(429).json({
+        allowed: false,
+        cooldownRemainingSec: 300,
+        error: 'Hourly verification email limit reached (max 5/hour). Try again later.',
+      });
+      return;
+    }
+
     const authApi = getAuth();
     const baseUrl = resolveFrontendBaseUrl(
       req.headers.origin || `${req.protocol}://${req.get('host') || 'localhost:3000'}`
@@ -520,7 +545,7 @@ authRouter.post('/auth/resend-verification', async (req: Request, res: Response)
     });
   } catch (err) {
     res.status(400).json({
-      error: err instanceof Error ? err.message : 'Unable to dispatch verification email.',
+      error: safeAuthError(err, 'Unable to dispatch verification email.'),
     });
   }
 });

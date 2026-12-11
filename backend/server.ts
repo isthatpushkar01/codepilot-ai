@@ -40,23 +40,39 @@ async function startServer() {
   app.use(express.json({ limit: '25mb' }));
   app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 
-  // Rate limiting on auth endpoints
+  // Rate limiting on auth and AI endpoints
+  const resolveIpKey = (req: Request) => {
+    const forwarded = req.headers['x-forwarded-for'];
+    const rawIp =
+      typeof forwarded === 'string'
+        ? forwarded.split(',')[0].trim()
+        : req.ip || '127.0.0.1';
+    return ipKeyGenerator(rawIp);
+  };
+
   const authLimiter = rateLimit({
     windowMs: 60 * 1000,
     max: 60,
     standardHeaders: true,
     legacyHeaders: false,
-    keyGenerator: (req) => {
-      const forwarded = req.headers['x-forwarded-for'];
-      const rawIp =
-        typeof forwarded === 'string'
-          ? forwarded.split(',')[0].trim()
-          : req.ip || '127.0.0.1';
-      return ipKeyGenerator(rawIp);
-    },
+    keyGenerator: resolveIpKey,
     message: { error: 'Too many authentication requests. Please wait a moment and try again.' },
   });
   app.use('/api/auth', authLimiter);
+
+  const aiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: 30,
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: resolveIpKey,
+    message: { error: 'AI rate limit exceeded. Please wait a moment before sending another Gemini request.' },
+  });
+  app.use('/api/ai', aiLimiter);
+  app.use('/api/editor/ai-action', aiLimiter);
+  app.use('/api/assistant', aiLimiter);
+  app.use('/api/agents/run', aiLimiter);
+  app.use('/api/refactor', aiLimiter);
 
   // Mount user profile/preference routes BEFORE authRouter so /api/auth/profile and
   // /api/auth/preferences match before authRouter's /auth/* Better Auth catch-all.

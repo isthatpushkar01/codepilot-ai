@@ -28,8 +28,12 @@ services:
         value: production
       - key: DATABASE_URL
         sync: false
+      - key: DIRECT_URL
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
       - key: BETTER_AUTH_SECRET
         sync: false
       - key: BETTER_AUTH_URL

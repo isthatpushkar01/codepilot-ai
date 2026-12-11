@@ -603,8 +603,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
         </header>
 
-        {/* Honest Neon PostgreSQL status banner when DATABASE_URL is not configured yet */}
-        {!databaseStatus.configured && location.pathname === '/settings' && (
+        {/* Honest Neon PostgreSQL status banner when database health fails */}
+        {!databaseStatus.checking && !databaseStatus.connected && location.pathname === '/settings' && (
           <div className="mx-4 lg:mx-6 mt-4 p-3 rounded-xl bg-warning/10 border border-warning/35 text-xs text-on-surface flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Icon name="info" className="text-[18px] text-warning shrink-0" />

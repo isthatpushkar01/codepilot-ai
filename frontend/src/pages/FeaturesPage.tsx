@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { PublicLayout } from '../components/layout/PublicLayout';
 import { Icon } from '../components/ui/Icon';
 import { useAuth } from '../context/AuthContext';
 
@@ -44,8 +43,7 @@ export function FeaturesPage() {
   const { user } = useAuth();
 
   return (
-    <PublicLayout>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-12">
         <div className="max-w-3xl space-y-4">
           <div className="text-xs font-mono-code text-primary font-semibold uppercase tracking-wider">
             Platform Capabilities
@@ -114,6 +112,5 @@ export function FeaturesPage() {
           </div>
         </div>
       </div>
-    </PublicLayout>
   );
 }

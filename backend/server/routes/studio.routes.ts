@@ -8,11 +8,22 @@ import { analyzeTypeScriptOrJs } from '../analyzers/tsAnalyzer.js';
 import { authenticate, type AuthedRequest } from '../middleware/authenticate.js';
 import { requirePermission } from '../middleware/requireRole.js';
 import {
+  getConfiguredGeminiModel,
+  isGeminiApiKeyConfigured,
+} from '../config/env.js';
+import {
+  AiServiceError,
   ELEVEN_AGENTS_MANIFEST,
+  probeGeminiConnectivity,
+  runGeminiCodeExplanation,
+  runGeminiCodeGeneration,
+  runGeminiCodeReview,
   runGeminiCodingAssistant,
+  runGeminiDebugCode,
   runGeminiEditorAction,
   runGeminiExplainNode,
   runGeminiMultiAgentRefactor,
+  runGeminiRefactorCode,
   type EditorAiActionType,
 } from '../services/geminiOrchestrator.js';
 import { withRlsTransaction } from '../services/prisma.js';
@@ -120,6 +131,311 @@ studioRouter.get('/audit-events', authenticate, async (req: AuthedRequest, res: 
       timestamp: a.createdAt.toISOString(),
     })),
   });
+});
+
+// ==================== DEDICATED GEMINI AI ENDPOINTS ====================
+function sendAiRouteError(res: Response, err: unknown, fallback: string) {
+  if (err instanceof AiServiceError) {
+    res.status(err.status).json({ error: err.message, code: err.code });
+    return;
+  }
+  const msg = err instanceof Error ? err.message : fallback;
+  res.status(502).json({ error: msg, code: 'AI_UPSTREAM_ERROR' });
+}
+
+async function resolveTargetSourceForAi(
+  req: AuthedRequest,
+  repoId: unknown,
+  filePath: unknown,
+  sourceCode: unknown
+): Promise<{
+  sourceCode: string;
+  filePath: string;
+  repoMeta: { id: string; ownerId: string; organizationId: string | null } | null;
+}> {
+  if (typeof sourceCode === 'string' && sourceCode.trim()) {
+    return {
+      sourceCode,
+      filePath: typeof filePath === 'string' && filePath.trim() ? filePath.trim() : 'module.ts',
+      repoMeta: null,
+    };
+  }
+  if (!repoId || typeof repoId !== 'string') {
+    throw new AiServiceError('Provide non-empty sourceCode or a valid repoId.', 400, 'INVALID_INPUT');
+  }
+  const resolved = await withRlsTransaction(req.auth!, async (tx) => {
+    const repo = await tx.repository.findUnique({
+      where: { id: repoId },
+      include: { files: { orderBy: { filePath: 'asc' }, take: 25 } },
+    });
+    if (!repo) return null;
+    const requestedPath = typeof filePath === 'string' ? filePath.trim() : '';
+    const match = repo.files.find((f) => f.filePath === requestedPath) || repo.files[0];
+    return { repo, match };
+  });
+  if (!resolved) {
+    throw new AiServiceError('Repository not found or access denied.', 404, 'NOT_FOUND');
+  }
+  if (!resolved.match) {
+    throw new AiServiceError('No source file found in repository.', 400, 'INVALID_INPUT');
+  }
+  const text = await getObjectText(resolved.match.storageReference).catch(() => '');
+  return {
+    sourceCode: text,
+    filePath: resolved.match.filePath,
+    repoMeta: {
+      id: resolved.repo.id,
+      ownerId: resolved.repo.ownerId,
+      organizationId: resolved.repo.organizationId,
+    },
+  };
+}
+
+studioRouter.get('/ai/status', authenticate, async (req: AuthedRequest, res: Response) => {
+  const probe = req.query.probe === 'true' || req.query.probe === '1';
+  if (probe) {
+    const status = await probeGeminiConnectivity();
+    res.json(status);
+    return;
+  }
+  const configured = isGeminiApiKeyConfigured();
+  const model = getConfiguredGeminiModel();
+  res.json({
+    ok: configured,
+    configured,
+    connected: null,
+    model,
+    latencyMs: null,
+  });
+});
+
+studioRouter.post(
+  '/ai/generate',
+  authenticate,
+  requirePermission('patch:run_ai'),
+  async (req: AuthedRequest, res: Response) => {
+    try {
+      const { prompt, language, filePath, repoId } = req.body || {};
+      let repoContextSummary = '';
+      if (repoId && typeof repoId === 'string') {
+        const repo = await withRlsTransaction(req.auth!, (tx) =>
+          tx.repository.findUnique({
+            where: { id: repoId },
+            include: { files: { select: { filePath: true, language: true }, take: 20 } },
+          })
+        );
+        if (repo) {
+          repoContextSummary = `Repository "${repo.name}" contains files: ${repo.files.map((f) => f.filePath).join(', ')}`;
+        }
+      }
+
+      const result = await runGeminiCodeGeneration({
+        prompt,
+        language: typeof language === 'string' ? language : 'TypeScript',
+        filePath: typeof filePath === 'string' ? filePath : undefined,
+        repoContextSummary,
+      });
+
+      if (repoId && typeof repoId === 'string') {
+        await withRlsTransaction(req.auth!, (tx) =>
+          tx.auditLog.create({
+            data: {
+              ownerId: req.auth!.userId,
+              organizationId: req.auth!.organizationId,
+              repositoryId: repoId,
+              action: 'ai_code_generated',
+              actorId: req.auth!.userId,
+              actorName: req.auth!.name,
+              detail: `Generated ${result.language} code (${result.suggestedFilePath}) via Gemini ${result.model}.`,
+            },
+          })
+        ).catch(() => {});
+      }
+
+      res.json({ result });
+    } catch (err) {
+      sendAiRouteError(res, err, 'Gemini code generation failed.');
+    }
+  }
+);
+
+studioRouter.post('/ai/explain', authenticate, async (req: AuthedRequest, res: Response) => {
+  try {
+    const { repoId, filePath, sourceCode, language, focusSymbol } = req.body || {};
+    const target = await resolveTargetSourceForAi(req, repoId, filePath, sourceCode);
+    const result = await runGeminiCodeExplanation({
+      sourceCode: target.sourceCode,
+      filePath: target.filePath,
+      language: typeof language === 'string' ? language : undefined,
+      focusSymbol: typeof focusSymbol === 'string' ? focusSymbol : undefined,
+    });
+    res.json({ result });
+  } catch (err) {
+    sendAiRouteError(res, err, 'Gemini code explanation failed.');
+  }
+});
+
+studioRouter.post(
+  '/ai/debug',
+  authenticate,
+  requirePermission('patch:run_ai'),
+  async (req: AuthedRequest, res: Response) => {
+    try {
+      const { repoId, filePath, sourceCode, errorMessage, language } = req.body || {};
+      const target = await resolveTargetSourceForAi(req, repoId, filePath, sourceCode);
+      const result = await runGeminiDebugCode({
+        sourceCode: target.sourceCode,
+        errorMessage,
+        filePath: target.filePath,
+        language: typeof language === 'string' ? language : undefined,
+      });
+
+      let patchProposal = null;
+      if (repoId && typeof repoId === 'string' && result.correctedCode.trim() !== target.sourceCode.trim()) {
+        const created = await withRlsTransaction(req.auth!, async (tx) => {
+          const repo = await tx.repository.findUnique({ where: { id: repoId } });
+          if (!repo) return null;
+          const filesMeta: StagedPatchFilePayload[] = [
+            {
+              filePath: target.filePath,
+              language: result.validation.analysis.language,
+              originalContent: target.sourceCode,
+              proposedContent: result.correctedCode,
+              summary: `AI Debug Fix: ${String(errorMessage).trim().slice(0, 72)}`,
+              rationale: result.explanation,
+              qaStatus: result.validation.qaStatus,
+              syntaxValid: result.validation.syntaxValid,
+              errorsCount: result.validation.syntaxErrors.length,
+            },
+          ];
+          const patch = await tx.refactoringPatch.create({
+            data: {
+              id: `patch-${crypto.randomBytes(5).toString('hex')}`,
+              ownerId: repo.ownerId,
+              organizationId: repo.organizationId,
+              repositoryId: repo.id,
+              title: `AI Debug Fix — ${target.filePath}`,
+              source: 'editor_action',
+              agentName: 'CodePilot Debugging Agent',
+              prompt: String(errorMessage).trim(),
+              explanation: result.explanation,
+              unitTestsCode: result.unitTestsCode || null,
+              status: 'PENDING',
+              filesMeta: filesMeta as unknown as Prisma.InputJsonValue,
+            },
+          });
+          await tx.auditLog.create({
+            data: {
+              ownerId: repo.ownerId,
+              organizationId: repo.organizationId,
+              repositoryId: repo.id,
+              action: 'patch_proposed',
+              actorId: req.auth!.userId,
+              actorName: req.auth!.name,
+              detail: `Staged AI debug patch for ${target.filePath} awaiting approval.`,
+            },
+          });
+          return patch;
+        });
+        if (created) {
+          patchProposal = formatPatchForClient(created);
+        }
+      }
+
+      res.json({ result, patchProposal });
+    } catch (err) {
+      sendAiRouteError(res, err, 'Gemini debugging invocation failed.');
+    }
+  }
+);
+
+studioRouter.post(
+  '/ai/refactor',
+  authenticate,
+  requirePermission('patch:run_ai'),
+  async (req: AuthedRequest, res: Response) => {
+    try {
+      const { repoId, filePath, sourceCode, instruction, language } = req.body || {};
+      const target = await resolveTargetSourceForAi(req, repoId, filePath, sourceCode);
+      const result = await runGeminiRefactorCode({
+        sourceCode: target.sourceCode,
+        instruction,
+        filePath: target.filePath,
+        language: typeof language === 'string' ? language : undefined,
+      });
+
+      let patchProposal = null;
+      if (repoId && typeof repoId === 'string' && result.refactoredCode.trim() !== target.sourceCode.trim()) {
+        const created = await withRlsTransaction(req.auth!, async (tx) => {
+          const repo = await tx.repository.findUnique({ where: { id: repoId } });
+          if (!repo) return null;
+          const filesMeta: StagedPatchFilePayload[] = [
+            {
+              filePath: target.filePath,
+              language: result.validation.analysis.language,
+              originalContent: target.sourceCode,
+              proposedContent: result.refactoredCode,
+              summary: result.summary,
+              rationale: result.behaviorPreservationNotes,
+              qaStatus: result.validation.qaStatus,
+              syntaxValid: result.validation.syntaxValid,
+              errorsCount: result.validation.syntaxErrors.length,
+            },
+          ];
+          const patch = await tx.refactoringPatch.create({
+            data: {
+              id: `patch-${crypto.randomBytes(5).toString('hex')}`,
+              ownerId: repo.ownerId,
+              organizationId: repo.organizationId,
+              repositoryId: repo.id,
+              title: `AI Refactor — ${target.filePath}`,
+              source: 'editor_action',
+              agentName: 'CodePilot Refactoring Agent',
+              prompt: typeof instruction === 'string' ? instruction.trim() : null,
+              explanation: `${result.summary}\n\n${result.behaviorPreservationNotes}`,
+              unitTestsCode: result.unitTestsCode || null,
+              status: 'PENDING',
+              filesMeta: filesMeta as unknown as Prisma.InputJsonValue,
+            },
+          });
+          await tx.auditLog.create({
+            data: {
+              ownerId: repo.ownerId,
+              organizationId: repo.organizationId,
+              repositoryId: repo.id,
+              action: 'patch_proposed',
+              actorId: req.auth!.userId,
+              actorName: req.auth!.name,
+              detail: `Staged AI refactor patch for ${target.filePath} awaiting approval.`,
+            },
+          });
+          return patch;
+        });
+        if (created) {
+          patchProposal = formatPatchForClient(created);
+        }
+      }
+
+      res.json({ result, patchProposal });
+    } catch (err) {
+      sendAiRouteError(res, err, 'Gemini refactoring failed.');
+    }
+  }
+);
+
+studioRouter.post('/ai/review', authenticate, async (req: AuthedRequest, res: Response) => {
+  try {
+    const { repoId, filePath, sourceCode, language } = req.body || {};
+    const target = await resolveTargetSourceForAi(req, repoId, filePath, sourceCode);
+    const result = await runGeminiCodeReview({
+      sourceCode: target.sourceCode,
+      filePath: target.filePath,
+      language: typeof language === 'string' ? language : undefined,
+    });
+    res.json({ result });
+  } catch (err) {
+    sendAiRouteError(res, err, 'Gemini code review failed.');
+  }
 });
 
 // ==================== MULTILINGUAL AI CODING ASSISTANT ====================

@@ -17,6 +17,10 @@ import { PatchApprovalModal } from '../components/studio/PatchApprovalModal';
 import { VersionHistoryPanel } from '../components/studio/VersionHistoryPanel';
 import { AssistantDrawer } from '../components/studio/AssistantDrawer';
 import type {
+  AiCodeDebugResult,
+  AiCodeExplanationResult,
+  AiCodeGenerationResult,
+  AiCodeReviewResult,
   AssistantChatMessage,
   StagedPatchProposal,
   StudioDiagnostic,
@@ -45,7 +49,7 @@ export function RefactoringStudioPage() {
   const [viewMode, setViewMode] = useState<'edit' | 'diff'>('edit');
   const [readOnly, setReadOnly] = useState(false);
   const [splitDiff, setSplitDiff] = useState(true);
-  const [rightTab, setRightTab] = useState<'diagnostics' | 'assistant' | 'versions'>('diagnostics');
+  const [rightTab, setRightTab] = useState<'diagnostics' | 'insights' | 'assistant' | 'versions'>('diagnostics');
   const [bottomTab, setBottomTab] = useState<'validation' | 'tests' | 'findings'>('validation');
 
   const [loading, setLoading] = useState(true);
@@ -58,6 +62,20 @@ export function RefactoringStudioPage() {
   const [generatedTestCode, setGeneratedTestCode] = useState<string>('');
   const [testRunOutput, setTestRunOutput] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState('');
+
+  // Dedicated Gemini AI Generation, Debug, Refactor, Explain & Review workflows
+  const [aiGenerateOpen, setAiGenerateOpen] = useState(false);
+  const [aiGeneratePrompt, setAiGeneratePrompt] = useState('');
+  const [aiGenerateLanguage, setAiGenerateLanguage] = useState('TypeScript');
+  const [aiGeneratePath, setAiGeneratePath] = useState('');
+  const [aiGenerateResult, setAiGenerateResult] = useState<AiCodeGenerationResult | null>(null);
+
+  const [aiInlineTool, setAiInlineTool] = useState<'debug' | 'refactor' | null>(null);
+  const [aiDebugErrorInput, setAiDebugErrorInput] = useState('');
+  const [aiRefactorInstruction, setAiRefactorInstruction] = useState('');
+  const [aiExplainResult, setAiExplainResult] = useState<AiCodeExplanationResult | null>(null);
+  const [aiDebugResult, setAiDebugResult] = useState<AiCodeDebugResult | null>(null);
+  const [aiReviewResult, setAiReviewResult] = useState<AiCodeReviewResult | null>(null);
 
   // New file modal
   const [newFileOpen, setNewFileOpen] = useState(false);
@@ -344,6 +362,235 @@ export function RefactoringStudioPage() {
       handleSelectFile(cleanPath);
       await loadWorkspaceArtifacts(activeRepo.id);
       void refreshWorkspace();
+    }
+  };
+
+  const copyCodeToClipboard = async (text: string, label = 'Code') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      addToast({ title: `${label} copied to clipboard`, variant: 'success' });
+    } catch {
+      addToast({ title: 'Clipboard access unavailable', variant: 'warning' });
+    }
+  };
+
+  const handleGenerateCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user || !aiGeneratePrompt.trim()) return;
+    setAiActionBusy('generate');
+    setErrorMsg('');
+    try {
+      const res = await fetch(apiUrl('/api/ai/generate'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          repoId: activeRepo?.id,
+          prompt: aiGeneratePrompt.trim(),
+          language: aiGenerateLanguage,
+          filePath: aiGeneratePath.trim() || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Gemini code generation failed.');
+        addToast({ title: 'AI Generation Failed', description: data.error, variant: 'error' });
+        return;
+      }
+
+      const generated = data.result as AiCodeGenerationResult;
+      setAiGenerateResult(generated);
+
+      const targetPath = generated.suggestedFilePath || `src/generated.${aiGenerateLanguage.toLowerCase() === 'python' ? 'py' : 'ts'}`;
+      setFiles((prev) => {
+        if (prev.some((f) => f.path === targetPath)) return prev;
+        return [
+          ...prev,
+          {
+            path: targetPath,
+            language: generated.language,
+            content: '',
+          },
+        ];
+      });
+      setDraftBuffers((prev) => ({ ...prev, [targetPath]: generated.code }));
+      setOpenTabs((prev) => (prev.includes(targetPath) ? prev : [...prev, targetPath]));
+      setSelectedPath(targetPath);
+      setViewMode('edit');
+      if (generated.unitTestsCode) {
+        setGeneratedTestCode(generated.unitTestsCode);
+      }
+      setAiExplanation(generated.explanation);
+      setRightTab('insights');
+      addToast({
+        title: `Generated ${targetPath} in Monaco Editor`,
+        description: 'Review or edit the code, then click Save Snapshot to persist it.',
+        variant: 'success',
+      });
+    } finally {
+      setAiActionBusy(null);
+    }
+  };
+
+  const handleExplainCode = async () => {
+    if (!activeFile || !user) return;
+    setAiActionBusy('explain');
+    setErrorMsg('');
+    try {
+      const res = await fetch(apiUrl('/api/ai/explain'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          repoId: activeRepo?.id,
+          filePath: activeFile.path,
+          sourceCode: currentContent,
+          language: activeFile.language,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Code explanation failed.');
+        addToast({ title: 'AI Explain Failed', description: data.error, variant: 'error' });
+        return;
+      }
+      setAiExplainResult(data.result as AiCodeExplanationResult);
+      setRightTab('insights');
+      addToast({ title: 'Code Explanation Ready', variant: 'success' });
+    } finally {
+      setAiActionBusy(null);
+    }
+  };
+
+  const handleDebugWithError = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeFile || !user || !aiDebugErrorInput.trim()) return;
+    setAiActionBusy('debug');
+    setErrorMsg('');
+    try {
+      const res = await fetch(apiUrl('/api/ai/debug'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          repoId: activeRepo?.id,
+          filePath: activeFile.path,
+          sourceCode: currentContent,
+          errorMessage: aiDebugErrorInput.trim(),
+          language: activeFile.language,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || 'AI debugging failed.');
+        addToast({ title: 'AI Debug Failed', description: data.error, variant: 'error' });
+        return;
+      }
+      const debugRes = data.result as AiCodeDebugResult;
+      setAiDebugResult(debugRes);
+      if (debugRes.unitTestsCode) setGeneratedTestCode(debugRes.unitTestsCode);
+      setRightTab('insights');
+      setAiInlineTool(null);
+      if (data.patchProposal) {
+        setStagedPatches((prev) => [data.patchProposal, ...prev]);
+        setActivePatchModal(data.patchProposal);
+        addToast({
+          title: 'Debug Fix Staged for Diff Approval',
+          description: 'Inspect the proposed fix side-by-side and approve before saving.',
+          variant: 'info',
+        });
+      } else {
+        addToast({ title: 'Debug Root Cause Ready', variant: 'success' });
+      }
+    } finally {
+      setAiActionBusy(null);
+    }
+  };
+
+  const handleCustomRefactor = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeFile || !user) return;
+    setAiActionBusy('refactor');
+    setErrorMsg('');
+    try {
+      const res = await fetch(apiUrl('/api/ai/refactor'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          repoId: activeRepo?.id,
+          filePath: activeFile.path,
+          sourceCode: currentContent,
+          instruction: aiRefactorInstruction.trim() || undefined,
+          language: activeFile.language,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || 'AI refactoring failed.');
+        addToast({ title: 'AI Refactor Failed', description: data.error, variant: 'error' });
+        return;
+      }
+      if (data.result?.unitTestsCode) setGeneratedTestCode(data.result.unitTestsCode);
+      setAiInlineTool(null);
+      if (data.patchProposal) {
+        setStagedPatches((prev) => [data.patchProposal, ...prev]);
+        setActivePatchModal(data.patchProposal);
+        addToast({
+          title: 'Refactored Diff Ready for Approval',
+          description: 'Review side-by-side changes and accept to save.',
+          variant: 'info',
+        });
+      } else {
+        addToast({ title: 'No changes required by refactoring check', variant: 'info' });
+      }
+    } finally {
+      setAiActionBusy(null);
+    }
+  };
+
+  const handleCodeReview = async () => {
+    if (!activeFile || !user) return;
+    setAiActionBusy('review');
+    setErrorMsg('');
+    try {
+      const res = await fetch(apiUrl('/api/ai/review'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          repoId: activeRepo?.id,
+          filePath: activeFile.path,
+          sourceCode: currentContent,
+          language: activeFile.language,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || 'AI code review failed.');
+        addToast({ title: 'AI Review Failed', description: data.error, variant: 'error' });
+        return;
+      }
+      setAiReviewResult(data.result as AiCodeReviewResult);
+      setRightTab('insights');
+      addToast({ title: 'AI Code & Security Review Ready', variant: 'success' });
+    } finally {
+      setAiActionBusy(null);
     }
   };
 
@@ -668,6 +915,26 @@ export function RefactoringStudioPage() {
 
           <button
             type="button"
+            onClick={() => void copyCodeToClipboard(currentContent, activeFile?.path || 'Code')}
+            disabled={!activeFile}
+            title="Copy Code"
+            className="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/45 text-xs font-mono-code text-on-surface flex items-center gap-1 disabled:opacity-50"
+          >
+            <Icon name="content_copy" className="text-[14px]" />
+            <span>Copy</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAiGenerateOpen((v) => !v)}
+            className="px-3 py-1.5 rounded-lg bg-secondary/15 hover:bg-secondary/25 border border-secondary/40 text-secondary text-xs font-semibold flex items-center gap-1.5"
+          >
+            <Icon name="auto_awesome" className="text-[15px]" />
+            <span>AI Generate</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleRunVerification}
             disabled={runningTests || !activeFile}
             className="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/45 text-xs font-semibold text-on-surface flex items-center gap-1.5 disabled:opacity-60"
@@ -686,6 +953,98 @@ export function RefactoringStudioPage() {
           </button>
         </div>
       </div>
+
+      {/* Gemini AI Code Generation Panel */}
+      {aiGenerateOpen && (
+        <form
+          onSubmit={handleGenerateCode}
+          className="p-4 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-secondary/45 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Icon name="auto_awesome" className="text-[18px] text-secondary" />
+              <span className="text-sm font-semibold text-on-surface">
+                Generate Code with Gemini AI
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAiGenerateOpen(false)}
+              className="text-xs text-on-surface-variant hover:text-on-surface"
+            >
+              Close
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div className="md:col-span-3 space-y-1">
+              <label className="text-[11px] font-mono-code text-on-surface-variant uppercase">
+                Language
+              </label>
+              <select
+                value={aiGenerateLanguage}
+                onChange={(e) => setAiGenerateLanguage(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs text-on-surface"
+              >
+                {['TypeScript', 'Python', 'JavaScript', 'Go', 'Rust', 'Java', 'SQL'].map((lang) => (
+                  <option key={lang} value={lang}>
+                    {lang}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="md:col-span-4 space-y-1">
+              <label className="text-[11px] font-mono-code text-on-surface-variant uppercase">
+                Target File Path (Optional)
+              </label>
+              <AnimatedInput
+                compact
+                type="text"
+                value={aiGeneratePath}
+                onChange={(e) => setAiGeneratePath(e.target.value)}
+                placeholder="src/services/rateLimiter.ts"
+                className="font-mono-code"
+              />
+            </div>
+            <div className="md:col-span-5 flex items-end gap-2">
+              <button
+                type="submit"
+                disabled={Boolean(aiActionBusy) || !aiGeneratePrompt.trim()}
+                className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold flex items-center gap-1.5 disabled:opacity-55"
+              >
+                <Icon name="bolt" className="text-[15px]" />
+                <span>{aiActionBusy === 'generate' ? 'Generating...' : 'Generate into Editor'}</span>
+              </button>
+              {aiGenerateResult && (
+                <button
+                  type="button"
+                  onClick={() => void copyCodeToClipboard(aiGenerateResult.code, 'Generated code')}
+                  className="px-3 py-2 rounded-lg bg-surface-container border border-outline-variant/50 text-xs font-semibold text-on-surface"
+                >
+                  Copy Generated
+                </button>
+              )}
+            </div>
+          </div>
+
+          <textarea
+            rows={3}
+            value={aiGeneratePrompt}
+            onChange={(e) => setAiGeneratePrompt(e.target.value)}
+            placeholder="Describe the module, function, API handler, or component you want Gemini to generate..."
+            className="w-full p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs text-on-surface focus:outline-none focus:border-primary"
+          />
+
+          {aiGenerateResult && (
+            <div className="p-3 rounded-lg bg-secondary/10 border border-secondary/30 text-xs text-on-surface space-y-1">
+              <div className="font-semibold text-secondary">
+                Generated {aiGenerateResult.suggestedFilePath} ({aiGenerateResult.model} · QA {aiGenerateResult.validation.qaStatus})
+              </div>
+              <p className="leading-relaxed">{aiGenerateResult.explanation}</p>
+            </div>
+          )}
+        </form>
+      )}
 
       {/* Draft Recovery Banner */}
       {recoverableDraftPath === activeFile?.path && activeRepo && (
@@ -932,52 +1291,147 @@ export function RefactoringStudioPage() {
           </div>
 
           {/* Intelligent Code Actions Bar */}
-          <div className="p-2.5 border-t border-outline-variant/35 bg-surface-container-low flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                { id: 'rewrite', label: 'Rewrite Code', icon: 'auto_fix_high' },
-                { id: 'optimize', label: 'Optimize Code', icon: 'bolt' },
-                { id: 'generate_missing', label: 'Generate Missing Code', icon: 'build' },
-                { id: 'add_comments', label: 'Add Comments', icon: 'add_comment' },
-                { id: 'generate_tests', label: 'Generate Tests', icon: 'science' },
-              ] as const
-            ).map((btn) => (
+          <div className="p-2.5 border-t border-outline-variant/35 bg-surface-container-low space-y-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
-                key={btn.id}
                 type="button"
                 disabled={Boolean(aiActionBusy) || !activeFile}
-                onClick={() => void runEditorAiAction(btn.id)}
+                onClick={() => void handleExplainCode()}
                 className="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/50 text-[11px] font-semibold text-on-surface flex items-center gap-1 disabled:opacity-60"
               >
-                <Icon name={btn.icon} className="text-[14px] text-secondary" />
-                <span>{aiActionBusy === btn.id ? 'Working...' : btn.label}</span>
+                <Icon name="menu_book" className="text-[14px] text-secondary" />
+                <span>{aiActionBusy === 'explain' ? 'Explaining...' : 'Explain Code'}</span>
               </button>
-            ))}
 
-            <button
-              type="button"
-              onClick={() => setRightTab('versions')}
-              className="px-2.5 py-1.5 rounded-lg bg-primary/15 hover:bg-primary/25 text-[11px] font-semibold text-primary flex items-center gap-1 ml-auto"
-            >
-              <Icon name="restore" className="text-[14px]" />
-              <span>Restore Previous Version</span>
-            </button>
+              <button
+                type="button"
+                disabled={Boolean(aiActionBusy) || !activeFile}
+                onClick={() => setAiInlineTool((v) => (v === 'debug' ? null : 'debug'))}
+                className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center gap-1 disabled:opacity-60 ${
+                  aiInlineTool === 'debug'
+                    ? 'bg-primary/15 border-primary/50 text-primary'
+                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant/50 text-on-surface'
+                }`}
+              >
+                <Icon name="bug_report" className="text-[14px] text-warning" />
+                <span>Debug Error</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={Boolean(aiActionBusy) || !activeFile}
+                onClick={() => setAiInlineTool((v) => (v === 'refactor' ? null : 'refactor'))}
+                className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center gap-1 disabled:opacity-60 ${
+                  aiInlineTool === 'refactor'
+                    ? 'bg-primary/15 border-primary/50 text-primary'
+                    : 'bg-surface-container hover:bg-surface-container-high border-outline-variant/50 text-on-surface'
+                }`}
+              >
+                <Icon name="tune" className="text-[14px] text-secondary" />
+                <span>Refactor Prompt</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={Boolean(aiActionBusy) || !activeFile}
+                onClick={() => void handleCodeReview()}
+                className="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/50 text-[11px] font-semibold text-on-surface flex items-center gap-1 disabled:opacity-60"
+              >
+                <Icon name="verified_user" className="text-[14px] text-tertiary" />
+                <span>{aiActionBusy === 'review' ? 'Reviewing...' : 'AI Review'}</span>
+              </button>
+
+              {(
+                [
+                  { id: 'rewrite', label: 'Rewrite Code', icon: 'auto_fix_high' },
+                  { id: 'optimize', label: 'Optimize Code', icon: 'bolt' },
+                  { id: 'generate_missing', label: 'Generate Missing Code', icon: 'build' },
+                  { id: 'add_comments', label: 'Add Comments', icon: 'add_comment' },
+                  { id: 'generate_tests', label: 'Generate Tests', icon: 'science' },
+                ] as const
+              ).map((btn) => (
+                <button
+                  key={btn.id}
+                  type="button"
+                  disabled={Boolean(aiActionBusy) || !activeFile}
+                  onClick={() => void runEditorAiAction(btn.id)}
+                  className="px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/50 text-[11px] font-semibold text-on-surface flex items-center gap-1 disabled:opacity-60"
+                >
+                  <Icon name={btn.icon} className="text-[14px] text-secondary" />
+                  <span>{aiActionBusy === btn.id ? 'Working...' : btn.label}</span>
+                </button>
+              ))}
+
+              <button
+                type="button"
+                onClick={() => setRightTab('versions')}
+                className="px-2.5 py-1.5 rounded-lg bg-primary/15 hover:bg-primary/25 text-[11px] font-semibold text-primary flex items-center gap-1 ml-auto"
+              >
+                <Icon name="restore" className="text-[14px]" />
+                <span>Restore Previous Version</span>
+              </button>
+            </div>
+
+            {aiInlineTool === 'debug' && (
+              <form
+                onSubmit={handleDebugWithError}
+                className="p-2.5 rounded-lg bg-surface-container border border-warning/40 flex flex-col sm:flex-row gap-2"
+              >
+                <input
+                  type="text"
+                  value={aiDebugErrorInput}
+                  onChange={(e) => setAiDebugErrorInput(e.target.value)}
+                  placeholder="Paste runtime error message or stack trace (e.g. TypeError: Cannot read properties of undefined)..."
+                  className="flex-1 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs text-on-surface font-mono-code focus:outline-none focus:border-primary"
+                />
+                <button
+                  type="submit"
+                  disabled={Boolean(aiActionBusy) || !aiDebugErrorInput.trim()}
+                  className="px-3 py-1.5 rounded-lg bg-warning text-on-primary text-xs font-semibold shrink-0 disabled:opacity-55"
+                >
+                  {aiActionBusy === 'debug' ? 'Analyzing Error...' : 'Diagnose & Stage Fix'}
+                </button>
+              </form>
+            )}
+
+            {aiInlineTool === 'refactor' && (
+              <form
+                onSubmit={handleCustomRefactor}
+                className="p-2.5 rounded-lg bg-surface-container border border-secondary/40 flex flex-col sm:flex-row gap-2"
+              >
+                <input
+                  type="text"
+                  value={aiRefactorInstruction}
+                  onChange={(e) => setAiRefactorInstruction(e.target.value)}
+                  placeholder="Refactoring instruction (e.g. Extract pure helpers, add strict input guards, preserve API)..."
+                  className="flex-1 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/50 text-xs text-on-surface focus:outline-none focus:border-primary"
+                />
+                <button
+                  type="submit"
+                  disabled={Boolean(aiActionBusy)}
+                  className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold shrink-0 disabled:opacity-55"
+                >
+                  {aiActionBusy === 'refactor' ? 'Refactoring...' : 'Preview Diff'}
+                </button>
+              </form>
+            )}
           </div>
         </section>
 
-        {/* Right Panel: Diagnostics / Multilingual Assistant / Version History */}
+        {/* Right Panel: Diagnostics / AI Insights / Multilingual Assistant / Version History */}
         <aside className="col-span-12 lg:col-span-4 rounded-xl bg-surface-container-lowest dark:bg-surface-container border border-outline-variant/45 overflow-hidden flex flex-col">
-          <div className="px-3 pt-2.5 border-b border-outline-variant/35 flex gap-1.5 bg-surface-container-low/60">
+          <div className="px-3 pt-2.5 border-b border-outline-variant/35 flex flex-wrap gap-1 bg-surface-container-low/60">
             {[
               { id: 'diagnostics', label: `Errors (${consolidatedDiagnostics.length})` },
-              { id: 'assistant', label: 'AI Assistant' },
+              { id: 'insights', label: 'AI Insights' },
+              { id: 'assistant', label: 'Assistant' },
               { id: 'versions', label: `Versions (${versions.length})` },
             ].map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setRightTab(t.id as typeof rightTab)}
-                className={`px-3 py-2 text-xs font-semibold border-b-2 transition-colors ${
+                className={`px-2.5 py-2 text-xs font-semibold border-b-2 transition-colors ${
                   rightTab === t.id
                     ? 'border-primary text-primary'
                     : 'border-transparent text-on-surface-variant hover:text-on-surface'
@@ -1085,6 +1539,163 @@ export function RefactoringStudioPage() {
                         </div>
                       );
                     })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {rightTab === 'insights' && (
+              <div className="space-y-4 text-xs">
+                {!aiExplainResult && !aiDebugResult && !aiReviewResult && !aiGenerateResult && (
+                  <div className="p-5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface-variant text-center space-y-2">
+                    <p className="font-semibold text-on-surface">Gemini AI Insights</p>
+                    <p>
+                      Use <strong>Explain Code</strong>, <strong>Debug Error</strong>, <strong>AI Review</strong>, or{' '}
+                      <strong>AI Generate</strong> to inspect structured explanations, CWE security findings, and root-cause diagnostics here.
+                    </p>
+                  </div>
+                )}
+
+                {aiDebugResult && (
+                  <div className="p-3.5 rounded-xl bg-warning/10 border border-warning/35 space-y-2">
+                    <div className="flex items-center justify-between font-semibold text-warning">
+                      <span>Debug Analysis · {aiDebugResult.filePath}</span>
+                      <button type="button" onClick={() => setAiDebugResult(null)} className="hover:underline">
+                        Clear
+                      </button>
+                    </div>
+                    <p className="text-on-surface leading-relaxed">{aiDebugResult.explanation}</p>
+                    {aiDebugResult.likelyCauses.length > 0 && (
+                      <div>
+                        <div className="font-semibold text-on-surface mb-1">Likely Causes</div>
+                        <ul className="list-disc pl-4 space-y-0.5 text-on-surface-variant">
+                          {aiDebugResult.likelyCauses.map((c, idx) => (
+                            <li key={idx}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {aiDebugResult.fixSteps.length > 0 && (
+                      <div>
+                        <div className="font-semibold text-on-surface mb-1">Remediation Steps</div>
+                        <ol className="list-decimal pl-4 space-y-0.5 text-on-surface-variant">
+                          {aiDebugResult.fixSteps.map((s, idx) => (
+                            <li key={idx}>{s}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {aiReviewResult && (
+                  <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/45 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-on-surface">
+                        AI Code Review ({aiReviewResult.overallScore}/100)
+                      </span>
+                      <button type="button" onClick={() => setAiReviewResult(null)} className="text-on-surface-variant hover:underline">
+                        Clear
+                      </button>
+                    </div>
+                    <p className="text-on-surface leading-relaxed">{aiReviewResult.summary}</p>
+
+                    {aiReviewResult.securityRisks.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="font-semibold text-error">Security Risks ({aiReviewResult.securityRisks.length})</div>
+                        {aiReviewResult.securityRisks.map((risk, idx) => (
+                          <div key={idx} className="p-2.5 rounded-lg bg-error/10 border border-error/30 space-y-1">
+                            <button
+                              type="button"
+                              onClick={() => jumpToLine(risk.line)}
+                              className="font-mono-code font-semibold text-error hover:underline"
+                            >
+                              L{risk.line} · {risk.severity} · {risk.cwe} — {risk.title}
+                            </button>
+                            <p className="text-on-surface">{risk.explanation}</p>
+                            {risk.remediation && (
+                              <p className="text-tertiary">Fix: {risk.remediation}</p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {aiReviewResult.qualityIssues.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="font-semibold text-warning">Quality Issues ({aiReviewResult.qualityIssues.length})</div>
+                        {aiReviewResult.qualityIssues.map((q, idx) => (
+                          <div key={idx} className="p-2.5 rounded-lg bg-surface-container border border-outline-variant/40 space-y-1">
+                            <button
+                              type="button"
+                              onClick={() => jumpToLine(q.line)}
+                              className="font-mono-code font-semibold text-warning hover:underline"
+                            >
+                              L{q.line} · {q.severity} — {q.title}
+                            </button>
+                            <p className="text-on-surface">{q.explanation}</p>
+                            {q.suggestion && <p className="text-secondary">Suggestion: {q.suggestion}</p>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {aiReviewResult.improvements.length > 0 && (
+                      <div>
+                        <div className="font-semibold text-on-surface mb-1">Recommended Improvements</div>
+                        <ul className="list-disc pl-4 space-y-0.5 text-on-surface-variant">
+                          {aiReviewResult.improvements.map((imp, idx) => (
+                            <li key={idx}>{imp}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {aiExplainResult && (
+                  <div className="p-3.5 rounded-xl bg-secondary/10 border border-secondary/35 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-secondary">
+                        Explanation · {aiExplainResult.filePath}
+                      </span>
+                      <button type="button" onClick={() => setAiExplainResult(null)} className="hover:underline">
+                        Clear
+                      </button>
+                    </div>
+                    <p className="text-on-surface leading-relaxed">{aiExplainResult.overview}</p>
+                    {aiExplainResult.executionFlow && (
+                      <div className="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/35">
+                        <div className="font-semibold text-on-surface mb-0.5">Execution Flow</div>
+                        <p className="text-on-surface-variant leading-relaxed">{aiExplainResult.executionFlow}</p>
+                      </div>
+                    )}
+                    {aiExplainResult.functionsAndClasses.length > 0 && (
+                      <div className="space-y-1">
+                        <div className="font-semibold text-on-surface">Symbols ({aiExplainResult.functionsAndClasses.length})</div>
+                        {aiExplainResult.functionsAndClasses.map((sym, idx) => (
+                          <div key={idx} className="p-2 rounded bg-surface-container-low border border-outline-variant/30">
+                            <span className="font-mono-code font-semibold text-primary">{sym.name}</span>{' '}
+                            <span className="text-[10px] text-tertiary">({sym.kind})</span>
+                            <p className="text-on-surface-variant mt-0.5">{sym.purpose}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {aiExplainResult.stepByStep.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="font-semibold text-on-surface">Step-by-Step Breakdown</div>
+                        {aiExplainResult.stepByStep.map((step, idx) => (
+                          <div key={idx} className="p-2 rounded bg-surface-container-low border border-outline-variant/30">
+                            <div className="font-semibold text-on-surface">
+                              {idx + 1}. {step.title}{' '}
+                              <span className="font-mono-code text-[10px] text-secondary">L{step.lineRange}</span>
+                            </div>
+                            <p className="text-on-surface-variant mt-0.5">{step.explanation}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
